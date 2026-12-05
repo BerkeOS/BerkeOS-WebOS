@@ -1,0 +1,1 @@
+if (typeof Lite4 !== 'undefined') Lite4.defineApp({ id: 'desk3d', icon: '🧊', name: t('appname.desk3d', '3D Masaüstü'), category: 'Sistem', scripts: ['js/vendor/three.min.js', 'js/apps/desk3d-online.js', 'js/apps/desk3d.js'] });

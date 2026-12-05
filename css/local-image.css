@@ -1,0 +1,35 @@
+.limg-ov { position: fixed; inset: 0; z-index: 100030; display: flex; align-items: center; justify-content: center; background: rgba(4, 6, 12, 0.5); backdrop-filter: blur(3px); animation: limg-fade .15s ease-out; }
+.limg-card { width: min(640px, 94vw); max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px; color: #e8ecf5;
+    background: rgba(20, 23, 32, 0.93); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); }
+.limg-head { display: flex; align-items: center; gap: 10px; }
+.limg-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #fff; background: linear-gradient(135deg, #f472b6, #8b5cf6); flex: none; }
+.limg-htx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.limg-htx b { font-size: 14px; }
+.limg-htx small { font-size: 11.5px; color: #8b95a9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.limg-x { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #aab2c4; cursor: pointer; }
+.limg-x:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+#limg-prompt { width: 100%; box-sizing: border-box; resize: vertical; padding: 10px 12px; font: 13px/1.5 inherit; color: #e8ecf5; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 10px; outline: none; }
+.limg-stage { display: grid; place-items: center; min-height: 220px; border-radius: 12px; background: rgba(0, 0, 0, 0.25); border: 1px dashed rgba(255, 255, 255, 0.08); overflow: hidden; }
+.limg-stage img { display: block; max-width: 100%; max-height: 52vh; }
+.limg-empty { color: #6f7a90; font-size: 12.5px; }
+.limg-prog { align-items: center; gap: 10px; font-size: 12px; color: #9aa3b5; }
+.limg-bar { flex: 1; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.limg-bar i { display: block; height: 100%; width: 4%; border-radius: 6px; background: linear-gradient(90deg, #f472b6, #8b5cf6); transition: width .3s; }
+.limg-meta { min-height: 16px; font-size: 11.5px; color: #8b95a9; }
+.limg-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.limg-btn { padding: 8px 14px; border-radius: 9px; border: 0; cursor: pointer; font-size: 12.5px; color: #e8ecf5; background: rgba(255, 255, 255, 0.09); }
+.limg-btn.primary { color: #fff; background: linear-gradient(135deg, #f472b6, #8b5cf6); }
+.limg-btn.danger { color: #ff8a94; }
+.limg-btn:disabled { opacity: .45; cursor: default; }
+
+#limg-section .limg-set-desc { color: #888; font-size: 11.5px; margin: 6px 0 10px; line-height: 1.5; }
+#limg-section .limg-tag { margin-left: 6px; padding: 1px 7px; border-radius: 6px; font-size: 10.5px; color: #fff; background: linear-gradient(135deg, #f472b6, #8b5cf6); vertical-align: 2px; }
+#limg-section .limg-lbl { display: block; color: #888; font-size: 12.5px; margin: 10px 0 4px; }
+#limg-section .limg-in { width: 100%; box-sizing: border-box; padding: 9px 11px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 9px; color: #fff; font-size: 12.5px; outline: none; }
+#limg-section select.limg-in option { color: #111; }
+#limg-section .limg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+#limg-section .limg-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+#limg-section .limg-note { color: #888; font-size: 11.5px; margin-top: 6px; line-height: 1.45; }
+#limg-section .limg-note.bad { color: #ff8a94; }
+@keyframes limg-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .limg-ov { animation: none; } .limg-bar i { transition: none; } }

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BerkeProxy</title>
+<style>
+  :root{color-scheme:dark light}
+  *{box-sizing:border-box}
+  body{margin:0;height:100vh;display:flex;flex-direction:column;font:14px system-ui,sans-serif;background:#12141a;color:#e8eaf0}
+  form{display:flex;gap:8px;padding:10px;background:#1b1e27;border-bottom:1px solid #2a2f3c}
+  input{flex:1;padding:9px 12px;border-radius:8px;border:1px solid #333a4a;background:#0f1117;color:inherit;font:inherit}
+  button{padding:9px 16px;border:0;border-radius:8px;background:#2f7bff;color:#fff;font:inherit;cursor:pointer}
+  iframe{flex:1;width:100%;border:0;background:#fff}
+  #hint{padding:3px 12px;font-size:12px;color:#8a92a6;background:#1b1e27}
+</style>
+</head>
+<body>
+<form id="f"><input id="u" placeholder="Adres yaz (örn. wikipedia.org) veya ara" autocomplete="off" autofocus><button>Git</button></form>
+<div id="hint">Sayfalar bu sunucu (localhost) üzerinden geçer; X-Frame-Options / CSP engelleri kaldırılır.</div>
+<iframe id="fr" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+<script>
+const u = document.getElementById('u'), fr = document.getElementById('fr');
+function norm(t) {
+  t = t.trim(); if (!t) return '';
+  if (/^https?:\/\//i.test(t)) return t;
+  if (/^[\w-]+(\.[\w-]+)+(:\d+)?([\/?#].*)?$/.test(t)) return 'https://' + t;
+  return 'https://duckduckgo.com/html/?q=' + encodeURIComponent(t);
+}
+function go(t) { const a = norm(t); if (a) fr.src = '/p/' + a; }
+document.getElementById('f').onsubmit = e => { e.preventDefault(); go(u.value); };
+addEventListener('message', e => {
+  if (e.origin === location.origin && e.data && e.data.berkeproxy) {
+    u.value = e.data.url; if (e.data.title) document.title = e.data.title;
+  }
+});
+const q = new URLSearchParams(location.search).get('url');
+if (q) { u.value = q; go(q); }
+</script>
+</body>
+</html>

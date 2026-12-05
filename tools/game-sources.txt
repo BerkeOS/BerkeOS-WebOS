@@ -1,0 +1,38 @@
+# Oyun Arşivi kaynakları: sahip/repo  (isteğe bağlı: | oynanacak adres)
+# Başlangıç listesi: Attogram Games projesinin açık kaynak oyun listesi (her oyun kendi lisansında).
+MahdiF/taptaptap
+aditya-r-m/twisty-polyhedra
+ahl389/paint-run2
+alunix/RagingGardensFB
+arturkot/the-house-game
+attogram/2048-lite
+attogram/EightQueens
+attogram/HexGL-lite
+attogram/chess
+attogram/hextris-lite
+attogram/pacman-lite
+attogram/pond-lite
+bwhmather/missile-game
+copy/life
+dmcinnes/HTML5-Asteroids
+dmcinnes/dead-valley
+ellisonleao/clumsy-bird
+eugenioenko/fire-n-ice
+henshmi/Classic-Pool-Game
+iPel/NS-SHAFT
+iamkun/tower_game
+jaxry/colorful-life
+kiprobinson/chordomatic
+lo-th/3d.city
+mrcoles/javascript-piano
+otanim/virtual-piano
+particle-clicker/particle-clicker
+phoboslab/underrun
+pippinbarr/SNAKISMS
+razh/game-off-2013
+tiansh/tjmj
+yyjhao/html5-hearts
+# Eklemek istediğin oyunları aşağıya yaz; sonra: node tools/build-game-list.js
+gabrielecirulli/2048
+BKcore/HexGL
+doublespeedgames/adarkroom

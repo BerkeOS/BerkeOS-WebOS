@@ -1,0 +1,122 @@
+
+
+.gi-modal.active { display: flex; }
+
+.gi-box {
+    width: 520px;
+    max-width: 92vw;
+    max-height: 86vh;
+    background: rgba(24,24,32,0.97);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #eee;
+    font-family: inherit;
+}
+
+.gi-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.gi-step-label {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.5);
+}
+
+.gi-close {
+    cursor: pointer;
+    opacity: 0.6;
+    padding: 2px 6px;
+}
+
+.gi-close:hover { opacity: 1; }
+
+.gi-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.gi-body h3 { margin: 0 0 8px; font-size: 16px; }
+
+.gi-body label {
+    display: block;
+    margin: 12px 0 4px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+}
+
+.gi-body input[type="text"],
+.gi-body textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05);
+    color: #eee;
+    font-size: 13px;
+    resize: vertical;
+}
+
+.gi-body input[type="file"] { color: #ccc; font-size: 12px; }
+
+.gi-hint {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+}
+
+.gi-lib-tag {
+    display: inline-block;
+    background: rgba(90,140,255,0.18);
+    color: #9db8ff;
+    border: 1px solid rgba(90,140,255,0.35);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    margin: 2px 3px 2px 0;
+}
+
+.gi-test-status {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.gi-test-status.pending { background: rgba(255,255,255,0.06); color: #ccc; }
+
+.gi-test-status.ok { background: rgba(60,200,120,0.15); color: #7be8a4; }
+
+.gi-test-status.error { background: rgba(255,80,80,0.15); color: #ff9a9a; }
+
+.gi-summary {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.gi-summary-icon { font-size: 40px; }
+
+.gi-summary-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+
+.gi-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}

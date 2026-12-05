@@ -1,0 +1,85 @@
+
+
+#fileversion-modal.active { display: flex; }
+
+#fileversion-modal .fv-box {
+    width: min(880px, 92vw);
+    height: min(560px, 84vh);
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(20,20,24,0.92);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+#fileversion-modal .fv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+#fileversion-modal .fv-title { font-size: 14px; font-weight: 600; color: #eee; }
+
+#fileversion-modal .fv-close {
+    background: rgba(255,255,255,0.06); border: none; color: #ccc;
+    width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+}
+
+#fileversion-modal .fv-close:hover { background: rgba(225,6,0,0.3); }
+
+#fileversion-modal .fv-body { flex: 1; display: flex; min-height: 0; }
+
+#fileversion-modal .fv-list {
+    width: 230px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    padding: 8px;
+}
+
+#fileversion-modal .fv-row {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 9px 10px; border-radius: 8px; cursor: pointer;
+    margin-bottom: 3px;
+}
+
+#fileversion-modal .fv-row:hover { background: rgba(255,255,255,0.06); }
+
+#fileversion-modal .fv-row.active { background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.35); }
+
+#fileversion-modal .fv-row .fv-dot { font-size: 11px; margin-right: 4px; }
+
+#fileversion-modal .fv-row .fv-label { font-size: 12.5px; color: #ddd; font-weight: 600; }
+
+#fileversion-modal .fv-row .fv-time { font-size: 10.5px; color: #888; }
+
+#fileversion-modal .fv-diff {
+    flex: 1; overflow: auto; padding: 10px 14px; font-family: 'Consolas','Courier New',monospace; font-size: 12.5px;
+}
+
+#fileversion-modal .fv-empty { color: #777; font-size: 12.5px; padding: 20px 10px; }
+
+#fileversion-modal .fv-plain { white-space: pre-wrap; color: #ccc; margin: 0; }
+
+#fileversion-modal .fv-diff-line { white-space: pre-wrap; padding: 1px 6px; border-radius: 3px; }
+
+#fileversion-modal .fv-diff-sign { display: inline-block; width: 14px; opacity: 0.7; }
+
+#fileversion-modal .fv-ctx { color: #999; }
+
+#fileversion-modal .fv-add { color: #7ee787; background: rgba(46,160,67,0.15); }
+
+#fileversion-modal .fv-del { color: #ff8b8b; background: rgba(248,81,73,0.12); text-decoration: line-through; text-decoration-color: rgba(255,139,139,0.4); }
+
+#fileversion-modal .fv-footer { padding: 12px 18px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: flex-end; }
+
+#fileversion-modal .fv-restore-btn {
+    background: linear-gradient(180deg, #ff1a0a, #8a0500); color: #fff; border: none;
+    padding: 9px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px;
+}
+
+#fileversion-modal .fv-restore-btn:hover { box-shadow: 0 0 16px rgba(255,26,10,0.5); }

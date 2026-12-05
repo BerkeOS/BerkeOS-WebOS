@@ -1,0 +1,134 @@
+{
+  "id": "./index.html",
+  "name": "BerkeOS v7 Ultimate",
+  "short_name": "BerkeOS",
+  "description": "Tarayıcı içinde çalışan tam özellikli bir masaüstü işletim sistemi deneyimi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "lang": "tr",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/app-icon-192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/app-icon.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/app-icon-maskable.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dosya Gezgini",
+      "short_name": "Gezgin",
+      "url": "./index.html?app=explorer",
+      "icons": [
+        {
+          "src": "assets/icons/app-icon-192.webp",
+          "sizes": "192x192",
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "name": "Tarayıcı",
+      "short_name": "Tarayıcı",
+      "url": "./index.html?app=browser",
+      "icons": [
+        {
+          "src": "assets/icons/app-icon-192.webp",
+          "sizes": "192x192",
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "name": "Hesap Makinesi",
+      "short_name": "Hesap",
+      "url": "./index.html?app=calculator",
+      "icons": [
+        {
+          "src": "assets/icons/app-icon-192.webp",
+          "sizes": "192x192",
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "name": "Terminal",
+      "short_name": "Terminal",
+      "url": "./index.html?app=terminal",
+      "icons": [
+        {
+          "src": "assets/icons/app-icon-192.webp",
+          "sizes": "192x192",
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "name": "BerkeDW Market",
+      "short_name": "Market",
+      "url": "./index.html?app=dw",
+      "icons": [
+        {
+          "src": "assets/icons/app-icon-192.webp",
+          "sizes": "192x192",
+          "type": "image/webp"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "share_title",
+      "text": "share_text",
+      "url": "share_url"
+    }
+  },
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "text/plain": [
+          ".txt",
+          ".md",
+          ".json"
+        ],
+        "application/pdf": [
+          ".pdf"
+        ],
+        "image/*": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif"
+        ]
+      }
+    }
+  ]
+}

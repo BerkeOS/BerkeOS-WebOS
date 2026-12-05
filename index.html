@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script src="js/core/sandbox-compat.js"></script>
+<script>try{var __q=new URLSearchParams(location.search).get('embed');if(__q&&window.top!==window){window.__BERKE_EMBED=__q;document.documentElement.classList.add('berke-embed','perf-lite');
+var __si=Storage.prototype.setItem;Storage.prototype.setItem=function(k){if(typeof k==='string'&&k.indexOf('berkeos_win_')===0)return;return __si.apply(this,arguments);};}}catch(e){}
+</script>
+<style>
+html.berke-embed #desktop,html.berke-embed #taskbar,html.berke-embed #dock,html.berke-embed #ai-toggle,html.berke-embed #desktop-widgets,html.berke-embed #notification-container,html.berke-embed #boot-screen,html.berke-embed #setup-screen{display:none!important}
+html.berke-embed,html.berke-embed body{background:transparent!important}
+html.berke-embed #bg-container,html.berke-embed #live-wallpaper-canvas,html.berke-embed #live-wallpaper-dim,html.berke-embed .particle-container{display:none!important}
+html.berke-embed #window-container{z-index:50000!important;background:transparent!important}
+html.berke-embed .window,html.berke-embed .window .window-body{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.berke-embed *{animation-play-state:running}
+html.berke-embed .window{left:0!important;top:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border-radius:0!important;transform:none!important;box-shadow:none!important;border:0!important}
+html.berke-embed .window .window-header,html.berke-embed .window .resize-handle{display:none!important}
+</style>
+    <script src="js/ui/shortcut-guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>BerkeOS v7 Ultimate - Tam Sürüm</title>
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <script>
+        if (/^https?:$/.test(location.protocol)) { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.json'; document.head.appendChild(l); }
+    </script>
+    <meta name="theme-color" content="#0b1220">
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net https://cdn.emulatorjs.org https://www.youtube.com https://s.ytimg.com;
+        style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.emulatorjs.org;
+        img-src 'self' data: blob: https:;
+        font-src 'self' data: https://cdn.jsdelivr.net https://cdn.emulatorjs.org;
+        connect-src 'self' blob: http://localhost:* http://127.0.0.1:* https://cdn.emulatorjs.org https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com https://cdn.jsdelivr.net https://cdn.dos.zone https://0.peerjs.com wss://0.peerjs.com https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai https://public.api.bsky.app https://api.bsky.app https://bsky.social https://*.bsky.network https://integrate.api.nvidia.com https://router.huggingface.co https://huggingface.co https://api.duckduckgo.com https://api.allorigins.win https://api.rss2json.com https://image.pollinations.ai https://gen.pollinations.ai https://duckduckgo.com https://archive.org https://i.copy.sh https://data.jsdelivr.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://*.archive.org https://www.wikipedia.org https://developer.mozilla.org https://www.googleapis.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.frankfurter.dev https://api.bigdatacloud.net https://api-bdc.io https://api.nasa.gov https://images-api.nasa.gov https://images-assets.nasa.gov https://*.nasa.gov https://apod.nasa.gov https://api.pexels.com https://images.pexels.com https://videos.pexels.com https://www.pexels.com https://images.unsplash.com https://api.unsplash.com https://cdn.pixabay.com https://upload.wikimedia.org https://collectionapi.metmuseum.org https://api.artic.edu https://www.artic.edu https://worldtimeapi.org https://timeapi.io https://ipwho.is https://*.wikipedia.org;
+        worker-src 'self' blob:;
+        frame-src 'self' blob: https: http://localhost:* http://127.0.0.1:* https://www.youtube-nocookie.com https://www.youtube.com;
+        child-src 'self' blob: https: http://localhost:* http://127.0.0.1:* https://www.youtube-nocookie.com https://www.youtube.com;
+        object-src 'self' blob:;
+        base-uri 'self';
+        form-action 'self';
+        media-src 'self' data: blob: https:;
+    ">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/boot.css">
+    <link rel="stylesheet" href="css/lock-cover.css">
+    <link rel="stylesheet" href="css/explorer-tabs.css">
+    <link rel="stylesheet" href="css/browser-ui.css">
+    <link rel="stylesheet" href="css/explorer-glass.css">
+    <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/taskbar.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="css/berke-assistant.css">
+    <link rel="stylesheet" href="css/notif-style.css">
+    <link rel="stylesheet" href="css/desk-fx.css">
+    <link rel="stylesheet" href="css/widgets.css">
+    <link rel="stylesheet" href="css/startmenu.css">
+    <link rel="stylesheet" href="css/menus.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/ai-markdown.css">
+    <link rel="stylesheet" href="css/apple-dock.css">
+    <link rel="stylesheet" href="css/win11-taskbar.css">
+    <link rel="stylesheet" href="css/bar2-taskbar.css">
+    <link rel="stylesheet" href="css/bar2-start.css">
+    <link rel="stylesheet" href="css/bar-options.css">
+    <link rel="stylesheet" href="css/menubar.css">
+    <link rel="stylesheet" href="css/modal-windows.css">
+    <link rel="stylesheet" href="css/lite-suite.css">
+    <link rel="stylesheet" href="css/liquid-glass.css">
+    <link rel="stylesheet" href="css/music-widgets.css">
+    <link rel="stylesheet" href="css/weather-widgets.css">
+    <link rel="stylesheet" href="css/clock-widgets.css">
+    <link rel="stylesheet" href="css/photo-widgets.css">
+    <link rel="stylesheet" href="css/berkeai-photosearch.css">
+    <link rel="stylesheet" href="css/ocr.css">
+    <link rel="stylesheet" href="css/local-image.css">
+    <link rel="stylesheet" href="css/widget-theme.css">
+    <link rel="stylesheet" href="css/perf.css">
+    <link rel="stylesheet" href="css/ui-extras.css">
+    <link rel="stylesheet" href="boot/advanced-setup/boot-ui.css">
+    <link rel="stylesheet" href="css/taskbar-position.css">
+    <link rel="stylesheet" href="css/aurora-bar.css">
+    <link rel="stylesheet" href="boot/advanced-setup/boot-anim.css">
+    <script src="boot/advanced-setup/i18n.js"></script>
+    <script src="boot/advanced-setup/boot-core.js"></script>
+    <script src="boot/advanced-setup/boot-anim.js"></script>
+    <script src="boot/advanced-setup/scroll-speed.js"></script>
+    <script src="boot/advanced-setup/extras.js"></script>
+    <script>
+        (function() {
+            function goFullscreen() {
+                if (document.fullscreenElement || document.webkitFullscreenElement) return;
+                const el = document.documentElement;
+                const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+                if (req) {
+                    try {
+                        const p = req.call(el);
+                        if (p && p.catch) p.catch(() => {});
+                    } catch (e) {  }
+                }
+            }
+            window.addEventListener('load', () => { if (navigator.userActivation && navigator.userActivation.isActive) goFullscreen(); });
+            const onFirstGesture = () => {
+                goFullscreen();
+                document.removeEventListener('click', onFirstGesture);
+                document.removeEventListener('keydown', onFirstGesture);
+                document.removeEventListener('touchstart', onFirstGesture);
+            };
+            document.addEventListener('click', onFirstGesture, { once: true });
+            document.addEventListener('keydown', onFirstGesture, { once: true });
+            document.addEventListener('touchstart', onFirstGesture, { once: true });
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+
+    <div id="bg-container">
+        <div id="orb-parallax-layer">
+            <div class="orb"></div>
+            <div class="orb"></div>
+            <div class="orb"></div>
+            <div class="orb"></div>
+            <div class="orb"></div>
+        </div>
+    </div>
+    <div class="particle-container" id="particles"></div>
+
+    <div id="boot-screen">
+        <div id="stage-post" class="bf-stage">
+            <div class="bf-post-log" id="bf-post-log"></div>
+            <div class="bf-post-hint" id="bf-post-hint"><span class="bf-key">F2</span> Advanced Setup &nbsp; <span class="bf-key">F8</span> Recovery &nbsp; <span class="bf-key">F12</span> Boot Options</div>
+            <div class="bf-boot-notice" id="bf-boot-notice" role="status" hidden></div>
+        </div>
+
+        <div id="stage-bootanim" class="bf-stage bf-hidden">
+            <div class="bf-boot-logo-wrap">
+                <span class="bf-boot-halo"></span><span class="bf-boot-rays"></span>
+                <img decoding="async" src="assets/icons/logo-blue.webp" alt="BerkeOS" class="bf-boot-logo-img">
+            </div>
+            <div class="bf-boot-spinner"><div class="bf-spinner-ring"></div></div>
+        </div>
+
+        <div id="stage-login" class="bf-stage bf-hidden">
+            <div class="bf-login-bg" id="bf-login-bg"></div>
+            <div class="bf-login-scrim"></div>
+            <div class="bf-lock-clock" id="bf-lock-clock"></div>
+            <div class="bf-lock-auth" id="bf-lock-auth"></div>
+        </div>
+
+        <audio id="bf-boot-audio" src="assets/sounds/boot-sound.mp3" preload="auto"></audio>
+    </div>
+
+
+    <div id="explorer-properties-modal"></div>
+
+    <div id="fileversion-modal"></div>
+
+    
+
+    <div id="recovery-screen">
+        <div class="re-bg" aria-hidden="true"><i class="re-orb o1"></i><i class="re-orb o2"></i><i class="re-orb o3"></i><canvas id="re-stars"></canvas></div>
+        <div class="re-scan" aria-hidden="true"></div>
+        <div id="re-boot" aria-hidden="true">
+            <div class="re-boot-beam"></div>
+            <div class="re-boot-box">
+                <div class="re-boot-logo"><img decoding="async" src="assets/icons/logo.webp" alt=""></div>
+                <div class="re-boot-title">BerkeRE</div>
+                <div class="re-boot-log" id="re-boot-log"></div>
+                <div class="re-boot-bar"><i id="re-boot-fill"></i></div>
+                <div class="re-boot-skip">Enter / tıkla: atla</div>
+            </div>
+        </div>
+        <div class="recovery-topbar">
+            <div class="re-brand">
+                <span class="re-logo"><img decoding="async" src="assets/icons/logo.webp" alt="BerkeOS"></span>
+                <span class="re-brand-text"><b>BerkeRE</b><small id="re-brand-sub">BerkeOS Kurtarma Ortamı</small></span>
+            </div>
+            <div class="re-top-right">
+                <button id="re-back" class="re-top-btn" type="button" onclick="RecoveryMenu.renderMain()" hidden>← <span>Geri</span></button>
+                <span id="re-badge" class="re-badge"></span>
+            </div>
+        </div>
+        <div class="recovery-body">
+            <div class="recovery-panel" id="recovery-panel"> </div>
+        </div>
+        <div class="recovery-footer">
+            <span id="re-footer-ver">BerkeRE</span>
+            <span class="re-keys"><kbd>Esc</kbd> <span id="re-key-hint">Geri</span></span>
+        </div>
+    </div>
+
+    <div id="setup-screen">
+        <div class="so-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="setup-container so-hero" id="setup-container">
+            <header class="so-head">
+                <button type="button" class="setup-win-back hidden-nav" id="setup-back-arrow" onclick="setupPrev()" data-i18n-title="setup.back" title="Geri">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                </button>
+                <span class="so-brand"><span class="mark"><img decoding="async" src="assets/icons/logo.webp" alt="BerkeOS"></span><span data-i18n="setup.title">BerkeOS Kurulum</span></span>
+                <span class="so-count" id="setup-count"></span>
+            </header>
+            <div class="setup-progress" id="setup-progress">
+                <div class="setup-step active" data-step="0">1</div>
+                <div class="setup-step" data-step="1">2</div>
+                <div class="setup-step" data-step="2">3</div>
+                <div class="setup-step" data-step="3">4</div>
+                <div class="setup-step" data-step="4">5</div>
+                <div class="setup-step" data-step="5">6</div>
+                <div class="setup-step" data-step="6">7</div>
+                <div class="setup-step" data-step="7">8</div>
+                <div class="setup-step" data-step="8">9</div>
+            </div>
+
+            <div class="setup-content" id="setup-content">
+                <div class="setup-step-content so-welcome active" data-step="0">
+                    <div class="so-logo"><span class="ring"></span><span class="ring r2"></span><img decoding="async" src="assets/icons/logo.webp" alt="BerkeOS"></div>
+                    <h1>BerkeOS <span>v7 Ultimate</span></h1>
+                    <p data-i18n="setup.welcome_desc">Tarayıcının içinde yaşayan masaüstün. Birkaç adımda hazır olacak!</p>
+                    <button type="button" class="so-cta" onclick="setupNext()"><span data-i18n="setup.welcome_btn">Başlayalım →</span></button>
+                </div>
+
+                <div class="setup-step-content" data-step="1" style="display:none;">
+                    <div class="so-split">
+                        <div class="so-main">
+                            <h2 data-i18n="setup.lang_h">Dil ayarlarını seç</h2>
+                            <div class="so-fields">
+                                <div class="so-field">
+                                    <label for="setup-lang" data-i18n="setup.lang_label">Kurulacak Dil</label>
+                                    <div class="so-select"><select id="setup-lang" onchange="setLanguagePreview(this.value)">
+                                        <option value="tr">Türkçe (Türkiye)</option>
+                                        <option value="en">English (US)</option>
+                                        <option value="de">Deutsch</option>
+                                        <option value="fr">Français</option>
+                                    </select></div>
+                                </div>
+                                <div class="so-field">
+                                    <label for="setup-region" data-i18n="setup.region_label">Saat ve para birimi biçimi</label>
+                                    <div class="so-select"><select id="setup-region">
+                                        <option value="tr">Türkiye (GMT+3)</option>
+                                        <option value="us">USA (GMT-5)</option>
+                                        <option value="uk">UK (GMT+0)</option>
+                                        <option value="de">Germany (GMT+1)</option>
+                                    </select></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="so-aside so-globe" aria-hidden="true">
+                            <span class="so-orb"></span>
+                            <span class="chip" data-l="tr">Merhaba</span><span class="chip" data-l="en">Hello</span>
+                            <span class="chip" data-l="de">Hallo</span><span class="chip" data-l="fr">Bonjour</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setup-step-content" data-step="2" style="display:none;">
+                    <h2 data-i18n="setup.edition_h">Sürüm Seç</h2>
+                    <p class="so-lead" data-i18n="setup.edition_desc">Yüklemek istediğiniz sürümü seçin.</p>
+                    <div class="setup-edition-grid so-ed" id="setup-edition-grid">
+                        <div class="setup-edition-card selected" data-edition="Home" onclick="selectEdition(this)"><i class="ei"></i><span><b>Home</b><small>BerkeOS</small></span></div>
+                        <div class="setup-edition-card" data-edition="Christmas" onclick="selectEdition(this)"><i class="ei"></i><span><b>Christmas</b><small>BerkeOS</small></span></div>
+                        <div class="setup-edition-card" data-edition="Forest" onclick="selectEdition(this)"><i class="ei"></i><span><b>Forest</b><small>BerkeOS</small></span></div>
+                        <div class="setup-edition-card" data-edition="Sakura" onclick="selectEdition(this)"><i class="ei"></i><span><b>Sakura</b><small>BerkeOS</small></span></div>
+                        <div class="setup-edition-card" data-edition="Halloween" onclick="selectEdition(this)"><i class="ei"></i><span><b>Halloween</b><small>BerkeOS</small></span></div>
+                        <div class="setup-edition-card" data-edition="Ember" onclick="selectEdition(this)"><i class="ei"></i><span><b>Ember</b><small>BerkeOS</small></span></div>
+                    </div>
+                    <div class="setup-edition-selected-bar so-selbar">
+                        <span class="t"><span data-i18n="setup.edition_selected">Seçilen:</span> <strong id="setup-edition-label">BerkeOS Home</strong></span>
+                        <span class="d" id="setup-edition-desc"></span>
+                    </div>
+                </div>
+
+                <div class="setup-step-content" data-step="3" style="display:none;">
+                    <div class="so-split so-user">
+                        <div class="so-aside so-avatar">
+                            <div class="setup-avatar-circle" id="setup-avatar-preview" data-emoji-size="72">👤</div>
+                            <button type="button" class="so-cam" onclick="setupAvatarUpload()" data-i18n-title="setup.avatar_upload" title="Kendi resmini yükle">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                            </button>
+                            <div class="so-chips" id="setup-avatar-chips">
+                                <button type="button" class="on" data-v="👤">👤</button><button type="button" data-v="👨‍💻">👨‍💻</button><button type="button" data-v="🦊">🦊</button><button type="button" data-v="🐱">🐱</button><button type="button" data-v="🤖">🤖</button>
+                            </div>
+                            <button type="button" class="setup-avatar-btn hidden" id="setup-avatar-reset" onclick="setupAvatarReset()"><span data-i18n="setup.avatar_reset">✕ Resmi kaldır</span></button>
+                            <div class="setup-avatar-err" id="setup-avatar-err"></div>
+                            <select id="setup-avatar" onchange="setupAvatarEmoji(this.value)" hidden>
+                                <option value="👤">👤 User</option><option value="👨‍💻">👨‍💻 Developer</option><option value="🦊">🦊 Fox</option><option value="🐱">🐱 Cat</option><option value="🤖">🤖 Robot</option>
+                            </select>
+                        </div>
+                        <div class="so-main">
+                            <h2 data-i18n="setup.user_h">Bu cihazı kim kullanacak?</h2>
+                            <p class="so-lead" data-i18n="setup.user_desc">Cihazınıza giriş yapmak için bu adı kullanacaksınız.</p>
+                            <div class="so-fields">
+                                <div class="so-field">
+                                    <label for="setup-username" data-i18n="setup.name_label">Adınızı girin</label>
+                                    <input class="so-input" type="text" id="setup-username" value="" placeholder="ör. Berke" data-i18n-placeholder="setup.name_placeholder" autocomplete="off" maxlength="32">
+                                </div>
+                                <div class="so-field">
+                                    <label for="setup-password" data-i18n="setup.password_label">Şifre</label>
+                                    <div class="so-pw"><input class="so-input" type="password" id="setup-password" value="1234" autocomplete="new-password">
+                                        <button type="button" class="eye" id="setup-pw-eye" onclick="setupTogglePw()" aria-label="show">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </button></div>
+                                    <small class="so-hint" data-i18n="setup.pw_hint">Varsayılan şifre 1234. Dilersen şimdi değiştir.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setup-step-content" data-step="4" style="display:none;">
+                    <h2 data-i18n="setup.taskbar_h">Alt Bar Seç</h2>
+                    <p class="so-lead" data-i18n="setup.taskbar_desc">Alt barın görünümünü seç. İstediğin zaman Ayarlar → Kişiselleştirme'den değiştirebilirsin.</p>
+                    <div class="so-cards c4" id="setup-taskbar-grid">
+                        <div class="setup-edition-card so-card selected" data-taskbar="bar2" onclick="selectSetupTaskbar(this)">
+                            <div class="so-pv tb-bar2"><b class="p1"></b><b class="p2"><u></u><u></u><u></u></b><b class="p3"></b></div><span data-i18n="setup.taskbar_bar2">BerkeOS Alt Bar 2</span></div>
+                        <div class="setup-edition-card so-card" data-taskbar="apple" onclick="selectSetupTaskbar(this)">
+                            <div class="so-pv tb-apple"><b class="bar"><em><u></u><u></u><u></u><u></u><u></u></em></b></div><span data-i18n="setup.taskbar_apple">Apple Alt Bar</span></div>
+                        <div class="setup-edition-card so-card" data-taskbar="win11" onclick="selectSetupTaskbar(this)">
+                            <div class="so-pv tb-win11"><b class="bar"><em><u class="st"></u><u></u><u></u><u></u></em><s></s></b></div><span data-i18n="setup.taskbar_win11">Windows 11 Alt Bar</span></div>
+                        <div class="setup-edition-card so-card" data-taskbar="berke" onclick="selectSetupTaskbar(this)">
+                            <div class="so-pv tb-berke"><b class="bar"><i class="st"></i><em><u></u><u></u><u></u><u></u></em><s></s></b></div><span data-i18n="setup.taskbar_berke">BerkeOS Alt Bar</span></div>
+</div>
+                </div>
+
+                <div class="setup-step-content" data-step="5" style="display:none;">
+                    <div class="so-asst">
+                        <div class="so-logo so-asst-logo"><span class="ring"></span><span class="ring r2"></span><span class="so-asst-orb" role="img" aria-label="BerkeAI"></span></div>
+                        <div class="so-asst-body">
+                            <h2 data-i18n="setup.asst_h">BerkeOS Asistanı</h2>
+                            <p class="so-lead" data-i18n="setup.asst_desc">BerkeAI sesli asistanını nasıl kullanmak istediğini seç. İstediğin zaman Ayarlar → Yapay Zeka'dan değiştirebilirsin.</p>
+                            <div class="so-asst-list">
+                                <label class="so-switch"><span class="tx" data-i18n="setup.asst_hotkey">Alt + A kısayoluyla asistanı aç</span>
+                                    <input type="checkbox" checked id="setup-asst-hotkey"><span class="sw"></span></label>
+                                <label class="so-switch"><span class="tx" data-i18n="setup.asst_speak">Cevapları sesli oku</span>
+                                    <input type="checkbox" checked id="setup-asst-speak"><span class="sw"></span></label>
+                                <label class="so-switch"><span class="tx" data-i18n="setup.asst_wake">"Hey Berke" uyandırma kelimesi (mikrofon izni ister)</span>
+                                    <input type="checkbox" id="setup-asst-wake"><span class="sw"></span></label>
+                            </div>
+                            <p class="so-hint" data-i18n="setup.asst_hint">Asistan için Ayarlar → Yapay Zeka bölümüne Groq API anahtarı eklemen gerekir.</p>
+                        </div>
+                    </div>
+                    <select id="setup-theme" hidden><option value="BerkeDefault" selected>BerkeDefault</option></select>
+                </div>
+
+                <div class="setup-step-content" data-step="6" style="display:none;">
+                    <h2 data-i18n="setup.pk_h">Çevrimdışı Paketler</h2>
+                    <p class="so-lead" data-i18n="setup.pk_desc">İnternetsiz çalışmasını istediğin motor ve kütüphaneleri seç ve şimdi indir. İstersen bu adımı atlayıp daha sonra Ayarlar → Gelişmiş Ayarlar'dan da indirebilirsin.</p>
+                    <div id="setup-pk-host" class="so-pk"></div>
+                </div>
+
+                <div class="setup-step-content" data-step="7" style="display:none;">
+                    <h2 data-i18n="setup.widgets_h">Widget Panosu</h2>
+                    <p class="so-lead" data-i18n="setup.widgets_desc">Masaüstünde saat, tarih ve müzik widget'larını göstermek ister misin?</p>
+                    <div class="so-wsplit">
+                        <label class="so-switch"><span class="tx" data-i18n="setup.feat_widgets">Masaüstü Widget Panosunu Göster</span>
+                            <input type="checkbox" checked id="feat-widgets"><span class="sw"></span></label>
+                        <div class="so-wmock" aria-hidden="true">
+                            <div class="wmusic"><i class="disc"><em class="lbl">&#9835;</em></i><i class="arm"></i><span><em class="t" data-i18n="setup.wp_now">Şimdi Çalıyor</em><b></b><u></u><s><s></s></s><p class="ctl"><small>0:00</small><small>0:00</small></p><p class="ctl2">&#9198;<q><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8.3 5.5 18.3 12 8.3 18.5z"/></svg></q>&#9197;</p></span></div>
+                            <div class="wweather"><div class="wtop"><span class="ic">&#9729;</span><strong>15°</strong><span class="wr"><b data-i18n="setup.wp_rain">Yağmurlu</b><small>20° / 11°</small></span></div><div class="wdays"><span><i data-i18n="setup.wp_d0">Bugün</i><br>20°</span><span><i data-i18n="setup.wp_d1">Sal</i><br>11°</span><span><i data-i18n="setup.wp_d2">Çar</i><br>8°</span><span><i data-i18n="setup.wp_d3">Per</i><br>14°</span><span><i data-i18n="setup.wp_d4">Cum</i><br>17°</span></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setup-step-content so-finish" data-step="8" style="display:none;">
+                    <div class="so-logo small"><span class="ring"></span><span class="ring r2"></span><img decoding="async" src="assets/icons/logo.webp" alt="BerkeOS"></div>
+                    <h2 data-i18n="setup.finishing_h">Kurulum Tamamlanıyor...</h2>
+                    <p data-i18n="setup.finishing_desc">BerkeOS cihazınıza kazınıyor...</p>
+                    <div class="so-track"><div id="setup-finish-progress"></div></div>
+                    <div class="so-fmeta"><span id="setup-finish-text" data-i18n="setup.preparing">Hazırlanıyor...</span><b id="setup-finish-pct">0%</b></div>
+                    <button type="button" class="so-cta" id="setup-finish-btn" onclick="finishSetup()" style="display:none;"><span data-i18n="setup.start_btn">BerkeOS'a Başla</span></button>
+                </div>
+            </div>
+
+            <footer class="so-foot" id="setup-foot">
+                <span class="so-fbrand"><img decoding="async" src="assets/icons/logo.webp" alt="">BerkeOS</span>
+                <span class="so-fhint">Enter ↵</span>
+                <button type="button" class="so-next" id="setup-next" onclick="setupNext()"><span data-i18n="setup.next">İleri</span></button>
+            </footer>
+        </div>
+    </div>
+
+    <div id="desktop">
+        <img id="desktop-watermark" src="assets/icons/logo.webp" alt="BerkeOS">
+        <div class="desktop-icons" id="desktop-icons">
+            <div id="desktop-select-box"></div>
+            <div class="desktop-icon" data-app="explorer" onclick="openApp('explorer')">
+                <img class="icon" src="assets/icons/apps/explorer.webp" alt="">
+                <span class="label" data-i18n="desktop.explorer">Dosya Gezgini</span>
+            </div>
+            <div class="desktop-icon" data-app="terminal" onclick="openApp('terminal')">
+                <img class="icon" src="assets/icons/apps/terminal.webp" alt="">
+                <span class="label" data-i18n="desktop.terminal">Terminal</span>
+            </div>
+            <div class="desktop-icon" data-app="settings" onclick="openApp('settings')">
+                <img class="icon" src="assets/icons/apps/settings.webp" alt="">
+                <span class="label" data-i18n="desktop.settings">Ayarlar</span>
+            </div>
+            <div class="desktop-icon" data-app="dw" onclick="openApp('dw')">
+                <img class="icon" src="assets/icons/apps/store.webp" alt="">
+                <span class="label" data-i18n="desktop.dw">BerkeDW</span>
+            </div>
+            <div class="desktop-icon" data-app="calculator" onclick="openApp('calculator')">
+                <img class="icon" src="assets/icons/apps/calculator.webp" alt="">
+                <span class="label" data-i18n="desktop.calculator">Hesap Makinesi</span>
+            </div>
+            <div class="desktop-icon" data-app="browser" onclick="openApp('browser')">
+                <img class="icon" src="assets/icons/apps/browser.webp" alt="">
+                <span class="label" data-i18n="desktop.browser">Tarayıcı</span>
+            </div>
+            <div class="desktop-icon" data-app="music" onclick="openApp('music')">
+                <img class="icon" src="assets/icons/apps/music.webp" alt="">
+                <span class="label" data-i18n="desktop.music">Müzik Çalar</span>
+            </div>
+            <div class="desktop-icon" data-app="recyclebin" onclick="openRecycleBin()">
+                <img class="icon" src="assets/icons/apps/recyclebin-empty.webp" alt="">
+                <span class="label" data-i18n="desktop.recyclebin">Çöp Kutusu</span>
+            </div>
+        </div>
+
+        <div id="desktop-widgets" oncontextmenu="event.preventDefault(); event.stopPropagation(); toggleWidgetEdit(event);">
+        </div>
+    </div>
+
+    <div id="widget-edit-toolbar">
+        <button onclick="widgetEditAction('back')" title="Geri al">↩</button>
+        <button onclick="widgetEditAction('magic')" title="Otomatik düzenle" data-i18n-title="html.auto_arrange">🪄</button>
+        <button onclick="widgetEditAction('refresh')" title="Yenile">🔄</button>
+        <div class="widget-add-wrap">
+            <button onclick="toggleWidgetAddMenu(event)" title="Ekle">+</button>
+        </div>
+        <button class="confirm" onclick="widgetEditAction('done')" title="Bitti">✓</button>
+    </div>
+
+    <div id="taskbar">
+        <div class="taskbar-start" onclick="toggleStartMenu()">
+            <img class="logo" src="assets/icons/app-icon.webp" alt="Başlat">
+            <span class="label">Başlat</span>
+        </div>
+        <input class="taskbar-search" type="text" placeholder="Her şeyi ara" data-i18n-placeholder="taskbar.search_placeholder" id="taskbar-search" onfocus="filterStartMenu(this.value)" oninput="filterStartMenu(this.value)">
+        <div class="taskbar-pinned">
+            <div class="pin-icon" data-app="explorer" onclick="openApp('explorer')" title="Dosya Gezgini"><img decoding="async" src="assets/icons/apps/explorer.webp" alt=""></div>
+            <div class="pin-icon" data-app="browser" onclick="openApp('browser')" title="Tarayıcı" data-i18n-title="html.browser"><img decoding="async" src="assets/icons/apps/browser.webp" alt=""></div>
+            <div class="pin-icon" data-app="music" onclick="openApp('music')" title="Müzik" data-i18n-title="html.music"><img decoding="async" src="assets/icons/apps/music.webp" alt=""></div>
+            <div class="pin-icon" data-app="settings" onclick="openApp('settings')" title="Ayarlar"><img decoding="async" src="assets/icons/apps/settings.webp" alt=""></div>
+        </div>
+        <div class="taskbar-apps" id="taskbar-apps"></div>
+        <div class="taskbar-desktops" id="taskbar-desktops"></div>
+        <div id="vd-flyout" class="vd-flyout"></div>
+        <div class="taskbar-tray">
+            <span class="tray-item" id="tray-overflow-btn" onclick="toggleTrayOverflow(event)" title="Gizli simgeleri göster" data-i18n-title="taskbar.tray_overflow">
+                <span class="chevron">▲</span>
+                <span class="tray-overflow-dot" id="tray-overflow-dot" style="display:none;"></span>
+            </span>
+            <span class="tray-item icon-svg" id="wifi-icon" onclick="toggleWifi()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a16 16 0 0 1 20 0"/><path d="M5 12a11 11 0 0 1 14 0"/><path d="M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="tray-item icon-svg" id="volume-icon" onclick="toggleVolume()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a9 9 0 0 1 0 12"/></svg></span>
+            <span class="tray-item battery" id="tray-battery" onclick="toggleBatteryPanel(this)" style="cursor:pointer;">
+                <span class="battery-bar">
+                    <div class="fill" id="battery-fill" style="width:85%;"></div>
+                    <div class="tip"></div>
+                </span>
+                <span id="battery-text">85%</span>
+            </span>
+            <span class="clock" id="taskbar-clock" onclick="toggleCalendar()">
+                <span id="clock-time">00:00</span>
+                <span class="date" id="clock-date">01 Oca 2026</span>
+            </span>
+            <span class="show-desktop-strip" id="show-desktop-strip" onclick="showDesktop()" title="Masaüstünü Göster" data-i18n-title="taskbar.show_desktop"></span>
+        </div>
+        <div id="tray-overflow-panel" class="tray-overflow-panel">
+            <div class="tray-overflow-ai-btn" onclick="toggleAI(); toggleTrayOverflow(null, true);">
+                <span class="tray-ai-icon icon-svg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3.5 3.5 0 0 0 2 6 3 3 0 0 0 3 2.5"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3.5 3.5 0 0 1-2 6 3 3 0 0 1-3 2.5"/><path d="M9 3v16.5"/><path d="M15 3v16.5"/></svg></span>
+                <div>
+                    <div class="tray-ai-title">BerkeAI</div>
+                    <div class="tray-ai-sub" data-i18n="taskbar.berkeai_open">Sohbeti aç</div>
+                </div>
+            </div>
+            <div class="tray-overflow-divider"></div>
+            <div class="tray-overflow-grid" id="tray-overflow-grid">
+                <div class="tray-overflow-cell" onclick="startVoiceCommand(); toggleTrayOverflow(null, true);" title="Sesli Komut" data-i18n-title="taskbar.voice_command">
+                    <span class="tray-item icon-svg" id="mic-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></span><span class="tray-overflow-label" data-i18n="taskbar.voice_command">Sesli Komut</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="takeScreenshot(); toggleTrayOverflow(null, true);" title="Ekran Görüntüsü" data-i18n-title="taskbar.screenshot">
+                    <span class="tray-item icon-svg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 21 20"/><path d="M8.5 16 21 4"/></svg></span><span class="tray-overflow-label" data-i18n="taskbar.screenshot">Ekran Görüntüsü</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="toggleClipboardPanel(); toggleTrayOverflow(null, true);" title="Pano Geçmişi" data-i18n-title="taskbar.clipboard">
+                    <span class="tray-item icon-svg" id="clipboard-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h6"/></svg></span><span class="tray-overflow-label" data-i18n="taskbar.clipboard">Pano Geçmişi</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="togglePowerModeMenu(); toggleTrayOverflow(null, true);" title="Güç Modu" data-i18n-title="taskbar.power_mode">
+                    <span class="tray-item icon-svg" id="power-mode-badge"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7 2.5 13a2.5 2.5 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0L19 7z"/></svg></span><span class="tray-overflow-label" data-i18n="taskbar.power_mode">Güç Modu</span>
+                </div>
+                <div class="tray-overflow-cell notification-bell" onclick="showNotificationPanel(); toggleTrayOverflow(null, true);" title="Bildirimler" data-i18n-title="taskbar.notifications">
+                    <span class="tray-item"><span class="bell-icon icon-svg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span class="notif-badge" id="notif-badge" style="display:none;">0</span></span><span class="tray-overflow-label" data-i18n="taskbar.notifications">Bildirimler</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="toggleMagnifier(); toggleTrayOverflow(null, true);" title="Büyüteç" data-i18n-title="appname.magnifier">
+                    <span class="tray-item icon-svg" id="magnifier-tray-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></span><span class="tray-overflow-label" data-i18n="appname.magnifier">Büyüteç</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="WidgetBoard.toggle(); toggleTrayOverflow(null, true);" title="Widget'lar (Alt+W)" data-i18n-title="html.widgets_alt">
+                    <span class="tray-item icon-svg" id="widgets-tray-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg></span><span class="tray-overflow-label" data-i18n="tray.widgets">Widget'lar</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="QuickActions.toggle(); toggleTrayOverflow(null, true);" title="Hızlı İşlemler (Alt+Q)" data-i18n-title="html.quick_alt">
+                    <span class="tray-item icon-svg" id="qa-tray-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="14" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="8" cy="12" r="2"/><path d="M4 18h9"/><path d="M17 18h3"/><circle cx="14" cy="18" r="2"/></svg></span><span class="tray-overflow-label" data-i18n="tray.quick">Hızlı İşlemler</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="VirtualKeyboard.toggle(); toggleTrayOverflow(null, true);" title="Ekran Klavyesi (Alt+K)" data-i18n-title="html.vk_alt">
+                    <span class="tray-item icon-svg" id="vk-tray-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h0M9 10h0M12 10h0M15 10h0M18 10h0M6 14h12"/></svg></span><span class="tray-overflow-label" data-i18n="tray.vk">Ekran Klavyesi</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="AirDrop.open(); toggleTrayOverflow(null, true);" title="BerkeDrop — Yakındaki Cihaza Gönder" data-i18n-title="html.airdrop">
+                    <span class="tray-item icon-svg" id="airdrop-tray-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a6 6 0 0 1 7 0"/><path d="M5.5 5.5a10.5 10.5 0 0 1 13 0"/></svg></span><span class="tray-overflow-label">BerkeDrop</span>
+                </div>
+                <div class="tray-overflow-cell" id="privacy-indicator-cell" style="display:none;" onclick="openApp('settings'); switchSettingsTab('security'); toggleTrayOverflow(null, true);" title="Gizlilik">
+                    <span class="tray-item icon-svg" id="privacy-indicator"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></span><span class="tray-overflow-label">Gizlilik</span>
+                </div>
+                <div class="tray-overflow-cell" id="tray-dnd-cell" onclick="trayToggleDND()" title="Rahatsız Etme" data-i18n-title="taskbar.dnd">
+                    <span class="tray-item icon-svg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="tray-overflow-label" data-i18n="taskbar.dnd">Rahatsız Etme</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="toggleTrayOverflow(null, true); if (typeof lockScreen === 'function') lockScreen();" title="Ekranı Kilitle" data-i18n-title="taskbar.lock">
+                    <span class="tray-item icon-svg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="tray-overflow-label" data-i18n="taskbar.lock">Ekranı Kilitle</span>
+                </div>
+                <div class="tray-overflow-cell" onclick="openApp('screenrecorder'); toggleTrayOverflow(null, true);" title="Ekran Kaydı" data-i18n-title="taskbar.screenrec">
+                    <span class="tray-item icon-svg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></span><span class="tray-overflow-label" data-i18n="taskbar.screenrec">Ekran Kaydı</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dock" style="display:none !important;"></div>
+
+    <div id="ai-widget" class="glass" style="display:none;">
+        <div class="header">
+            <div class="title">
+                <span id="ai-job-title">🧠 BerkeAI</span>
+                <span class="status"></span>
+                <span class="mode-label" id="ai-mode-label">(User)</span>
+            </div>
+            <div style="display:flex;gap:4px;align-items:center;">
+                <select id="ai-job-mode-select" onchange="switchAiModeInWidget(this.value)" title="İş: BerkeAI / Berke CLI / Berke Agent" data-i18n-title="html.ai_job" style="font-size:11px;background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:2px 4px;">
+                    <option value="ai">🤖 BerkeAI</option>
+                    <option value="cli">⌨️ Berke CLI</option>
+                    <option value="agent">🧭 Berke Agent</option>
+                </select>
+                <button class="plan-mode-btn" id="ai-plan-mode-btn" onclick="togglePlanModeUI()" title="Görev zinciri modu: plan çıkar, onayla, sonra çalıştırır" data-i18n-title="html.plan_mode">🗺️</button>
+                <button class="clear-btn" onclick="clearAIConversation()" title="Konuşmayı temizle" data-i18n-title="html.clear_chat">🧹</button>
+                <button class="close-btn" onclick="toggleAI()">✕</button>
+            </div>
+        </div>
+        <div id="agent-status-panel" style="display:none;padding:8px 12px;background:rgba(0,212,255,0.06);border-bottom:1px solid rgba(0,212,255,0.15);font-size:11.5px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span id="agent-status-line" style="opacity:0.9;">🧭 BERKE AGENT</span>
+                <div style="display:flex;gap:4px;">
+                    <button onclick="viewAgentChangesUI()" title="Değişiklik özetini gör" data-i18n-title="html.view_changes" style="font-size:10.5px;padding:2px 6px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:5px;color:#ccc;cursor:pointer;">📋 Değişiklikler</button>
+                    <button id="agent-cancel-btn" onclick="cancelAgentTaskUI()" title="Görevi iptal et" data-i18n-title="html.cancel_task" style="font-size:10.5px;padding:2px 6px;background:rgba(255,92,92,0.12);border:1px solid rgba(255,92,92,0.25);border-radius:5px;color:#FF5C5C;cursor:pointer;">⏹️ İptal</button>
+                    <button onclick="rollbackAgentTaskUI()" title="Dosya değişikliklerini geri al" data-i18n-title="html.rollback" style="font-size:10.5px;padding:2px 6px;background:rgba(255,193,7,0.12);border:1px solid rgba(255,193,7,0.25);border-radius:5px;color:#FFC107;cursor:pointer;">↩️ Geri Al</button>
+                    <button onclick="toggleAgentContextDebugUI()" title="Context Debug panelini aç/kapat" data-i18n-title="html.ctx_debug" style="font-size:10.5px;padding:2px 6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:5px;color:#999;cursor:pointer;">🧪</button>
+                </div>
+            </div>
+            <div id="agent-plan-list" style="margin-top:4px;opacity:0.85;white-space:pre-line;"></div>
+            <div id="agent-context-debug" style="display:none;margin-top:6px;padding:6px 8px;background:rgba(255,255,255,0.04);border:1px dashed rgba(255,255,255,0.12);border-radius:5px;opacity:0.8;white-space:pre-line;font-size:10.5px;"></div>
+        </div>
+        <div class="chat-body" id="ai-chat-body">
+            <div class="msg ai">👋 Merhaba! Ben BerkeAI v7.0.<br>💡 Soru sormak için yazmaya başla...</div>
+        </div>
+        <div id="ai-attachment-preview" class="ai-attachment-preview" style="display:none;"></div>
+        <div class="chat-input">
+            <input type="file" id="ai-file-input" accept="image/*,.txt,.md,.js,.css,.html,.json,.csv,.py,.log" style="display:none;" onchange="handleAIFileAttach(this)">
+            <button class="attach-btn" onclick="document.getElementById('ai-file-input').click()" title="Dosya/görsel ekle" data-i18n-title="html.attach">📎</button>
+            <button class="attach-btn" onclick="captureScreenForAI()" title="Ekranı yakala ve BerkeAI'ye göster" data-i18n-title="html.capture_screen">👁️</button>
+            <input type="text" id="ai-input" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter') sendAIMessage()">
+            <button onclick="sendAIMessage()">➤</button>
+            <button id="ai-stop-btn" class="stop-btn" onclick="BerkeAI.abortCurrent()" title="Durdur" style="display:none;"><span class="app-icon" data-icon="stop"></span></button>
+        </div>
+        <div class="footer">
+            <span class="status-error" id="ai-api-status">🔑 API: ❌ Anahtar gerekli</span>
+            <span class="model" id="ai-model-info">🤖 GPT-OSS-20B</span>
+        </div>
+    </div>
+    <button id="ai-toggle" onclick="toggleAI()">🧠</button>
+
+    <div id="context-menu">
+        <div class="item" data-ctx="newFolder" onclick="contextAction('newFolder')"><span class="icon icon-svg" data-icon="folder"></span> <span data-i18n="context.new_folder">Yeni Klasör</span></div>
+        <div class="item" data-ctx="newFile" onclick="contextAction('newFile')"><span class="icon icon-svg" data-icon="file"></span> <span data-i18n="context.new_file">Yeni Metin Belgesi</span></div>
+        <div class="item" data-ctx="installApp" onclick="if (typeof AppPackageManager !== 'undefined') AppPackageManager.promptInstallFromDisk(); document.getElementById('context-menu').classList.remove('active');"><span class="icon icon-svg" data-icon="box"></span> <span data-i18n="context.install_app">Uygulama Kur...</span></div>
+        <div class="item" data-ctx="installGame" onclick="GameInstaller.open(); document.getElementById('context-menu').classList.remove('active');"><span class="icon icon-svg" data-icon="gamepad"></span> <span data-i18n="context.install_game">Oyun Kur...</span></div>
+        <div class="divider"></div>
+        <div class="item" data-ctx="paste" onclick="contextAction('paste')"><span class="icon icon-svg" data-icon="clipboard"></span> <span data-i18n="context.paste">Yapıştır</span></div>
+        <div class="divider"></div>
+        <div class="item" data-ctx="refresh" onclick="contextAction('refresh')"><span class="icon icon-svg" data-icon="refresh"></span> <span data-i18n="context.refresh">Yenile</span></div>
+        <div class="divider"></div>
+        <div class="item has-sub" data-ctx="arrange" onclick="contextToggleSub(event, this)"><span class="icon icon-svg" data-icon="layout"></span> <span data-i18n="context.arrange">Simgeleri Hizala / Sırala</span><span class="sub-arrow">›</span>
+            <div class="submenu">
+                <div class="item" onclick="event.stopPropagation(); contextAction('sortName')"><span data-i18n="context.sort_name">Ada Göre</span></div>
+                <div class="item" onclick="event.stopPropagation(); contextAction('sortType')"><span data-i18n="context.sort_type">Türe Göre</span></div>
+                <div class="item" onclick="event.stopPropagation(); contextAction('sortDate')"><span data-i18n="context.sort_date">Tarihe Göre</span></div>
+                <div class="divider"></div>
+                <div class="item" onclick="event.stopPropagation(); contextAction('alignGrid')"><span data-i18n="context.align_grid">Izgaraya Hizala</span></div>
+            </div>
+        </div>
+        <div class="item has-sub" data-ctx="view" onclick="contextToggleSub(event, this)"><span class="icon icon-svg" data-icon="monitor"></span> <span data-i18n="context.view">Görünüm</span><span class="sub-arrow">›</span>
+            <div class="submenu">
+                <div class="item" data-view-size="32" onclick="event.stopPropagation(); contextAction('viewSmall')"><span class="check">✓</span><span data-i18n="context.view_small">Küçük Simgeler</span></div>
+                <div class="item" data-view-size="42" onclick="event.stopPropagation(); contextAction('viewMedium')"><span class="check">✓</span><span data-i18n="context.view_medium">Orta Simgeler</span></div>
+                <div class="item" data-view-size="64" onclick="event.stopPropagation(); contextAction('viewLarge')"><span class="check">✓</span><span data-i18n="context.view_large">Büyük Simgeler</span></div>
+            </div>
+        </div>
+        <div class="divider"></div>
+        <div class="item" data-ctx="widgets" onclick="contextAction('widgets')"><span class="icon icon-svg" data-icon="layout"></span> <span data-i18n="context.widgets">Widgetlar</span></div>
+        <div class="item" data-ctx="wallpaper" onclick="contextAction('wallpaper')"><span class="icon icon-svg" data-icon="image"></span> <span data-i18n="context.change_wallpaper">Duvar Kağıdını Değiştir</span></div>
+        <div class="item" data-ctx="terminalHere" onclick="contextAction('terminalHere')"><span class="icon icon-svg" data-icon="terminal"></span> <span data-i18n="context.open_terminal_here">Terminal Burada Aç</span></div>
+        <div class="item" data-ctx="personalize" onclick="contextAction('personalize')"><span class="icon icon-svg" data-icon="brush"></span> <span data-i18n="context.personalize">Kişiselleştir</span></div>
+    </div>
+
+    <div id="start-menu">
+        <div class="start-menu-body">
+            <div class="start-menu-right">
+                <input class="search-input" type="text" placeholder="Uygulama ara..." id="start-search" oninput="filterStartMenu(this.value)">
+            </div>
+
+            <div class="start-menu-scroll">
+                <div class="sm-section-title" data-i18n="start.pinned">📌 Sabitlenenler</div>
+                <div class="favorites" id="start-favorites">
+                    <div class="item" onclick="openApp('terminal')"><span class="icon">💻</span> <span data-i18n="desktop.terminal">Terminal</span></div>
+                    <div class="item" onclick="openApp('explorer')"><span class="icon">📁</span> <span data-i18n="desktop.explorer">Dosya Gezgini</span></div>
+                    <div class="item" onclick="openApp('settings')"><span class="icon">⚙️</span> <span data-i18n="desktop.settings">Ayarlar</span></div>
+                    <div class="item" onclick="openApp('dw')"><span class="icon">🛒</span> <span data-i18n="desktop.dw">BerkeDW</span></div>
+                    <div class="item" onclick="openApp('notepad')"><span class="icon">📝</span> <span data-i18n="desktop.notepad">Not Defteri</span></div>
+                    <div class="item" onclick="openApp('browser')"><span class="icon">🌐</span> <span data-i18n="desktop.browser">Tarayıcı</span></div>
+                    <div class="item" onclick="openApp('music')"><span class="icon">🎵</span> <span data-i18n="desktop.music">Müzik Çalar</span></div>
+                    <div class="item" onclick="openApp('calculator')"><span class="icon">🧮</span> <span data-i18n="desktop.calculator">Hesap Makinesi</span></div>
+                </div>
+
+                <div class="recent">
+                    <div class="sm-section-title" data-i18n="start.recent_added">📌 Son Eklenenler</div>
+                    <div id="start-recent"></div>
+                </div>
+
+                <div class="sm-section-title" data-i18n="start.all_apps">🧩 Tüm Uygulamalar</div>
+                <div class="app-list" id="start-app-list"></div>
+                <div class="start-file-list" id="start-file-list"></div>
+            </div>
+
+            <div class="start-menu-left">
+                <div class="user" onclick="openSwitchUserScreen()" style="cursor:pointer;" title="Kullanıcı Değiştir" data-i18n-title="html.switch_user">
+                    <span class="avatar" id="start-avatar">👨‍💻</span>
+                    <div>
+                        <div class="name" id="start-username">Berke</div>
+                        <div class="role" id="start-role">Administrator</div>
+                    </div>
+                </div>
+                <div class="power">
+                    <button onclick="openSwitchUserScreen()" title="Kullanıcı Değiştir" data-i18n-title="html.switch_user">👥<span data-i18n="start.switch_user">Kullanıcı Değiştir</span></button>
+                    <button onclick="lockScreen()" title="Kilitle">🔒<span data-i18n="start.lock">Kilitle</span></button>
+                    <button onclick="systemAction('sleep')" title="Uyku">💤<span data-i18n="start.sleep">Uyku</span></button>
+                    <button onclick="systemAction('reboot', event)" title="Yeniden Başlat" data-i18n-title="html.restart">🔄<span data-i18n="start.restart">Yeniden Başlat</span></button>
+                    <button onclick="systemAction('shutdown')" title="Kapat">⏻<span data-i18n="start.shutdown">Kapat</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+
+    <div id="window-container" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:10;pointer-events:none;"></div>
+
+    <div id="game-installer-modal" class="gi-modal">
+        <div class="gi-box">
+            <div class="gi-header">
+                <span id="gi-title" data-i18n="gameinstaller.title">🎮 Oyun Kur</span>
+                <span id="gi-step-label" class="gi-step-label"></span>
+                <span class="gi-close" onclick="GameInstaller.close()">✕</span>
+            </div>
+            <div id="gi-body" class="gi-body"></div>
+            <div class="gi-footer">
+                <button id="gi-back-btn" class="btn-secondary" onclick="GameInstaller.back()" data-i18n="gameinstaller.back_btn">← Geri</button>
+                <button id="gi-next-btn" class="btn-primary">İleri →</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/core/i18n.js"></script>
+    <script src="js/core/lite2-core.js"></script>
+    <script src="js/core/achievements.js"></script>
+    <script src="js/core/idle.js"></script>
+    <script src="js/core/lazy-loader.js"></script>
+    <script src="js/core/lazy-css.js"></script>
+    <script src="js/core/lazy-modules.js"></script>
+    <script src="js/core/avatar-utils.js"></script>
+    <script src="js/security/sanitize.js"></script>
+    <script src="js/ui/os-dialog.js"></script>
+    <script src="js/security/secure-storage.js"></script>
+    <script src="js/security/passkey-login.js"></script>
+    <script src="js/ui/icon-packs.js"></script>
+    <script src="js/ui/icon-extras.js"></script>
+    <script src="js/ui/app-icons.js"></script>
+    <script src="js/ui/app-menu-core.js"></script>
+    <script src="js/ui/tray-icons.js"></script>
+    <script src="js/security/app-permissions.js"></script>
+
+    <script src="boot/advanced-setup/boot-options.js"></script>
+    <script src="js/core/lock-cover.js"></script>
+    <script src="js/core/lock-cover-edit.js"></script>
+    <script src="js/core/boot-flow.js"></script>
+    <script src="js/core/ntp-clock.js"></script>
+    <script src="js/core/berkeos.js"></script>
+    <script src="js/core/berkecoin.js"></script>
+    <script src="js/core/hardware.js"></script>
+    <script src="js/core/system-users.js"></script>
+    <script src="js/core/themes.js"></script>
+    <script src="js/core/custom-theme.js"></script>
+    <script src="js/ui/account-center.js"></script>
+    <script src="js/core/personalization.js"></script>
+    <script src="js/core/power-modes.js"></script>
+    <script src="js/core/power-manager.js"></script>
+    <script src="js/core/virtual-desktops.js"></script>
+    <script src="js/core/window-theme.js"></script>
+    <script src="js/ui/close-fx.js"></script>
+    <script src="js/ui/liquid-glass.js"></script>
+
+    <script src="js/vfs/berkedb.js"></script>
+    <script src="js/utils/sound-fx.js"></script>
+    <script src="js/vfs/virtual-fs.js"></script>
+    <script src="js/vfs/trash-policy.js"></script>
+    <script src="js/vfs/real-fs.js"></script>
+    <script src="js/vfs/backup-manager.js"></script>
+    <script src="js/vfs/system-repair.js"></script>
+    <script src="js/vfs/file-versioning.js"></script>
+    <script src="js/vfs/git-sim.js"></script>
+    <script src="js/vfs/git-diff-view.js"></script>
+
+    <script src="js/core/tab-sync.js"></script>
+    <script src="js/core/user-bridge.js"></script>
+    <script src="js/plugins/berkecloud.js"></script>
+
+    <script src="js/core/app-package-manager.js"></script>
+    <script src="js/core/file-associations.js"></script>
+    <script src="js/core/font-registry.js"></script>
+
+    <script src="js/ai/ai-context.js"></script>
+    <script src="js/ai/ai-token-manager.js"></script>
+    <script src="js/ai/berke-ai.js"></script>
+    <script src="js/ai/local-llm.js"></script>
+    <script src="js/ai/berke-agent.js"></script>
+    <script src="js/ai/ai-markdown.js"></script>
+    <script src="js/ui/ai-response-ui.js"></script>
+    <script src="js/ai/api-key-manager.js"></script>
+    <script src="js/ai/image-api-key-manager.js"></script>
+    <script src="js/ai/youtube-api-key-manager.js"></script>
+    <script src="js/ai/duckduckgo-search.js"></script>
+    <script src="js/ai/web-search.js"></script>
+    <script src="js/ai/voice-commands.js"></script>
+    <script src="js/ai/text-to-speech.js"></script>
+    <script src="js/ai/berke-assistant.js"></script>
+
+    <script src="js/ui/desktop.js"></script>
+    <script src="js/ui/selection-merge.js"></script>
+    <script src="js/ui/taskbar.js"></script>
+    <script src="js/ui/start-folders.js"></script>
+    <script src="js/ui/network-panel.js"></script>
+    <script src="js/ui/windows.js"></script>
+    <script src="js/ui/sticky-desk.js"></script>
+    <script src="js/ui/taskbar-peek.js"></script>
+    <script src="js/ui/konami.js"></script>
+    <script src="js/ui/alt-tab.js"></script>
+    <script src="js/core/session-restore.js"></script>
+    <script src="js/core/workspaces.js"></script>
+    <script src="js/core/automation.js"></script>
+    <script src="js/core/startup-apps.js"></script>
+    <script src="js/core/url-launcher.js"></script>
+    <script src="js/ui/snap-layouts.js"></script>
+    <script src="js/ui/notifications.js"></script>
+    <script src="js/ui/focus-mode.js"></script>
+    <script src="js/ui/hot-corners.js"></script>
+    <script src="js/ui/context-menu.js"></script>
+    <script src="js/ui/app-context-menu.js"></script>
+    <script src="js/ui/file-icons.js"></script>
+    <script src="js/ui/desktop-files.js"></script>
+    <script src="js/ui/clipboard-history.js"></script>
+    <script src="js/core/settings-backup.js"></script>
+    <script src="js/ui/live-wallpaper-modes.js"></script>
+    <script src="js/ui/live-wallpaper.js"></script>
+    <script src="js/ui/video-wallpaper.js"></script>
+    <script src="js/ui/gyro-parallax.js"></script>
+    <script src="js/ui/galaxy-wallpaper.js"></script>
+    <script src="js/ui/hexells-wallpaper.js"></script>
+    <script src="js/ui/system-monitor.js"></script>
+    <script src="js/ui/widget-editor.js"></script>
+    <script src="js/ui/plugin-widgets.js"></script>
+    <script src="js/ui/widget-news.js"></script>
+    <script src="js/ui/widget-board.js"></script>
+    <script src="js/ui/screensaver.js"></script>
+    <script src="js/ui/setup.js"></script>
+
+    <script src="js/apps/explorer.js"></script>
+    <script src="js/apps/explorer-glass.js"></script>
+    <script src="js/ai/berkeai-photo-search.js"></script>
+    <script src="js/ai/local-image.js"></script>
+    <script src="js/ai/local-image-ui.js"></script>
+    <script src="js/ui/ocr-service.js"></script>
+    <script src="js/ui/global-search.js"></script>
+    <script src="js/ui/content-search.js"></script>
+    <script src="js/ui/global-undo.js"></script>
+    <script src="js/core/cron-boot.js"></script>
+    <script src="js/ui/command-palette.js"></script>
+    <script src="js/ui/lite3-shell.js"></script>
+    <script src="js/ui/window-tabs.js"></script>
+    <script src="js/ui/widget-dnd.js"></script>
+    <script src="js/ui/spotlight.js"></script>
+    <script src="js/ui/pm-autofill.js"></script>
+    <script src="js/ui/quick-actions.js"></script>
+    <script src="js/ui/fullscreen-hotkey.js"></script>
+    <script src="js/ui/brightness.js"></script>
+    <script src="js/ui/cursor-packs.js"></script>
+    <script src="js/ui/ai-context-actions.js"></script>
+    <script src="js/ui/virtual-keyboard.js"></script>
+    <script src="js/apps/music.js"></script>
+    <script src="js/ui/music-widgets.js"></script>
+    <script src="js/ui/weather-widgets.js"></script>
+    <script src="js/ui/clock-widgets.js"></script>
+    <script src="js/ui/photo-widgets.js"></script>
+    <script src="js/ui/widget-theme.js"></script>
+    <script src="js/ui/widget-defaults.js"></script>
+    <script src="js/apps/notepad.js"></script>
+    <script src="js/plugins/weather-service.js"></script>
+    <script src="js/plugins/weather-widget.js"></script>
+    <script src="js/plugins/apod-wallpaper.js"></script>
+    <script src="js/plugins/museum-wallpaper.js"></script>
+    <script src="js/plugins/wikipedia-wallpaper.js"></script>
+    <script src="js/plugins/unsplash-wallpaper.js"></script>
+
+    <script src="js/apps/archive-manager.js"></script>
+    <script src="js/apps/explorer-extras.js"></script>
+    <script src="js/apps/explorer-marquee.js"></script>
+    <script src="js/apps/berke-dw.js"></script>
+    <script src="js/apps/game-installer.js"></script>
+    <script src="js/core/lite4-core.js"></script>
+    <script src="js/ui/shortcut-extras.js"></script>
+    <script src="js/apps/developer-center.js"></script>
+    <script src="js/apps/clock-app.js"></script>
+    <script src="js/apps/clock-focus.js"></script>
+    <script src="js/utils/qr.js"></script>
+    <script src="js/apps/airdrop.js"></script>
+    <script src="js/apps/berke-remote.js"></script>
+    <script src="js/apps/phone-bridge.js"></script>
+    <script src="js/vfs/file-tags.js"></script>
+    <script src="js/apps/sandbox.js"></script>
+    <script src="js/ui/window-controls-style.js"></script>
+    <script src="js/ui/apple-dock.js"></script>
+    <script src="js/ui/taskbar-position.js"></script>
+    <script src="js/ui/win11-taskbar.js"></script>
+    <script src="js/ui/bar2-taskbar.js"></script>
+    <script src="js/ui/bar2-start.js"></script>
+    <script src="js/ui/aurora-bar.js"></script>
+    <script src="js/ui/bar-options.js"></script>
+    <script src="js/ui/menubar.js"></script>
+    <script src="js/ui/emoji-free.js"></script>
+    <script src="js/core/edition-themes.js"></script>
+    <script src="js/ui/modal-window.js"></script>
+    <script src="js/ui/taskbar-context.js"></script>
+    <script src="js/core/lite5.js"></script>
+    <script src="js/core/lite6-core.js"></script>
+    <script src="js/ui/lite7.js"></script>
+    <script src="js/i18n/wow-i18n.js"></script>
+    <script src="js/ui/recall.js"></script>
+    <script src="js/apps/shader-studio.js"></script>
+    <script src="js/apps/berkebeat.js"></script>
+    <script src="js/apps/screen-time.js"></script>
+    <script src="js/ui/share-desktop.js"></script>
+    <script src="js/ui/motion-control.js"></script>
+    <script src="js/ui/operator.js"></script>
+    <script src="js/apps/berke-flow.js"></script>
+    <script src="js/apps/hacker-academy.js"></script>
+    <script src="js/apps/studio-silence-cut.js"></script>
+    <script src="js/apps/desk3d-xr.js"></script>
+    <script src="js/apps/retro-rewind.js"></script>
+    <script src="js/apps/pet-memory.js"></script>
+    <script src="js/ui/multi-instance.js"></script>
+    <script src="js/core/desk3d-core.js"></script>
+    <script src="js/core/berke3d-core.js"></script>
+    <script src="js/ui/notif-style.js"></script>
+    <script src="js/ui/desk-fx.js"></script>
+    <script src="js/ui/quick-peek.js"></script>
+    <script src="js/ui/live-activities.js"></script>
+    <script src="js/ui/perf-guard.js"></script>
+
+    <script src="js/recovery/update-log.js"></script>
+    <script src="js/recovery/update-manager.js"></script>
+
+    <script src="js/security/firewall.js"></script>
+    <script src="js/security/idle-lock.js"></script>
+    <script src="js/security/file-encryption.js"></script>
+    <script src="js/security/kernel-protection.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js', { scope: './' })
+                    .then(() => navigator.serviceWorker.ready)
+                    .then((reg) => {
+                        const ask = () => { if (reg.active) reg.active.postMessage('precache-lazy'); };
+                        if (typeof requestIdleCallback === 'function') requestIdleCallback(ask, { timeout: 15000 });
+                        else setTimeout(ask, 8000);
+                    })
+                    .catch((err) => console.warn('BerkeOS: service worker kaydı başarısız oldu', err));
+            });
+        }
+
+        window.BerkeInstallPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            window.BerkeInstallPrompt = e;
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.style.display = '';
+        });
+        window.addEventListener('appinstalled', () => {
+            window.BerkeInstallPrompt = null;
+            const btn = document.getElementById('pwa-install-btn');
+            if (btn) btn.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>

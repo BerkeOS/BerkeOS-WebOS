@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script src="../../js/core/sandbox-compat.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BerkeOS Advanced Setup</title>
+    <link rel="icon" type="image/x-icon" href="../../assets/icons/favicon.ico">
+    <link rel="stylesheet" href="advanced-setup.css">
+    <link rel="stylesheet" href="boot-anim.css">
+</head>
+<body>
+<div id="as-intro" class="as-intro" aria-hidden="true">
+    <div class="as-intro-grid"></div>
+    <div class="as-intro-glow"></div>
+    <div class="as-intro-scan"></div>
+    <div class="as-intro-vig"></div>
+    <div class="as-intro-logo">
+        <span class="as-ring r3"></span><span class="as-ring"></span><span class="as-ring r2"></span>
+        <img src="../../assets/icons/logo-blue.webp" alt="">
+    </div>
+    <h2 class="as-intro-title" data-t="BERKEOS ADVANCED SETUP">BERKEOS ADVANCED SETUP</h2>
+    <div class="as-intro-log"></div>
+    <div class="as-intro-bar"><div class="as-intro-track"><div class="as-intro-fill"></div></div><span class="as-intro-pct">0%</span></div>
+    <div class="as-intro-skip"></div>
+</div>
+<div id="as-root" class="as-root" aria-live="off">
+    <header class="as-header">
+        <div class="as-brand">
+            <img class="as-logo" src="../../assets/icons/logo-blue.webp" alt="" width="28" height="28">
+            <div>
+                <h1 id="as-title" class="as-title">BERKEOS ADVANCED SETUP</h1>
+                <p id="as-notice" class="as-notice"></p>
+            </div>
+        </div>
+        <div class="as-header-right">
+            <span id="as-status" class="as-status" role="status"></span>
+            <div id="as-langs" class="as-langs" role="group" aria-label="Language"></div>
+        </div>
+    </header>
+
+    <main class="as-main">
+        <nav id="as-cats" class="as-cats" aria-label="Categories"></nav>
+        <section id="as-panel" class="as-panel" aria-live="polite"></section>
+    </main>
+
+    <footer class="as-footer">
+        <div id="as-hints" class="as-hints"></div>
+        <div class="as-footer-btns">
+            <button id="as-btn-discard" class="as-btn" type="button"></button>
+            <button id="as-btn-save" class="as-btn as-btn-primary" type="button"></button>
+        </div>
+    </footer>
+</div>
+<div id="as-overlay" class="as-overlay" hidden></div>
+<div id="as-toast" class="as-toast" role="status" hidden></div>
+
+<script src="as-intro.js"></script>
+<script src="../../js/core/themes.js"></script>
+<script src="../../js/core/window-theme.js"></script>
+<script src="i18n.js"></script>
+<script src="boot-core.js"></script>
+<script src="boot-anim.js"></script>
+<script src="settings-registry.js"></script>
+<script src="advanced-setup.js"></script>
+</body>
+</html>

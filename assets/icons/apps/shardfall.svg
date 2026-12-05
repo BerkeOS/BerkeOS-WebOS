@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="SHARDFALL">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1530"/><stop offset="1" stop-color="#2a0f2e"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3be7ff"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#3be7ff" stop-opacity=".35"/><stop offset="1" stop-color="#3be7ff" stop-opacity="0"/></radialGradient>
+    <clipPath id="c"><rect width="128" height="128" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="128" height="128" fill="url(#bg)"/><rect width="128" height="128" fill="url(#glow)"/>
+    <path d="M0 98 128 78v50H0z" fill="#ff6a2b" opacity=".16"/>
+    <circle cx="64" cy="64" r="40" fill="none" stroke="url(#g)" stroke-width="4" stroke-dasharray="48 14" stroke-linecap="round"/>
+    <path d="M64 24 86 50 74 62 88 92 64 106 40 92 54 62 42 50z" fill="url(#g)"/><path d="M64 24 74 62 54 62z" fill="#fff" opacity=".35"/>
+    <path d="M64 10v16M64 102v16M10 64h16M102 64h16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="64" cy="64" r="3" fill="#fff"/>
+  </g>
+</svg>

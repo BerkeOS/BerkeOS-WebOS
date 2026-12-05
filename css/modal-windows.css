@@ -1,0 +1,14 @@
+
+.mw-ov { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; pointer-events: none !important; }
+.mw-box {
+    pointer-events: auto;
+    background: rgba(var(--window-bg-color, 24,24,40), var(--window-opacity, .95)) !important;
+    -webkit-backdrop-filter: blur(var(--window-blur, 20px)) saturate(1.8) !important;
+    backdrop-filter: blur(var(--window-blur, 20px)) saturate(1.8) !important;
+    border: 1px solid rgba(255,255,255,.12) !important;
+    border-radius: var(--window-corner-radius, 14px) !important;
+    box-shadow: 0 16px 64px rgba(0,0,0,.5) !important;
+}
+.mw-box.mw-top { border-color: rgba(0,212,255,.3) !important; }
+.mw-handle { cursor: move; user-select: none; -webkit-user-select: none; touch-action: none; }
+.mw-handle button, .mw-handle .gi-close { cursor: pointer; }

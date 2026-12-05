@@ -1,0 +1,345 @@
+
+
+
+
+#boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.3s ease;
+    background: #050505;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.bf-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.bf-stage.bf-hidden { display: none; }
+
+
+#stage-post {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 22px 26px;
+    transition: opacity 0.5s ease;
+}
+
+#stage-post.bf-fading-out { opacity: 0; }
+
+.bf-post-log {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #b8b8c0;
+    max-width: 560px;
+}
+
+.bf-post-log .bf-line { white-space: pre-wrap; opacity: 0; animation: bf-line-in 0.15s ease forwards; }
+
+.bf-post-log .bf-line .bf-t { color: #5c5c66; margin-right: 8px; }
+
+.bf-post-log .bf-line.bf-ok { color: #35d07f; }
+
+.bf-post-log .bf-line.bf-warn { color: #ffb020; }
+
+.bf-post-log .bf-line.bf-info { color: #6fb7ff; }
+
+.bf-post-log .bf-line .bf-tag { color: #ff1a0a; font-weight: 700; }
+
+@keyframes bf-line-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+
+.bf-post-hint {
+    position: absolute;
+    left: 0; right: 0; bottom: 34px;
+    text-align: center;
+    font-family: var(--font-digital, 'Orbitron', sans-serif);
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #9a9aa2;
+    animation: bf-hint-pulse 1.6s ease-in-out infinite;
+}
+
+.bf-post-hint .bf-key {
+    display: inline-block;
+    padding: 2px 8px;
+    margin: 0 2px;
+    border: 1px solid #8a0500;
+    border-radius: 4px;
+    color: #ff1a0a;
+    background: rgba(225,6,0,0.08);
+}
+
+@keyframes bf-hint-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+
+
+#stage-bootanim {
+    gap: 46px;
+}
+
+
+.bf-boot-logo-wrap {
+    position: relative; display: grid; place-items: center;
+    width: 132px; height: 132px;
+    animation: bf-enter .9s cubic-bezier(.2,.8,.25,1) both;
+}
+.bf-boot-halo, .bf-boot-rays { position: absolute; border-radius: 50%; pointer-events: none; }
+.bf-boot-halo {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(50,120,255,.38) 0%, rgba(50,120,255,.14) 36%, transparent 68%);
+    animation: bf-halo 3.2s ease-in-out infinite;
+}
+.bf-boot-rays {
+    width: 300px; height: 300px;
+    background: conic-gradient(from 0deg, transparent 0 8%, rgba(90,160,255,.22) 14%, transparent 22% 58%, rgba(90,200,255,.16) 66%, transparent 74%);
+    -webkit-mask-image: radial-gradient(circle, #000 0 28%, transparent 70%);
+    mask-image: radial-gradient(circle, #000 0 28%, transparent 70%);
+    animation: bf-rays 9s linear infinite;
+}
+.bf-boot-logo-img {
+    position: relative; width: 132px; height: auto; display: block;
+    filter: drop-shadow(0 0 20px rgba(60,130,255,.6)) drop-shadow(0 0 44px rgba(60,130,255,.28));
+    animation: bf-breathe 3.2s ease-in-out infinite;
+}
+@keyframes bf-enter { from { opacity: 0; transform: scale(.82); filter: blur(10px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+@keyframes bf-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes bf-halo { 0%, 100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes bf-rays { to { transform: rotate(360deg); } }
+
+.bf-boot-spinner { width: 42px; height: 42px; margin-top: 25px; position: relative; animation: bf-enter .7s ease .35s both; }
+.bf-boot-spinner::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(120,170,255,.12); }
+.bf-spinner-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(74,168,255,0) 0%, rgba(74,168,255,.15) 40%, #6cc4ff 100%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2.2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2.2px));
+    filter: drop-shadow(0 0 6px rgba(80,170,255,.8));
+    animation: bf-spin 1.15s cubic-bezier(.45,.1,.55,.9) infinite;
+}
+@keyframes bf-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-boot-halo, .bf-boot-rays, .bf-boot-logo-img { animation: none; }
+}
+
+
+.bf-login-bg {
+    position: absolute;
+    inset: -30px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(14px) brightness(0.55);
+    transform: scale(1.06);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 0;
+}
+
+.bf-login-bg.bf-login-bg-visible { opacity: 1; }
+
+.bf-login-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(5,5,5,0.35), rgba(5,5,5,0.75) 78%);
+    z-index: 1;
+}
+
+
+
+.bf-lock-clock {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    pointer-events: none;
+}
+
+.bf-lock-clock .bf-lock-time {
+    font-size: 88px;
+    font-weight: 200;
+    letter-spacing: 2px;
+    font-family: var(--font-digital, 'Orbitron', sans-serif);
+}
+
+.bf-lock-clock .bf-lock-date {
+    font-size: 20px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 4px;
+}
+
+.bf-lock-auth {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.bf-lock-auth .bf-lock-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #1c1c21, #0a0a0b);
+    border: 2px solid #8a0500;
+    box-shadow: 0 0 22px rgba(255,26,10,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.bf-lock-auth .bf-lock-avatar img { width: 58%; height: auto; }
+
+.bf-lock-auth .bf-lock-username {
+    font-family: var(--font-digital, 'Orbitron', sans-serif);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e8e8e8;
+}
+
+.bf-lock-auth .bf-lock-pw-input {
+    width: 240px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bf-lock-auth .bf-lock-pw-input:focus { border-color: #8a0500; box-shadow: 0 0 10px rgba(225,6,0,0.25); }
+
+.bf-lock-auth .bf-lock-msg { min-height: 16px; font-size: 12px; color: #ff6b6b; }
+
+.bf-lock-auth .bf-lock-btn {
+    padding: 10px 26px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #ff1a0a, #8a0500);
+    color: #fff;
+    font-family: var(--font-digital, 'Orbitron', sans-serif);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255,26,10,0.55);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bf-lock-auth .bf-lock-btn:hover { transform: translateY(-1px); box-shadow: 0 0 26px rgba(255,26,10,0.55); }
+
+.bf-lock-auth .bf-lock-hint { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 30px; }
+
+.bf-lock-auth .bf-lock-switch-user {
+    cursor: pointer;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.6);
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+.bf-lock-auth .bf-lock-switch-user:hover { background: rgba(255,255,255,0.08); }
+
+
+.face-unlock-btn {
+    margin-top: 8px;
+    padding: 8px 16px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.face-unlock-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.face-unlock-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.face-unlock-box {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #000;
+}
+
+.face-unlock-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.face-unlock-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00D4FF, transparent);
+    box-shadow: 0 0 10px 2px rgba(0, 212, 255, 0.7);
+    animation: faceUnlockScan 1.5s ease-in-out infinite;
+}
+
+@keyframes faceUnlockScan {
+    0%   { top: 6%; }
+    50%  { top: 92%; }
+    100% { top: 6%; }
+}
+
+.face-unlock-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 16px rgba(0, 212, 255, 0.35);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.face-unlock-ring.ok {
+    border-color: rgba(53, 208, 127, 0.9);
+    box-shadow: 0 0 20px rgba(53, 208, 127, 0.55);
+}
+
+.face-unlock-status {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.8);
+    min-height: 16px;
+}

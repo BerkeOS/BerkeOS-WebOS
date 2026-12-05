@@ -1,0 +1,103 @@
+
+
+
+.particle-container { contain: strict; }
+
+
+html.perf-dragging .window,
+html.perf-dragging .window * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+
+html.perf-dragging.lg-refract .lg-layer {
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.5) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.5) !important;
+}
+html.perf-dragging.lg-refract .window .lg-layer {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+
+
+
+html.perf-dragging .window,
+html.perf-dragging .window * {
+    transition: none !important;
+    animation-play-state: paused !important;
+}
+html.perf-dragging .window { box-shadow: none !important; }
+html.perf-dragging .window.perf-drag-win {
+    will-change: transform, left, top;
+    contain: layout paint;
+}
+html.perf-dragging .window iframe,
+html.perf-dragging .window webview,
+html.perf-dragging .window embed,
+html.perf-dragging .window object { pointer-events: none !important; }
+html.perf-dragging .orb,
+html.perf-dragging .particle { animation-play-state: paused !important; }
+
+html.perf-tab-hidden .particle,
+html.perf-tab-hidden .orb {
+    animation-play-state: paused !important;
+}
+
+
+html.perf-lite .particle-container { display: none; }
+html.perf-lite .window,
+html.perf-lite #taskbar,
+html.perf-lite .start-menu {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+html.perf-lite .orb { animation: none !important; }
+
+
+html.power-saver:not(.perf-dragging) .window,
+html.power-saver:not(.perf-dragging) .glass,
+html.power-saver:not(.perf-dragging) .start-menu {
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+}
+html.power-saver .window:not(.active):not(.focused),
+html.power-saver .window:not(.active):not(.focused) * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+html.power-saver .orb, html.power-saver .particle { animation: none !important; }
+
+
+html:not(.power-perf).perf-dragging .window,
+html.perf-lite .window,
+html.power-saver .window:not(.active):not(.focused) {
+    background-image: linear-gradient(rgba(var(--window-bg-color, 20, 20, 40), 0.82), rgba(var(--window-bg-color, 20, 20, 40), 0.82)) !important;
+}
+
+
+html.power-perf.perf-dragging .window {
+    box-shadow: none !important;
+    transition: none !important;
+}
+
+
+html:not(.bg-ambient) .orb { animation: none; }
+html:not(.bg-ambient) .particle-container { display: none; }
+
+
+.am-ic { display: block; flex-shrink: 0; }
+.am-chk { margin-left: auto; display: inline-flex; opacity: .85; }
+.app-ctx-menu .item .icon { font-size: inherit; opacity: .9; }
+.app-ctx-menu .item .lbl { flex: 1; }
+.app-ctx-menu .am-head {
+    display: flex; align-items: center; gap: 9px; padding: 6px 12px 9px; margin-bottom: 4px;
+    font-weight: 600; font-size: 13px; color: #fff; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.app-ctx-menu .am-head .am-hic { display: inline-flex; }
+#apple-dock-menu .ami { display: flex; align-items: center; gap: 9px; }
+#apple-dock-menu .ami-ic { width: 16px; display: inline-flex; justify-content: center; opacity: .9; }
+#apple-dock-menu .ami-lbl { flex: 1; }
+#w11-ctx .w11c-i { display: flex; align-items: center; gap: 10px; }
+#w11-ctx .w11c-ic { width: 16px; display: inline-flex; justify-content: center; opacity: .9; }
+#w11-ctx .w11c-lbl { flex: 1; }

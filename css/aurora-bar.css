@@ -1,0 +1,368 @@
+
+
+@property --a3-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+:root {
+    --a3-surface: rgba(18, 22, 38, 0.56);
+    --a3-panel: rgba(18, 22, 38, 0.86);
+    --a3-blur: 22px;
+    --a3-r: 23.8px;
+    --a3-rin: 14px;
+    --a3-ic: 30px;
+    --a3-btn: calc(var(--a3-ic) + 12px);
+    --a3-h: calc(var(--a3-ic) + 26px);
+    --a3-accent: #7dd3fc;
+    --a3-stroke: rgba(255, 255, 255, 0.12);
+    --a3-hover: rgba(255, 255, 255, 0.11);
+    --a3-c1: #5ee7ff; --a3-c2: #a78bfa; --a3-c3: #ff7ac6; --a3-c4: #6ee7b7;
+    --a3-dur: 14s;
+    --a3-spring: cubic-bezier(.34, 1.5, .52, 1);
+}
+
+body:not(.taskbar-aurora) #a3-island,
+body:not(.taskbar-aurora) #a3-dock,
+body:not(.taskbar-aurora) #a3-bell,
+body:not(.taskbar-aurora) #a3-tip,
+body:not(.taskbar-aurora) #a3-pop { display: none !important; }
+
+html body.taskbar-aurora #taskbar {
+    height: calc(var(--a3-h) + 22px);
+    padding: 0 14px 10px;
+    gap: 10px;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    align-items: flex-end;
+    pointer-events: none;
+}
+body.taskbar-aurora #taskbar > * { pointer-events: auto; }
+body.taskbar-aurora #taskbar > #vd-flyout:not(.active) { pointer-events: none; }
+body.taskbar-aurora #taskbar > #tray-overflow-panel:not(.active) { pointer-events: none; visibility: hidden; }
+
+body.taskbar-aurora #taskbar .taskbar-start,
+body.taskbar-aurora #taskbar .taskbar-pinned,
+body.taskbar-aurora #taskbar .taskbar-apps,
+body.taskbar-aurora #taskbar .taskbar-desktops,
+body.taskbar-aurora #taskbar .taskbar-search { display: none !important; }
+
+#a3-island, #a3-dock, body.taskbar-aurora #taskbar .taskbar-tray {
+    box-sizing: border-box;
+    height: var(--a3-h);
+    background: var(--a3-surface);
+    border: 1px solid var(--a3-stroke);
+    border-radius: var(--a3-r);
+    backdrop-filter: blur(var(--a3-blur)) saturate(165%);
+    -webkit-backdrop-filter: blur(var(--a3-blur)) saturate(165%);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.a3-b {
+    position: relative;
+    width: var(--a3-btn); height: var(--a3-btn);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; margin: 0;
+    border: 0; border-radius: var(--a3-rin);
+    background: transparent; color: #fff;
+    font: inherit;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: background .15s, transform .28s var(--a3-spring);
+}
+.a3-b:hover { background: var(--a3-hover); }
+.a3-q svg { width: calc(var(--a3-ic) * .68); height: calc(var(--a3-ic) * .68); display: block; opacity: .95; }
+.a3-q:active { transform: scale(.88); }
+
+body.taskbar-aurora #a3-dock {
+    position: absolute;
+    left: 50%; bottom: 10px;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 8px;
+    max-width: calc(100vw - 920px);
+    z-index: 2;
+}
+body.a3-noisland #a3-dock { max-width: calc(100vw - 520px); }
+
+#a3-dock::before {
+    content: ''; position: absolute; inset: -1px;
+    border-radius: inherit; padding: 1.6px;
+    background: conic-gradient(from var(--a3-ang), var(--a3-c1), var(--a3-c2), var(--a3-c3), var(--a3-c4), var(--a3-c1));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: .9; pointer-events: none;
+    animation: a3-spin var(--a3-dur) linear infinite;
+}
+#a3-dock::after {
+    content: ''; position: absolute; inset: -4px; z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(from var(--a3-ang), var(--a3-c1), var(--a3-c2), var(--a3-c3), var(--a3-c4), var(--a3-c1));
+    filter: blur(15px); opacity: .26; pointer-events: none;
+    animation: a3-spin var(--a3-dur) linear infinite;
+}
+@keyframes a3-spin { to { --a3-ang: 360deg; } }
+body.a3-noglow #a3-dock::before { background: var(--a3-stroke); animation: none; opacity: 1; }
+body.a3-noglow #a3-dock::after { display: none; }
+body.a3-noglow #a3-orb::before { display: none; }
+body.a3-noglow #a3-blob { background: color-mix(in srgb, var(--a3-accent) 26%, transparent); }
+
+#a3-orb { border-radius: 50%; }
+#a3-orb::before {
+    content: ''; position: absolute; inset: 1px;
+    border-radius: 50%; padding: 2px;
+    background: conic-gradient(from var(--a3-ang), var(--a3-c1), var(--a3-c2), var(--a3-c3), var(--a3-c4), var(--a3-c1));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: a3-spin calc(var(--a3-dur) * .6) linear infinite;
+    pointer-events: none;
+}
+#a3-orb img { width: calc(var(--a3-ic) * .78); height: calc(var(--a3-ic) * .78); object-fit: contain; pointer-events: none; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .45)); transition: transform .4s var(--a3-spring); }
+#a3-orb:hover img { transform: scale(1.14) rotate(-8deg); }
+#a3-orb:active img { transform: scale(.9); }
+
+.a3-sep { width: 1px; height: calc(var(--a3-btn) * .5); background: rgba(255, 255, 255, .16); flex: 0 0 auto; margin: 0 2px; }
+
+#a3-apps { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; }
+#a3-apps:not(:has(.a3-app)) { display: none; }
+#a3-apps:not(:has(.a3-app)) + #a3-add { margin-left: -2px; }
+.a3-app { flex: 0 1 var(--a3-btn); min-width: 26px; }
+.a3-app .ic { display: flex; transition: transform .15s; position: relative; z-index: 1; }
+.a3-app .ic img { width: var(--a3-ic); height: var(--a3-ic); object-fit: contain; pointer-events: none; }
+.a3-app .ic img.cover { border-radius: 8px; object-fit: cover; }
+.a3-app .ic .emo { font-size: calc(var(--a3-ic) * .86); line-height: 1; }
+.a3-app:hover { transform: translateY(-6px) scale(1.16); background: transparent; }
+body:not(.a3-nowave) .a3-app:hover + .a3-app,
+body:not(.a3-nowave) .a3-app:has(+ .a3-app:hover) { transform: translateY(-3px) scale(1.07); }
+.a3-app:active .ic { transform: scale(.86); }
+.a3-app.pop { animation: a3-pop .38s var(--a3-spring); }
+.a3-app.launching .ic { animation: a3-launch .6s ease; }
+.a3-app.dragging { z-index: 6; opacity: .85; transition: none; pointer-events: none; transform: scale(1.1); }
+@keyframes a3-pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes a3-launch { 30% { transform: translateY(-9px); } 55% { transform: translateY(0); } 75% { transform: translateY(-3px); } }
+
+.a3-app .dot {
+    position: absolute; left: 50%; bottom: 1px;
+    width: 5px; height: 5px; border-radius: 5px;
+    background: var(--a3-accent);
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+    transition: width .3s var(--a3-spring), transform .25s, opacity .2s, background .2s;
+}
+.a3-app.run .dot { transform: translateX(-50%) scale(1); opacity: .85; }
+.a3-app.run.min .dot { background: #8a93a6; opacity: .7; }
+.a3-app.run.focus .dot { width: 16px; opacity: 1; box-shadow: 0 0 8px var(--a3-accent); }
+
+#a3-blob {
+    position: absolute; left: 0; top: 0; width: 0; height: var(--a3-btn);
+    border-radius: var(--a3-rin);
+    pointer-events: none; opacity: 0;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--a3-accent) 36%, transparent), color-mix(in srgb, var(--a3-c2) 22%, transparent));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a3-accent) 48%, transparent), 0 0 22px color-mix(in srgb, var(--a3-accent) 40%, transparent);
+    transition: transform .55s var(--a3-spring), width .55s var(--a3-spring), height .55s var(--a3-spring), opacity .25s;
+}
+#a3-blob.on { opacity: 1; }
+
+body.a3-notv #a3-tv { display: none !important; }
+body.a3-noai #a3-ai { display: none !important; }
+body.a3-nosearch #a3-search { display: none !important; }
+body.a3-notv.a3-noai .a3-sep2 { display: none; }
+
+body.taskbar-aurora #a3-island {
+    order: 1; flex-shrink: 0;
+    width: auto; min-width: 156px; max-width: 230px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 18px 0 10px;
+    text-align: left;
+}
+body.a3-noisland #a3-island { display: none !important; }
+.a3-isl-ic { width: calc(var(--a3-ic) * .9); height: calc(var(--a3-ic) * .9); flex: 0 0 auto; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, .85); }
+.a3-isl-ic img { width: 100%; height: 100%; object-fit: contain; }
+.a3-isl-ic .emo { font-size: calc(var(--a3-ic) * .74); line-height: 1; }
+.a3-isl-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.a3-isl-tx b { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a3-isl-tx i { font-style: normal; font-size: 11px; opacity: .62; white-space: nowrap; }
+#a3-island.swap .a3-isl-ic, #a3-island.swap .a3-isl-tx { animation: a3-swap .38s var(--a3-spring); }
+@keyframes a3-swap { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+#a3-island:hover { background: color-mix(in srgb, var(--a3-surface) 80%, #fff 8%); }
+
+body.taskbar-aurora #taskbar .taskbar-tray {
+    order: 9; margin: 0 0 0 auto;
+    padding: 0 8px; gap: 1px; align-items: center;
+    flex-shrink: 0;
+}
+body.taskbar-aurora .taskbar-tray .tray-item {
+    display: flex; align-items: center; justify-content: center;
+    height: 38px; min-width: 32px; padding: 0 7px; margin: 0;
+    border-radius: var(--a3-rin); color: #fff; position: relative;
+}
+body.taskbar-aurora .taskbar-tray .tray-item:hover { background: var(--a3-hover); }
+body.taskbar-aurora #tray-overflow-btn { order: 0; display: none !important; }
+body.a3-overflow #tray-overflow-btn { display: flex !important; }
+body.taskbar-aurora #volume-icon { order: 1; }
+body.taskbar-aurora #wifi-icon { order: 2; }
+body.taskbar-aurora .tray-item.battery { order: 3; }
+body.taskbar-aurora #battery-text { display: none; }
+body.taskbar-aurora #taskbar-clock { order: 4; }
+body.taskbar-aurora #a3-bell { order: 5; }
+body.taskbar-aurora .show-desktop-strip { order: 6; }
+body.taskbar-aurora #taskbar-clock {
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: center;
+    height: 38px; padding: 0 10px; line-height: 1.12;
+    border-radius: var(--a3-rin); color: #fff; cursor: pointer;
+}
+body.taskbar-aurora #taskbar-clock:hover { background: var(--a3-hover); }
+body.taskbar-aurora #taskbar-clock #clock-time { font-size: 14.5px; font-weight: 650; letter-spacing: .2px; }
+body.taskbar-aurora #taskbar-clock .date { display: block !important; font-size: 10.5px; opacity: .66; }
+body.taskbar-aurora .icon-svg svg { color: #fff; opacity: .95; }
+body.taskbar-aurora .show-desktop-strip {
+    display: block !important; flex: 0 0 auto;
+    width: 5px !important; height: calc(var(--a3-h) * .46) !important;
+    margin: 0 0 0 6px !important; padding: 0 !important;
+    border: 0 !important; border-radius: 4px;
+    background: rgba(255, 255, 255, .24) !important;
+    transition: background .15s, transform .2s;
+}
+body.taskbar-aurora .show-desktop-strip:hover { background: var(--a3-accent) !important; transform: scaleX(1.5); }
+
+.a3-bell-badge {
+    position: absolute; top: 3px; right: 2px;
+    min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box;
+    border-radius: 8px; background: var(--a3-accent); color: #00131c;
+    font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none; box-shadow: 0 0 8px var(--a3-accent);
+}
+
+#a3-tip {
+    position: fixed; z-index: 100060; pointer-events: none;
+    padding: 5px 11px; border-radius: 10px;
+    background: var(--a3-panel); color: #fff;
+    border: 1px solid var(--a3-stroke);
+    font-size: 12px; font-weight: 550; white-space: nowrap;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .4);
+    opacity: 0; transform: translateY(5px) scale(.95);
+    transition: opacity .12s, transform .18s var(--a3-spring);
+}
+#a3-tip.on { opacity: 1; transform: none; }
+
+#a3-pop {
+    position: fixed; z-index: 100061;
+    min-width: 224px; max-width: 300px; max-height: min(64vh, 520px);
+    overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent;
+    box-sizing: border-box; padding: 6px;
+    border-radius: calc(var(--a3-r) * .8);
+    background: var(--a3-panel); color: #fff; font-size: 13px;
+    border: 1px solid var(--a3-stroke);
+    backdrop-filter: blur(calc(var(--a3-blur) * 1.3)) saturate(150%);
+    -webkit-backdrop-filter: blur(calc(var(--a3-blur) * 1.3)) saturate(150%);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+    display: none; user-select: none;
+}
+#a3-pop.on { display: block; animation: a3-rise .18s var(--a3-spring); }
+@keyframes a3-rise { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.a3p-head { display: flex; align-items: center; gap: 9px; padding: 8px 10px; font-size: 12px; font-weight: 600; opacity: .85; }
+.a3p-head .hic { display: inline-flex; }
+.a3p-sep { height: 1px; margin: 5px 6px; background: rgba(255, 255, 255, .12); }
+.a3p-i { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: 10px; cursor: pointer; transition: background .12s; }
+.a3p-i:hover { background: rgba(255, 255, 255, .13); }
+.a3p-i.danger:hover { background: rgba(255, 90, 90, .25); }
+.a3p-ic { display: inline-flex; width: 22px; justify-content: center; flex: 0 0 auto; opacity: .92; }
+.a3p-ic img { width: 22px; height: 22px; object-fit: contain; }
+.a3p-ic .emo { font-size: 18px; }
+.a3p-lbl { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a3p-ck { display: inline-flex; color: var(--a3-accent); }
+
+body.taskbar-aurora .volume-slider, body.taskbar-aurora .calendar-popup, body.taskbar-aurora #battery-panel {
+    --pp-acc: var(--a3-accent);
+    --pp-bg: var(--a3-panel);
+    --pp-blur: calc(var(--a3-blur) * 1.3);
+    --pp-r: calc(var(--a3-r) * 1.05);
+    --pp-stroke: var(--a3-stroke);
+}
+body.taskbar-aurora .net-panel { background: var(--a3-panel); backdrop-filter: blur(var(--a3-blur)) saturate(140%); -webkit-backdrop-filter: blur(var(--a3-blur)) saturate(140%); }
+body.taskbar-aurora #tbctx { --tbp: var(--a3-panel); --tbb: var(--a3-blur); --tbr: calc(var(--a3-r) * .7); --tbs: var(--a3-stroke); }
+
+body.taskbar-aurora .vd-flyout,
+body.taskbar-aurora .tray-overflow-panel,
+body.taskbar-aurora #start-menu { bottom: calc((var(--a3-h) + 24px) * var(--tb-zoom, 1)); }
+
+html.as-tb-top body.taskbar-aurora #taskbar { align-items: flex-start; padding: 10px 14px 0; }
+html.as-tb-top body.taskbar-aurora #a3-dock { bottom: auto; top: 10px; }
+html.as-tb-top body.taskbar-aurora .vd-flyout,
+html.as-tb-top body.taskbar-aurora .tray-overflow-panel,
+html.as-tb-top body.taskbar-aurora #start-menu { bottom: auto !important; top: calc((var(--a3-h) + 24px) * var(--tb-zoom, 1)) !important; }
+
+html.as-tb-side body.taskbar-aurora #taskbar { padding: 10px 0 !important; gap: 8px !important; align-items: center !important; height: auto; }
+html.as-tb-left body.taskbar-aurora #taskbar { padding-left: 8px !important; }
+html.as-tb-right body.taskbar-aurora #taskbar { padding-right: 8px !important; }
+html.as-tb-side body.taskbar-aurora #a3-island { display: none !important; }
+html.as-tb-side body.taskbar-aurora #a3-dock {
+    position: static; transform: none;
+    flex-direction: column; height: auto; width: calc(var(--a3-btn) + 14px);
+    max-width: none; max-height: calc(100vh - 220px);
+    padding: 8px 0; gap: 4px; order: 1;
+}
+html.as-tb-side body.taskbar-aurora #a3-apps { flex-direction: column; }
+html.as-tb-side body.taskbar-aurora .a3-app { flex: 0 1 var(--a3-btn); min-width: 0; min-height: 26px; }
+html.as-tb-side body.taskbar-aurora .a3-sep { width: calc(var(--a3-btn) * .5); height: 1px; margin: 2px 0; }
+html.as-tb-side body.taskbar-aurora .a3-app:hover { transform: scale(1.14); }
+html.as-tb-side body.taskbar-aurora .a3-app:hover + .a3-app,
+html.as-tb-side body.taskbar-aurora .a3-app:has(+ .a3-app:hover) { transform: scale(1.06); }
+html.as-tb-side body.taskbar-aurora .a3-app .dot { left: 0; bottom: auto; top: 50%; transform: translateY(-50%) scale(0); }
+html.as-tb-side body.taskbar-aurora .a3-app.run .dot { transform: translateY(-50%) scale(1); }
+html.as-tb-side body.taskbar-aurora .a3-app.run.focus .dot { width: 4px; height: 16px; }
+html.as-tb-side body.taskbar-aurora #taskbar .taskbar-tray {
+    flex-direction: column; height: auto; width: calc(var(--a3-btn) + 14px);
+    margin: auto 0 0 0 !important; padding: 6px 0 !important; align-items: center;
+}
+html.as-tb-side body.taskbar-aurora #taskbar-clock { align-items: center; padding: 4px 2px; }
+html.as-tb-side body.taskbar-aurora #taskbar-clock .date { display: none !important; }
+html.as-tb-side body.taskbar-aurora #taskbar-clock #clock-time { font-size: 12px; }
+html.as-tb-side body.taskbar-aurora .show-desktop-strip { width: 26px !important; height: 5px !important; margin: 5px 0 0 0 !important; }
+html.as-tb-side body.taskbar-aurora .tray-item { min-width: 0 !important; padding: 0 4px !important; }
+
+html.as-tb-side body.taskbar-aurora #taskbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    justify-items: center; align-items: center;
+    padding-top: 10px !important; padding-bottom: 10px !important; gap: 0 !important;
+}
+html.as-tb-side body.taskbar-aurora #a3-dock { grid-row: 2; grid-column: 1; margin: 0; max-height: calc(100vh - 96px); }
+html.as-tb-side body.taskbar-aurora #taskbar .taskbar-tray { grid-row: 3; grid-column: 1; align-self: end; margin: 0 !important; }
+
+.a3-tg { display: none; }
+html.as-tb-side body.taskbar-aurora .a3-tg {
+    display: flex; align-items: center; justify-content: center;
+    width: 30px; height: 16px; padding: 0; border: 0; border-radius: 8px;
+    background: transparent; color: rgba(255, 255, 255, 0.65); cursor: pointer; flex: 0 0 auto;
+    transition: background .15s, color .15s;
+}
+html.as-tb-side body.taskbar-aurora .a3-tg:hover { background: var(--a3-hover); color: #fff; }
+html.as-tb-side body.taskbar-aurora #a3-tray-show {
+    display: none; position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    width: 36px; height: 22px; border-radius: 11px;
+    background: var(--a3-surface); border: 1px solid var(--a3-stroke);
+    backdrop-filter: blur(var(--a3-blur)); -webkit-backdrop-filter: blur(var(--a3-blur));
+}
+html.as-tb-side body.taskbar-aurora.a3-tray-off #a3-tray-show { display: flex; }
+html.as-tb-side body.taskbar-aurora.a3-tray-off #taskbar .taskbar-tray { display: none !important; }
+
+@media (max-width: 1280px) {
+    body.taskbar-aurora #a3-island { display: none !important; }
+    body.taskbar-aurora #a3-dock { max-width: calc(100vw - 520px); }
+}
+@media (max-width: 900px) {
+    body.taskbar-aurora #a3-dock { position: static; transform: none; order: 3; margin: 0 auto; max-width: none; }
+    body.taskbar-aurora #taskbar { gap: 6px; padding: 0 8px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #a3-dock::before, #a3-dock::after, #a3-orb::before { animation: none; }
+    #a3-blob { transition: opacity .2s; }
+}
+html.perf-lite #a3-dock::after { display: none; }
+html.perf-lite #a3-dock::before, html.perf-lite #a3-orb::before { animation: none; }

@@ -1,0 +1,264 @@
+
+
+:root {
+    --lg-blur: 10px;
+    --lg-tint: 0.37;
+    --lg-fr: 0.4;
+
+    --lg-rim:
+        inset 0 1.5px 0 rgba(255,255,255,0.65),
+        inset 0 -1px 0 rgba(255,255,255,0.18),
+        inset 1.5px 0 0 rgba(255,255,255,0.22),
+        inset -1.5px 0 0 rgba(255,255,255,0.12),
+        inset 3px 0 5px -2px rgba(255,70,140,calc(0.55 * var(--lg-fr))),
+        inset -3px 0 5px -2px rgba(60,210,255,calc(0.55 * var(--lg-fr))),
+        inset 0 3px 5px -2px rgba(255,210,70,calc(0.40 * var(--lg-fr))),
+        inset 0 -3px 5px -2px rgba(90,120,255,calc(0.45 * var(--lg-fr))),
+        inset 0 0 34px rgba(255,255,255,0.12);
+    --lg-sheen: linear-gradient(135deg, rgba(255,255,255,0.26) 0%, rgba(255,255,255,0.04) 32%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.10) 100%);
+}
+html.lg-nospec { --lg-rim: inset 0 0 0 rgba(0,0,0,0); --lg-sheen: linear-gradient(transparent, transparent); }
+
+html.lg-on .window {
+    --lg-fill: rgba(var(--window-bg-color), calc(var(--lg-tint) * var(--window-opacity)));
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.08) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.08) !important;
+    border: 1px solid rgba(255,255,255,0.30) !important;
+    box-shadow: var(--lg-rim), 0 18px 56px rgba(0,0,0,0.38) !important;
+}
+
+
+html.lg-on body:not(.taskbar-bar2):not(.taskbar-aurora) #taskbar {
+    --lg-fill: color-mix(in srgb, var(--taskbar-bg, rgba(10,25,40,0.4)) 55%, transparent);
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    border-top: 1px solid rgba(255,255,255,0.35) !important;
+    box-shadow: var(--lg-rim), 0 -6px 30px rgba(0,0,0,0.25) !important;
+}
+
+html.lg-on body.taskbar-bar2 #taskbar {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+html.lg-on body.taskbar-bar2 .taskbar-search {
+    background-color: color-mix(in srgb, var(--b2-surface) 50%, transparent) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    border: 1px solid rgba(255,255,255,0.34) !important;
+    box-shadow: var(--lg-rim), 0 8px 24px rgba(0,0,0,0.28) !important;
+}
+html.lg-on .b2-pill,
+html.lg-on .b2-circle,
+html.lg-on body.taskbar-bar2 .taskbar-tray {
+    --lg-fill: color-mix(in srgb, var(--b2-surface) 50%, transparent);
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    border: 1px solid rgba(255,255,255,0.34) !important;
+    box-shadow: var(--lg-rim), 0 8px 24px rgba(0,0,0,0.28) !important;
+}
+html.lg-on .b2-circle { -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important; backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important; }
+html.lg-on body.taskbar-bar2 .taskbar-tray { border-radius: var(--b2-r, 18px); }
+html.lg-on .b2-btn.on,
+html.lg-on #b2-apps-pill .b2-btn.run.focus { background: rgba(255,255,255,0.22) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); }
+
+html.lg-on body.taskbar-aurora #taskbar {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}
+html.lg-on #a3-dock,
+html.lg-on #a3-island,
+html.lg-on body.taskbar-aurora .taskbar-tray {
+    --lg-fill: color-mix(in srgb, var(--a3-surface) 50%, transparent);
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    border: 1px solid rgba(255,255,255,0.34) !important;
+    box-shadow: var(--lg-rim), 0 8px 24px rgba(0,0,0,0.28) !important;
+}
+
+html.lg-on #apple-dock {
+    --lg-fill: color-mix(in srgb, var(--adock-bg, rgba(255,255,255,0.30)) 40%, transparent);
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--adock-blur, var(--lg-blur))) saturate(2) brightness(1.15) !important;
+    backdrop-filter: blur(var(--adock-blur, var(--lg-blur))) saturate(2) brightness(1.15) !important;
+    box-shadow: var(--lg-rim), 0 14px 40px rgba(0,0,0,0.3) !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+}
+
+html.lg-on #b2-addmenu {
+    --lg-fill: color-mix(in srgb, var(--b2-panel, rgba(30, 34, 44, 0.9)) 55%, transparent);
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    border: 1px solid rgba(255,255,255,0.34) !important;
+    box-shadow: var(--lg-rim), 0 18px 44px rgba(0,0,0,0.35) !important;
+}
+
+html.lg-on #tbctx {
+    --lg-fill: color-mix(in srgb, var(--tbp, rgba(30, 34, 44, 0.95)) 55%, transparent);
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    border: 1px solid rgba(255,255,255,0.34) !important;
+    box-shadow: var(--lg-rim), 0 18px 44px rgba(0,0,0,0.35) !important;
+}
+
+html.lg-on #start-menu,
+html.lg-on #b2-start2,
+html.lg-on #b2-grid {
+    --lg-fill: rgba(18, 22, 34, calc(var(--lg-tint) * 1.1));
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    border: 1px solid rgba(255,255,255,0.32) !important;
+    box-shadow: var(--lg-rim), 0 24px 60px rgba(0,0,0,0.4) !important;
+}
+
+
+html.lg-on .widget-music-card {
+    --lg-fill: linear-gradient(155deg, rgba(32,36,58,0.55), rgba(14,16,28,0.55));
+}
+html.lg-on .widget-weather-card {
+    --lg-fill: rgba(20,24,38,0.42);
+}
+html.lg-on .widget-clock-block {
+    --lg-fill: rgba(20,24,38,0.34);
+}
+html.lg-on .widget-music-card,
+html.lg-on .widget-weather-card,
+html.lg-on .widget-clock-block {
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.6) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.6) !important;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.34) !important;
+    box-shadow: var(--lg-rim), 0 12px 34px rgba(0,0,0,0.28) !important;
+}
+
+html.lg-on #context-menu,
+html.lg-on #explorer-context-menu,
+html.lg-on #lite-ai-submenu,
+html.lg-on .notification,
+html.lg-on .volume-slider,
+html.lg-on #dock,
+html.lg-on #qa-panel {
+    --lg-fill: rgba(20, 24, 38, calc(var(--lg-tint) * 1.15));
+    background: var(--lg-sheen), var(--lg-fill) !important;
+    -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    backdrop-filter: blur(var(--lg-blur)) saturate(1.9) brightness(1.1) !important;
+    border: 1px solid rgba(255,255,255,0.32) !important;
+    box-shadow: var(--lg-rim), 0 14px 40px rgba(0,0,0,0.35) !important;
+}
+
+html.lg-on .b2-btn,
+html.lg-on .window-controls button,
+html.lg-on .btn-secondary {
+    transition: transform .18s cubic-bezier(.3,1.5,.5,1), background .18s, box-shadow .18s;
+}
+html.lg-on .b2-btn:hover,
+html.lg-on .window-controls button:hover,
+html.lg-on .btn-secondary:hover {
+    background:
+        radial-gradient(circle at 30% 22%, rgba(255,255,255,0.60), rgba(255,255,255,0.14) 48%, rgba(255,255,255,0.05) 100%) !important;
+    box-shadow:
+        inset 0 1.5px 1px rgba(255,255,255,0.85),
+        inset 0 -3px 8px rgba(255,255,255,0.16),
+        inset 0 0 0 1px rgba(255,255,255,0.25),
+        0 6px 16px rgba(0,0,0,0.28) !important;
+    transform: scale(1.07);
+}
+html.lg-on .b2-btn:active,
+html.lg-on .window-controls button:active,
+html.lg-on .btn-secondary:active { transform: scale(0.94); }
+html.lg-on .btn-secondary {
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.30), rgba(255,255,255,0.06) 70%) !important;
+    border: 1px solid rgba(255,255,255,0.32) !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), 0 3px 10px rgba(0,0,0,0.2);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+html.lg-on .window-controls .btn-close:hover {
+    background: radial-gradient(circle at 30% 22%, rgba(255,160,160,0.9), rgba(255,59,48,0.55) 60%, rgba(255,59,48,0.3)) !important;
+}
+html.lg-on .b2-btn.on, html.lg-on .b2-circle.on {
+    background: radial-gradient(circle at 30% 22%, rgba(120,190,255,0.75), rgba(10,132,255,0.45) 70%) !important;
+    box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.8), 0 4px 14px rgba(10,132,255,0.45) !important;
+}
+html.lg-nospec .b2-btn:hover, html.lg-nospec .window-controls button:hover { box-shadow: none !important; }
+
+
+
+html.lg-on:not(.perf-dragging) .window { transition: background 0.5s ease, border-color 0.5s ease, opacity 0.25s ease, transform 0.25s ease !important; }
+html.lg-on #taskbar, html.lg-on #apple-dock, html.lg-on #start-menu, html.lg-on #b2-start2, html.lg-on #b2-grid,
+html.lg-on .widget-music-card, html.lg-on .widget-weather-card, html.lg-on .widget-clock-block,
+html.lg-on #context-menu, html.lg-on #explorer-context-menu, html.lg-on .notification, html.lg-on .volume-slider,
+html.lg-on #dock, html.lg-on #qa-panel { transition: opacity 0.25s ease, transform 0.25s ease !important; }
+html.lg-on .b2-pill, html.lg-on .b2-circle, html.lg-on body.taskbar-bar2 .taskbar-tray { transition: background 0.15s, transform 0.12s !important; }
+
+
+
+html.lg-refract:not(#_a):not(#_b) .window,
+html.lg-refract:not(#_a):not(#_b) body:not(.taskbar-bar2):not(.taskbar-aurora) #taskbar,
+html.lg-refract:not(#_a):not(#_b) #a3-dock,
+html.lg-refract:not(#_a):not(#_b) #a3-island,
+html.lg-refract:not(#_a):not(#_b) body.taskbar-aurora .taskbar-tray,
+html.lg-refract:not(#_a):not(#_b) body.taskbar-bar2 .taskbar-tray,
+html.lg-refract:not(#_a):not(#_b) .b2-pill,
+html.lg-refract:not(#_a):not(#_b) .b2-circle,
+html.lg-refract:not(#_a):not(#_b) #apple-dock,
+html.lg-refract:not(#_a):not(#_b) #start-menu,
+html.lg-refract:not(#_a):not(#_b) #b2-start2,
+html.lg-refract:not(#_a):not(#_b) #b2-grid,
+html.lg-refract:not(#_a):not(#_b) .widget-music-card,
+html.lg-refract:not(#_a):not(#_b) .widget-weather-card,
+html.lg-refract:not(#_a):not(#_b) .widget-clock-block,
+html.lg-refract:not(#_a):not(#_b) #context-menu,
+html.lg-refract:not(#_a):not(#_b) #explorer-context-menu,
+html.lg-refract:not(#_a):not(#_b) .notification,
+html.lg-refract:not(#_a):not(#_b) .volume-slider,
+html.lg-refract:not(#_a):not(#_b) #dock,
+html.lg-refract:not(#_a):not(#_b) #qa-panel,
+html.lg-refract:not(#_a):not(#_b) #tbctx {
+    background: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    isolation: isolate;
+}
+html.lg-on .lg-layer {
+    position: absolute;
+    inset: calc(-1 * var(--lg-pad, 48px));
+    z-index: -1;
+    pointer-events: none;
+    background: var(--lg-sheen), var(--lg-fill, rgba(20, 24, 38, 0.35));
+    -webkit-backdrop-filter: var(--lg-u, blur(0px)) blur(var(--lg-blur)) saturate(1.9) brightness(1.08);
+    backdrop-filter: var(--lg-u, blur(0px)) blur(var(--lg-blur)) saturate(1.9) brightness(1.08);
+    clip-path: inset(var(--lg-pad, 48px) round var(--lg-r, 16px));
+}
+html.lg-on .lg-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: var(--lg-rim);
+}
+
+
+html.lg-on .lg-layer,
+html.lg-on .lg-rim { pointer-events: none !important; }
+html.lg-refract #b2-apps-pill { overflow: visible; min-width: 0; }
+html.lg-refract #b2-apps-pill .b2-btn { flex-shrink: 1; min-width: 26px; }
+
+
+html.lg-on .widget-clock-block .widget-time,
+html.lg-on .widget-clock-block .widget-date,
+html.lg-on .widget-music-title,
+html.lg-on .widget-music-artist { text-shadow: 0 1px 8px rgba(0,0,0,0.5); }
+html.lg-on .widget-music-controls button { opacity: 1; }

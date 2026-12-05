@@ -1,0 +1,9 @@
+
+html.dfx-ls .desktop-icon .label,
+html.dfx-ls .desktop-icon.selected .label,
+html.dfx-ls .tray-overflow-label,
+html.dfx-ls .tray-overflow-panel .tray-ai-title,
+html.dfx-ls .tray-overflow-panel .tray-ai-sub {
+    text-shadow: var(--dfx-label-shadow) !important;
+}
+#dfx-section input[type="range"] { width: 130px; }

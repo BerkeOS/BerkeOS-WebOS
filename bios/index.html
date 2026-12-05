@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <script src="../js/core/sandbox-compat.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BerkeOS v7 ULTIMATE - UEFI BIOS</title>
+    <link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bios.css">
+    <script src="../js/core/i18n.js"></script>
+    <script src="../js/security/sanitize.js"></script>
+    <script src="../js/vfs/berkedb.js"></script>
+    <script src="../js/vfs/virtual-fs.js"></script>
+</head>
+<body>
+
+    <div id="boot-log-overlay">
+        <div class="boot-log-brand">
+            <div class="boot-logo-text">BerkeOS</div>
+            <div class="boot-logo-sub">v7 ULTIMATE UEFI BIOS</div>
+        </div>
+        <div id="boot-log" class="boot-log"></div>
+        <div class="boot-log-progress">
+            <div id="boot-log-progress-bar"></div>
+        </div>
+        <div class="boot-log-hint">F10 / X → BerkeOS'a boot &nbsp;•&nbsp; F7 → Advanced/EZ</div>
+    </div>
+
+    <div id="bios-root" class="hidden">
+
+        <header id="bios-topbar">
+            <div class="topbar-left">
+                <div class="bios-logo">
+                    <img src="../assets/icons/logo-red.webp" alt="" class="bios-logo-img">
+                    <div class="bios-logo-text">
+                        <span class="logo-main">BerkeOS</span>
+                        <span class="logo-sub">v7 ULTIMATE UEFI BIOS</span>
+                    </div>
+                </div>
+            </div>
+            <div class="topbar-center">
+                <button id="mode-toggle" class="topbar-btn mode-btn" title="F7 - Advanced / EZ Mode geçişi">
+                    <span id="mode-label">Advanced (F7)</span>
+                </button>
+            </div>
+            <div class="topbar-right">
+                <button class="topbar-btn" id="btn-f12" title="F12 - Ekran görüntüsü / durum raporu">📷 F12</button>
+                <button class="topbar-btn" id="btn-search" title="Ara">🔍</button>
+                <button class="topbar-btn" id="btn-lang" title="Dil">🌐 En</button>
+                <button class="topbar-btn close-btn" id="btn-close" title="X / F10 - Kaydet ve BerkeOS'a boot">✕</button>
+            </div>
+        </header>
+
+        <section id="bios-info">
+            <div class="info-clock">
+                <div class="clock-time" id="info-clock-time">--:--</div>
+                <div class="clock-date" id="info-clock-date">--</div>
+                <div class="info-temps">
+                    <div class="temp-row">
+                        <span class="temp-label">CPU Temp</span>
+                        <span class="temp-value" id="info-cpu-temp">--°C</span>
+                    </div>
+                    <div class="temp-row">
+                        <span class="temp-label">Motherboard Temp</span>
+                        <span class="temp-value" id="info-mb-temp">--°C</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-speeds">
+                <div class="speed-row">
+                    <span class="speed-label">CPU Speed</span>
+                    <span class="speed-value" id="info-cpu-speed">-- GHz</span>
+                </div>
+                <div class="speed-row">
+                    <span class="speed-label">DDR Speed</span>
+                    <span class="speed-value" id="info-ddr-speed">-- MHz</span>
+                </div>
+                <div class="info-bios">
+                    <div class="bios-row"><span>BIOS Ver:</span> <span id="info-bios-ver">--</span></div>
+                    <div class="bios-row"><span>BIOS Build Date:</span> <span id="info-bios-date">--</span></div>
+                    <div class="bios-row"><span>BIOS Mode:</span> <span id="info-bios-mode">--</span></div>
+                </div>
+            </div>
+
+            <div class="info-system">
+                <div class="sys-row"><span class="sys-label">MB:</span> <span class="sys-value" id="info-mb">--</span></div>
+                <div class="sys-row"><span class="sys-label">CPU:</span> <span class="sys-value" id="info-cpu">--</span></div>
+                <div class="sys-row"><span class="sys-label">Memory Size:</span> <span class="sys-value" id="info-mem">--</span></div>
+                <div class="sys-row"><span class="sys-label">VCore:</span> <span class="sys-value" id="info-vcore">--</span></div>
+            </div>
+
+            <div class="info-boot">
+                <div class="boot-priority-label">Boot Priority <span class="hint">(sürükle / tıkla)</span></div>
+                <div class="boot-priority-list" id="boot-priority-list"></div>
+            </div>
+        </section>
+
+        <section id="bios-main">
+            <div class="mode-badge" id="mode-badge">EZ Mode</div>
+            <div class="main-body">
+                <nav id="bios-menu" class="bios-menu"></nav>
+                <div id="bios-detail" class="bios-detail"></div>
+            </div>
+        </section>
+
+        <footer id="bios-footer">
+            <div class="footer-col">
+                <button class="footer-btn" id="btn-mflash"><span class="fb-icon">⚡</span> M-Flash</button>
+                <button class="footer-btn" id="btn-favorites"><span class="fb-icon">❤️</span> Favorites</button>
+                <button class="footer-btn" id="btn-hwmon"><span class="fb-icon">📊</span> Hardware Monitor</button>
+            </div>
+            <div class="footer-col toggles">
+                <div class="toggle-row" data-toggle="fTPM">
+                    <span class="tg-icon">🛡️</span>
+                    <span class="tg-label">fTPM 2.0</span>
+                    <label class="switch"><input type="checkbox" id="tg-ftpm"><span class="slider"></span></label>
+                </div>
+                <div class="toggle-row" data-toggle="csm">
+                    <span class="tg-icon">💻</span>
+                    <span class="tg-label">CSM / UEFI</span>
+                    <label class="switch"><input type="checkbox" id="tg-csm"><span class="slider"></span></label>
+                </div>
+                <div class="toggle-row" data-toggle="fastboot">
+                    <span class="tg-icon">⚡</span>
+                    <span class="tg-label">Fast Boot</span>
+                    <label class="switch"><input type="checkbox" id="tg-fastboot"><span class="slider"></span></label>
+                </div>
+            </div>
+            <div class="footer-col toggles">
+                <div class="toggle-row" data-toggle="erp">
+                    <span class="tg-icon">🌱</span>
+                    <span class="tg-label">ErP Ready</span>
+                    <label class="switch"><input type="checkbox" id="tg-erp"><span class="slider"></span></label>
+                </div>
+                <div class="toggle-row" data-toggle="ahci">
+                    <span class="tg-icon">💾</span>
+                    <span class="tg-label">AHCI / RAID</span>
+                    <label class="switch"><input type="checkbox" id="tg-ahci"><span class="slider"></span></label>
+                </div>
+                <div class="toggle-row rgb-row" data-toggle="rgb">
+                    <span class="tg-icon">🎨</span>
+                    <span class="tg-label">RGB Light Control</span>
+                    <div class="rgb-swatches" id="rgb-swatches"></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="bios-modal" class="hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span id="modal-title">--</span>
+                <span class="modal-close" id="modal-close">✕</span>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/bios-icons.js"></script>
+    <script src="js/bios.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+
+
+
+
+.net-panel {
+    position: fixed; bottom: 62px; right: 60px; width: 340px; z-index: 9990;
+    background: var(--taskbar-panel, rgba(10, 10, 26, 0.94)); backdrop-filter: blur(var(--taskbar-blur, 30px));
+    border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); color: #fff; overflow: hidden;
+    animation: notifPanelIn 0.2s ease;
+}
+
+.np-tiles { display: flex; gap: 8px; padding: 12px; }
+
+.np-tile {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px; color: #aaa; cursor: pointer; font-size: 11.5px;
+}
+
+.np-tile-icon { font-size: 20px; }
+
+.np-tile.on { background: rgba(0, 212, 255, 0.2); border-color: rgba(0, 212, 255, 0.5); color: #fff; }
+
+.np-tile:hover { filter: brightness(1.2); }
+
+.np-tabs { display: flex; gap: 4px; padding: 0 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+
+.np-tab { background: none; border: none; color: #888; padding: 8px 12px; cursor: pointer; font-size: 12.5px; border-bottom: 2px solid transparent; }
+
+.np-tab.active { color: #00D4FF; border-bottom-color: #00D4FF; }
+
+.np-list { max-height: 300px; overflow-y: auto; padding: 6px 8px; }
+
+.np-empty { color: #777; text-align: center; padding: 28px 10px; font-size: 12.5px; }
+
+.np-item { border-radius: 10px; }
+
+.np-item.connected { background: rgba(0, 212, 255, 0.08); }
+
+.np-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; cursor: pointer; }
+
+.np-row:hover { background: rgba(255, 255, 255, 0.05); }
+
+.np-bars { font-size: 11px; letter-spacing: -1px; width: 34px; }
+
+.np-bar { color: #444; }
+
+.np-bar.on { color: #00D4FF; }
+
+.np-dev { font-size: 20px; width: 34px; text-align: center; }
+
+.np-main { flex: 1; min-width: 0; }
+
+.np-name { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.np-sub { font-size: 11px; color: #888; }
+
+.np-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; border-radius: 8px; padding: 4px 10px; font-size: 11.5px; cursor: pointer; }
+
+.np-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+.np-btn.primary { background: rgba(0, 212, 255, 0.25); border-color: rgba(0, 212, 255, 0.5); }
+
+.np-btn.ghost { background: none; border-color: transparent; color: #777; padding: 4px 7px; }
+
+.np-btn.ghost:hover { color: #fff; background: rgba(255, 71, 87, 0.4); }
+
+.np-pwbox { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px 10px 52px; }
+
+.np-pw { flex: 1; min-width: 0; background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; outline: none; }
+
+.np-err { width: 100%; color: #ff6b6b; font-size: 11px; }
+
+.np-foot { padding: 8px 14px; font-size: 10.5px; color: #666; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+
+body.taskbar-bar2 .net-panel { background: var(--b2-panel, rgba(26, 30, 40, 0.94)); backdrop-filter: blur(var(--b2-blur, 22px)) saturate(140%); -webkit-backdrop-filter: blur(var(--b2-blur, 22px)) saturate(140%); }

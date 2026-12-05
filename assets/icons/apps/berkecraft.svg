@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="BerkeCraft">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6db8ff"/><stop offset="1" stop-color="#bfe4ff"/></linearGradient>
+    <clipPath id="c"><rect width="128" height="128" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="128" height="128" fill="url(#sky)"/>
+    <circle cx="98" cy="28" r="12" fill="#ffe14d"/><circle cx="98" cy="28" r="17" fill="#ffe14d" opacity=".25"/>
+    <path d="M0 84l22-18 18 12 24-26 26 22 38-20v74H0z" fill="#5d8a49" opacity=".55"/>
+    <path d="M64 34 100 54 64 74 28 54z" fill="#5fb23a"/>
+    <path d="M64 34 100 54 64 74 28 54z" fill="none" stroke="#3f8a26" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M28 54 64 74v40L28 94z" fill="#8a6038"/>
+    <path d="M100 54 64 74v40l36-20z" fill="#6b4727"/>
+    <path d="M28 54 64 74v9L28 63z" fill="#4f9a30"/>
+    <path d="M100 54 64 74v9l36-20z" fill="#3f7f26"/>
+    <path d="M40 80l12 7M44 98l10 6M80 90l12-7M84 104l8-5" stroke="#00000030" stroke-width="4" stroke-linecap="round"/>
+    <path d="M64 34 100 54 64 74 28 54z M28 54v40l36 20 36-20V54M64 74v40" fill="none" stroke="#2a1a0a" stroke-width="3" stroke-linejoin="round" opacity=".7"/>
+  </g>
+</svg>

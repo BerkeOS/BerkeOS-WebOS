@@ -1,0 +1,97 @@
+
+
+
+#notification-container {
+    position: fixed;
+    bottom: 70px;
+    right: 16px;
+    z-index: 9992;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 380px;
+    width: 100%;
+}
+
+.notification {
+    padding: 14px 18px;
+    background: var(--notif-bg, rgba(10, 25, 40, 0.62));
+    backdrop-filter: blur(var(--notif-blur, 24px)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--notif-blur, 24px)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--notif-radius, 16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    animation: notifSlide 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.notification:hover {
+    transform: scale(1.02);
+}
+
+.notification .icon {
+    font-size: 22px;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.notification .icon { color: #fff; }
+.notification .icon svg { width: 22px; height: 22px; }
+
+.notification .content {
+    flex: 1;
+}
+
+.notification .content .title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+}
+
+.notification .content .message {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 2px;
+    white-space: pre-wrap;
+}
+
+.notification .time {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.55);
+    flex-shrink: 0;
+}
+
+@keyframes notifSlide {
+    from {
+        opacity: 0;
+        transform: translateX(40px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.notification.fade-out {
+    animation: notifFadeOut 0.3s ease forwards;
+}
+
+@keyframes notifFadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(40px) scale(0.9);
+    }
+}
+
+.notification.has-actions { cursor: default; }
+
+.notification.has-actions:hover { transform: none; }

@@ -1,0 +1,9 @@
+{
+  "name": "berke-proxy",
+  "version": "1.0.0",
+  "description": "BerkeOS yerel web proxy (bağımlılıksız)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "private": true
+}

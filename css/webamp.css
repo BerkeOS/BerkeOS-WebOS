@@ -1,0 +1,65 @@
+.wa-root { --wa-hi: #00e000; --wa-bg1: #2d3149; --wa-bg2: #181a29; height: 100%; overflow: auto; background: #0a0c12; display: flex; justify-content: center; align-items: flex-start; padding: 10px; box-sizing: border-box; outline: none; position: relative; font-family: "Tahoma", "Segoe UI", sans-serif; user-select: none; }
+.wa-stack { width: 275px; display: flex; flex-direction: column; gap: 0; flex: none; }
+.wa-win { width: 275px; box-sizing: border-box; background: linear-gradient(180deg, var(--wa-bg1), var(--wa-bg2)); border: 1px solid #5a5f7a; border-top-color: #8a90ad; border-left-color: #8a90ad; box-shadow: 0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.5); color: #c9cde0; }
+.wa-tb { height: 14px; display: flex; align-items: center; gap: 4px; padding: 0 3px; background: linear-gradient(180deg, #4b5070, #262a40); border-bottom: 1px solid #000; }
+.wa-grip { flex: 1; height: 6px; background: repeating-linear-gradient(180deg, #8a90ad 0 1px, transparent 1px 2px); opacity: .6; }
+.wa-tbt { font: bold 8px/1 "Tahoma", sans-serif; letter-spacing: 2px; color: #d8dcf0; }
+.wa-tbtn { background: none; border: 0; color: #aab; font-size: 9px; line-height: 1; padding: 0 2px; cursor: pointer; }
+.wa-tbtn:hover { color: var(--wa-hi); }
+
+.wa-top { display: flex; gap: 5px; padding: 5px 6px 2px; }
+.wa-lcd { width: 100px; flex: none; background: #000; border: 1px solid #000; box-shadow: inset 0 0 0 1px #2c2f44; padding: 3px 4px; }
+.wa-time { font: 600 22px/22px "Consolas", "Courier New", monospace; color: var(--wa-hi); text-shadow: 0 0 6px var(--wa-hi); text-align: left; cursor: pointer; letter-spacing: 1px; }
+#wa-vis { display: block; width: 76px; height: 16px; margin-top: 3px; cursor: pointer; image-rendering: pixelated; }
+.wa-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.wa-marq { background: #000; box-shadow: inset 0 0 0 1px #2c2f44; height: 14px; overflow: hidden; white-space: nowrap; padding: 0 3px; display: flex; align-items: center; }
+.wa-marq span { font: 11px/14px "Consolas", "Courier New", monospace; color: var(--wa-hi); display: inline-block; }
+.wa-marq span.wa-scroll { animation: wa-marq var(--wa-d, 12s) linear infinite; }
+@keyframes wa-marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.wa-meta { display: flex; gap: 6px; font: 9px/1 "Consolas", monospace; color: #6a6f8c; align-items: center; height: 10px; }
+.wa-meta .wa-on { color: var(--wa-hi); margin-left: auto; }
+.wa-sl { display: flex; gap: 6px; }
+.wa-sl input { flex: 1; min-width: 0; }
+.wa-sl input#wa-bal { max-width: 52px; }
+
+.wa-root input[type=range] { -webkit-appearance: none; appearance: none; height: 8px; background: #000; border: 1px solid #000; box-shadow: inset 0 0 0 1px #2c2f44; margin: 0; cursor: pointer; }
+.wa-root input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 8px; background: linear-gradient(180deg, #d4d8ec, #7b809c); border: 1px solid #000; border-radius: 1px; }
+.wa-root input[type=range]::-moz-range-thumb { width: 12px; height: 8px; background: linear-gradient(180deg, #d4d8ec, #7b809c); border: 1px solid #000; border-radius: 1px; }
+#wa-seek { display: block; width: calc(100% - 12px); margin: 3px 6px 4px; height: 9px; }
+
+.wa-ctl { display: flex; align-items: center; gap: 2px; padding: 0 6px 6px; }
+.wa-ctl button, .wa-plbar button, .wa-eqtop button { background: linear-gradient(180deg, #5b607f, #333752); border: 1px solid #000; color: #dfe3f5; font-size: 11px; line-height: 1; height: 18px; min-width: 22px; padding: 0 4px; cursor: pointer; border-radius: 1px; box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+.wa-ctl button:hover, .wa-plbar button:hover, .wa-eqtop button:hover { filter: brightness(1.25); }
+.wa-ctl button:active, .wa-plbar button:active { box-shadow: inset 0 1px 3px #000; }
+.wa-sp { flex: 1; }
+.wa-ctl .wa-tg, .wa-tg { font: bold 8px/1 "Tahoma", sans-serif !important; letter-spacing: .5px; color: #8e93b0 !important; }
+.wa-tg.wa-on { color: var(--wa-hi) !important; text-shadow: 0 0 4px var(--wa-hi); }
+.wa-playing #wa-time { animation: none; }
+
+.wa-eqtop { display: flex; gap: 6px; padding: 5px 6px 0; align-items: center; }
+.wa-eqtop select { background: #000; color: var(--wa-hi); border: 1px solid #2c2f44; font: 10px "Consolas", monospace; height: 18px; }
+.wa-bands { display: flex; gap: 3px; justify-content: space-between; padding: 6px 8px 6px; }
+.wa-band { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.wa-band i { font: normal 8px/1 "Consolas", monospace; color: #8e93b0; }
+.wa-root input.wa-v { writing-mode: vertical-lr; direction: rtl; width: 8px; height: 62px; }
+.wa-root input.wa-v::-webkit-slider-thumb { width: 8px; height: 10px; }
+.wa-root input.wa-v::-moz-range-thumb { width: 8px; height: 10px; }
+
+.wa-list { height: 168px; overflow-y: auto; background: #000; margin: 4px 5px 0; box-shadow: inset 0 0 0 1px #2c2f44; font: 11px/1.25 "Consolas", "Courier New", monospace; }
+.wa-row { display: flex; gap: 5px; padding: 1px 4px; color: var(--wa-hi); cursor: default; white-space: nowrap; }
+.wa-row:hover { background: rgba(255,255,255,.07); }
+.wa-row.cur { background: #1a2a6c; color: #fff; }
+.wa-n { flex: none; opacity: .75; }
+.wa-nm { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.wa-d { flex: none; opacity: .8; }
+.wa-x { flex: none; color: #888; cursor: pointer; width: 10px; text-align: center; visibility: hidden; }
+.wa-row:hover .wa-x { visibility: visible; }
+.wa-x:hover { color: #ff6b6b; }
+.wa-empty { padding: 10px 8px; color: #6a6f8c; font-family: "Segoe UI", sans-serif; font-size: 11px; line-height: 1.4; }
+.wa-list::-webkit-scrollbar { width: 8px; } .wa-list::-webkit-scrollbar-thumb { background: #5a5f7a; border: 1px solid #000; }
+.wa-plbar { display: flex; gap: 3px; padding: 4px 5px 5px; align-items: center; }
+.wa-plbar button { font-size: 9px; }
+.wa-tot { font: 9px "Consolas", monospace; color: #8e93b0; padding-left: 4px; }
+
+.wa-drop { display: none; position: absolute; inset: 6px; border: 2px dashed var(--wa-hi); border-radius: 10px; background: rgba(0,0,0,.72); color: var(--wa-hi); align-items: center; justify-content: center; font-size: 14px; text-align: center; pointer-events: none; z-index: 5; }
+.wa-drop.on { display: flex; }

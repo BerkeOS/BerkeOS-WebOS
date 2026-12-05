@@ -1,0 +1,19 @@
+.aimd { white-space: normal !important; line-height: 1.55; word-break: break-word; }
+.aimd > :first-child { margin-top: 0; } .aimd > :last-child { margin-bottom: 0; }
+.aimd p { margin: 0 0 .7em; }
+.aimd h1, .aimd h2, .aimd h3, .aimd h4, .aimd h5, .aimd h6 { margin: .9em 0 .4em; line-height: 1.3; }
+.aimd h1 { font-size: 1.4em; } .aimd h2 { font-size: 1.25em; } .aimd h3 { font-size: 1.1em; } .aimd h4, .aimd h5, .aimd h6 { font-size: 1em; }
+.aimd ul, .aimd ol { margin: 0 0 .7em; padding-left: 1.45em; } .aimd li { margin: .15em 0; }
+.aimd blockquote { margin: 0 0 .7em; padding: 2px 12px; border-left: 3px solid var(--bai-accent, #00D4FF); opacity: .85; }
+.aimd hr { border: 0; border-top: 1px solid var(--bai-line, rgba(255,255,255,.15)); margin: .9em 0; }
+.aimd a { color: var(--bai-accent, #00D4FF); text-decoration: none; } .aimd a:hover { text-decoration: underline; }
+.aimd code.il { background: rgba(128,138,170,.2); border: 1px solid var(--bai-line, rgba(255,255,255,.12)); padding: 1px 6px; border-radius: 6px; font: .9em ui-monospace, Consolas, monospace; }
+.aimd .tbl { overflow-x: auto; margin: 0 0 .7em; }
+.aimd table { border-collapse: collapse; min-width: 50%; }
+.aimd th, .aimd td { border: 1px solid var(--bai-line, rgba(255,255,255,.18)); padding: 5px 9px; text-align: left; }
+.aimd th { background: rgba(128,138,170,.18); }
+.aimd .bai-code { margin: 0 0 .8em; border: 1px solid var(--bai-line, rgba(255,255,255,.15)); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,.25); }
+.aimd .bai-code-h { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 12px; background: rgba(128,138,170,.18); font-size: .78em; opacity: .9; }
+.aimd .bai-code-h button { background: transparent; border: 0; color: inherit; padding: 3px 8px; border-radius: 6px; cursor: pointer; }
+.aimd .bai-code-h button:hover { background: rgba(255,255,255,.12); }
+.aimd .bai-code pre { margin: 0; padding: 10px 12px; overflow-x: auto; font: .88em/1.5 ui-monospace, Consolas, monospace; white-space: pre; }

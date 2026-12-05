@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="NeonStorm">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2f6b"/><stop offset=".55" stop-color="#0d1536"/><stop offset="1" stop-color="#060919"/></linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6feff"/><stop offset="1" stop-color="#3fe3f5"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#8a5bff"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4dfcff" stop-opacity=".45"/><stop offset="1" stop-color="#4dfcff" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <clipPath id="clip"><rect width="128" height="128" rx="28"/></clipPath>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <g clip-path="url(#clip)">
+    <g stroke="#4dfcff" stroke-opacity=".10" stroke-width="1">
+      <path d="M0 32H128M0 64H128M0 96H128M32 0V128M64 0V128M96 0V128"/>
+    </g>
+    <circle cx="64" cy="64" r="58" fill="url(#glow)"/>
+    <circle cx="64" cy="64" r="47" fill="none" stroke="url(#ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="46 16" transform="rotate(-24 64 64)" filter="url(#soft)"/>
+    <circle cx="64" cy="64" r="35" fill="none" stroke="#4dfcff" stroke-width="2" stroke-opacity=".35" stroke-dasharray="3 7" stroke-linecap="round"/>
+    <circle cx="20" cy="34" r="2.6" fill="#ff4fd8"/><circle cx="108" cy="92" r="2.6" fill="#4dfcff"/><circle cx="104" cy="26" r="1.8" fill="#b7ff6b"/><circle cx="26" cy="100" r="1.8" fill="#ffd24d"/>
+  </g>
+  <path d="M74 14 36 72h26l-9 44 40-62H69z" fill="url(#bolt)" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round" filter="url(#soft)"/>
+  <path d="M74 14 36 72h26l-9 44 40-62H69z" fill="none" stroke="#4dfcff" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>
+</svg>

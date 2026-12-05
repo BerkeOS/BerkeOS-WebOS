@@ -1,0 +1,57 @@
+
+
+#notification-container.ns-pos-tr { top: 16px; bottom: auto; right: 16px; left: auto; }
+#notification-container.ns-pos-bl { bottom: 70px; top: auto; left: 16px; right: auto; }
+#notification-container.ns-pos-tl { top: 16px; bottom: auto; left: 16px; right: auto; }
+
+.notification.ns-on { position: relative; overflow: hidden; }
+.notification.ns-on .ns-badge {
+    position: absolute; right: 10px; bottom: 8px; width: 20px; height: 20px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; pointer-events: none;
+    background: rgba(var(--ns-rgb), .2); color: var(--ns-c);
+}
+.notification.ns-on .ns-badge svg { width: 13px; height: 13px; stroke: var(--ns-c); }
+.notification.ns-on .ns-life {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ns-c); opacity: .85;
+    transform-origin: left center; animation: nsLife 5000ms linear forwards; pointer-events: none;
+}
+@keyframes nsLife { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+.notification.ns-v-border { border: var(--ns-w) solid var(--ns-c); box-shadow: 0 8px 32px rgba(0,0,0,.4), 0 0 calc(18px * var(--ns-glow)) rgba(var(--ns-rgb), calc(.55 * var(--ns-glow))); }
+.notification.ns-v-bar { border-left: calc(var(--ns-w) + 2px) solid var(--ns-c); box-shadow: 0 8px 32px rgba(0,0,0,.4), -6px 0 calc(22px * var(--ns-glow)) -6px rgba(var(--ns-rgb), calc(.7 * var(--ns-glow))); }
+.notification.ns-v-neon {
+    border: var(--ns-w) solid var(--ns-c);
+    box-shadow: 0 0 calc(6px * var(--ns-glow)) var(--ns-c), 0 0 calc(22px * var(--ns-glow)) rgba(var(--ns-rgb), .7), inset 0 0 calc(14px * var(--ns-glow)) rgba(var(--ns-rgb), .25);
+}
+.notification.ns-v-gradient {
+    border: var(--ns-w) solid transparent;
+    background:
+        linear-gradient(var(--notif-bg, rgba(10,25,40,.82)), var(--notif-bg, rgba(10,25,40,.82))) padding-box,
+        linear-gradient(135deg, var(--ns-c), #7a5cff 60%, #ff5ad6) border-box;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4), 0 0 calc(20px * var(--ns-glow)) rgba(var(--ns-rgb), calc(.4 * var(--ns-glow)));
+}
+.notification.ns-v-tint {
+    background: linear-gradient(rgba(var(--ns-rgb), .16), rgba(var(--ns-rgb), .16)), var(--notif-bg, rgba(10,25,40,.62));
+    border: 1px solid rgba(var(--ns-rgb), .55);
+    box-shadow: 0 8px 32px rgba(0,0,0,.4), 0 0 calc(16px * var(--ns-glow)) rgba(var(--ns-rgb), calc(.3 * var(--ns-glow)));
+}
+.notification.ns-v-rainbow { border: var(--ns-w) solid transparent; background:
+        linear-gradient(var(--notif-bg, rgba(10,25,40,.86)), var(--notif-bg, rgba(10,25,40,.86))) padding-box,
+        conic-gradient(from var(--ns-ang, 0deg), #ff5a5a, #ffb84d, #f4ee5a, #2ecc71, #4da3ff, #a35aff, #ff5a5a) border-box;
+    box-shadow: 0 8px 32px rgba(0,0,0,.4), 0 0 calc(20px * var(--ns-glow)) rgba(160,120,255,calc(.45 * var(--ns-glow)));
+    animation-name: notifSlide, nsSpin; animation-duration: .4s, 4s; animation-iteration-count: 1, infinite; animation-timing-function: cubic-bezier(.68,-.55,.265,1.55), linear; }
+@property --ns-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes nsSpin { to { --ns-ang: 360deg; } }
+
+.notification.ns-a-pop:not(.fade-out):not(.ns-v-rainbow)    { animation: nsPop .38s cubic-bezier(.2,.9,.3,1.3); }
+.notification.ns-a-drop:not(.fade-out):not(.ns-v-rainbow)   { animation: nsDrop .42s cubic-bezier(.2,.9,.3,1.2); }
+.notification.ns-a-fade:not(.fade-out):not(.ns-v-rainbow)   { animation: nsFade .45s ease; }
+.notification.ns-a-bounce:not(.fade-out):not(.ns-v-rainbow) { animation: nsBounce .6s cubic-bezier(.28,.84,.42,1); }
+@keyframes nsPop    { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes nsDrop   { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes nsFade   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nsBounce { 0% { opacity: 0; transform: translateY(40px); } 55% { opacity: 1; transform: translateY(-9px); } 75% { transform: translateY(4px); } 100% { transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .notification.ns-on, .notification.ns-on .ns-life { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

@@ -1,0 +1,220 @@
+
+
+
+
+.tmachine-wrap {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background: radial-gradient(ellipse at top, rgba(0,60,90,0.25), rgba(5,8,14,0.4));
+    color: #fff;
+    overflow: hidden;
+}
+
+.tmachine-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.tmachine-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.tmachine-snap-btn {
+    padding: 6px 14px;
+    background: rgba(0, 212, 255, 0.15);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 8px;
+    color: #00D4FF;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tmachine-snap-btn:hover {
+    background: rgba(0, 212, 255, 0.25);
+}
+
+.tmachine-sub {
+    font-size: 11.5px;
+    color: #9aa4b2;
+    margin: 4px 0 14px;
+    flex-shrink: 0;
+}
+
+.tmachine-timeline {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 20px 8px 14px;
+    position: relative;
+    flex-shrink: 0;
+    min-height: 90px;
+}
+
+.tmachine-timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 44px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(0,212,255,0.05), rgba(0,212,255,0.4));
+}
+
+.tmachine-point {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    min-width: 56px;
+    padding: 4px 6px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.tmachine-point:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tmachine-point.active {
+    background: rgba(0, 212, 255, 0.12);
+}
+
+.tmachine-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(0, 212, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    z-index: 1;
+}
+
+.tmachine-point.active .tmachine-dot {
+    border-color: #00D4FF;
+    box-shadow: 0 0 14px rgba(0, 212, 255, 0.6);
+    background: rgba(0, 212, 255, 0.2);
+}
+
+.tmachine-dot-now {
+    background: radial-gradient(circle, #4CD97B, #1e8a4c);
+    border-color: #4CD97B;
+    box-shadow: 0 0 12px rgba(76, 217, 123, 0.5);
+}
+
+.tmachine-point.active .tmachine-dot-now {
+    box-shadow: 0 0 18px rgba(76, 217, 123, 0.85);
+}
+
+.tmachine-label {
+    font-size: 10px;
+    color: #9aa4b2;
+    white-space: nowrap;
+}
+
+.tmachine-point.active .tmachine-label {
+    color: #fff;
+    font-weight: 600;
+}
+
+.tmachine-empty {
+    color: #666;
+    font-size: 12px;
+    padding: 20px 8px;
+}
+
+.tmachine-detail {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.tmachine-detail-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.tmachine-detail-now {
+    border-color: rgba(76, 217, 123, 0.3);
+    background: rgba(76, 217, 123, 0.06);
+}
+
+.tmachine-detail-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.tmachine-detail-meta {
+    font-size: 11.5px;
+    color: #9aa4b2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tmachine-detail-stats {
+    font-size: 12px;
+    color: #ccc;
+    margin-top: 10px;
+}
+
+.tmachine-detail-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.tmachine-restore-btn {
+    flex: 1;
+    padding: 8px 14px;
+    background: rgba(0, 212, 255, 0.15);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 8px;
+    color: #00D4FF;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.tmachine-restore-btn:hover {
+    background: rgba(0, 212, 255, 0.25);
+}
+
+.tmachine-del-btn {
+    padding: 8px 14px;
+    background: rgba(255, 71, 87, 0.12);
+    border: 1px solid rgba(255, 71, 87, 0.25);
+    border-radius: 8px;
+    color: #ff8a94;
+    cursor: pointer;
+    font-size: 12.5px;
+}
+
+.tmachine-badge {
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.tmachine-badge-auto { background: rgba(0, 212, 255, 0.15); color: #00D4FF; }
+
+.tmachine-badge-manual { background: rgba(76, 217, 123, 0.15); color: #4CD97B; }
+
+.tmachine-badge-pre-action { background: rgba(255, 193, 7, 0.15); color: #FFC107; }

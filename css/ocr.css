@@ -1,0 +1,24 @@
+.ocr-ov { position: fixed; inset: 0; z-index: 100020; display: flex; align-items: center; justify-content: center; background: rgba(4, 6, 12, 0.5); backdrop-filter: blur(3px); animation: ocr-fade .15s ease-out; }
+.ocr-card { width: min(620px, 94vw); max-height: 86vh; display: flex; flex-direction: column; gap: 10px; padding: 14px; color: #e8ecf5;
+    background: rgba(20, 23, 32, 0.92); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); }
+.ocr-head { display: flex; align-items: center; gap: 10px; }
+.ocr-logo { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #fff; background: linear-gradient(135deg, #2dd4a7, #3b82f6); flex: none; }
+.ocr-htx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ocr-htx b { font-size: 14px; }
+.ocr-htx small { font-size: 11.5px; color: #8b95a9; }
+.ocr-head select { background: rgba(255, 255, 255, 0.07); color: #fff; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 6px 8px; font-size: 12px; outline: none; }
+.ocr-head select option { color: #111; }
+.ocr-x { display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: #aab2c4; cursor: pointer; }
+.ocr-x:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.ocr-prog { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #9aa3b5; }
+.ocr-bar { flex: 1; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.ocr-bar i { display: block; height: 100%; width: 3%; border-radius: 6px; background: linear-gradient(90deg, #2dd4a7, #3b82f6); transition: width .25s; }
+#ocr-text { width: 100%; min-height: 200px; max-height: 46vh; resize: vertical; box-sizing: border-box; padding: 10px 12px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; color: #e8ecf5;
+    background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 10px; outline: none; }
+.ocr-meta { min-height: 16px; font-size: 11.5px; color: #8b95a9; }
+.ocr-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.ocr-btn { padding: 8px 14px; border-radius: 9px; border: 0; cursor: pointer; font-size: 12.5px; color: #e8ecf5; background: rgba(255, 255, 255, 0.09); }
+.ocr-btn.primary { color: #fff; background: linear-gradient(135deg, #2dd4a7, #3b82f6); }
+.ocr-btn:disabled { opacity: .45; cursor: default; }
+@keyframes ocr-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ocr-ov { animation: none; } .ocr-bar i { transition: none; } }

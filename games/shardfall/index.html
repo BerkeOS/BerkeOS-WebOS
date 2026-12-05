@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SHARDFALL</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="ov"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="topbar"><div id="tb-time"></div><div id="tb-sub"></div><div id="tb-teams" class="hidden"><b id="tb-blue" class="blue">0</b><span>—</span><b id="tb-orange" class="orange">0</b></div></div>
+  <div id="room" class="hidden"></div>
+  <div id="fps" class="hidden"></div>
+  <div id="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+  <div id="hitmark"><i></i><i></i><i></i><i></i></div>
+  <div id="scope" class="hidden"><div class="sc-h"></div><div class="sc-v"></div><div class="sc-ring"></div></div>
+  <div id="dmg-ind"></div>
+  <div id="lowhp"></div>
+  <div id="killfeed"></div>
+  <div id="toast"></div>
+  <div id="cmsg"></div>
+  <div id="reload-msg" class="hidden"></div>
+  <canvas id="minimap" width="160" height="160"></canvas>
+  <div id="bl">
+    <div id="hp"><span class="lbl" data-i="hp"></span><div id="hp-bar"><div id="hp-fill"></div></div><b id="hp-num">100</b></div>
+  </div>
+  <div id="br">
+    <div id="wname"></div>
+    <div id="ammo"><b id="ammo-mag">0</b><span>/</span><em id="ammo-res">0</em></div>
+    <div id="wlist"><span id="ws0"><i>1</i></span><span id="ws1"><i>2</i></span><span id="ws2"><i>3</i></span><span id="ws3"><i>4</i></span><span id="ws4"><i>5</i></span><span id="ws5"><i>6</i></span><span id="ws6"><i>7</i></span><span id="ws7"><i>8</i></span></div>
+    <div id="gren"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="14" r="7" fill="currentColor"/><rect x="9" y="3" width="6" height="5" rx="1" fill="currentColor"/></svg><b id="gren-n">2</b><small>G</small></div>
+  </div>
+  <div id="death" class="hidden"><div id="death-by"></div><div id="death-t"></div></div>
+  <div id="board" class="hidden"><table id="board-t"></table></div>
+</div>
+
+<div id="ui">
+  <section id="s-title" class="screen">
+    <div class="panel left">
+      <img class="logo" src="logo.svg" alt="SHARDFALL">
+      <div class="tag" data-i="tagline"></div>
+      <button class="bigbtn" id="b-play"><span data-i="play"></span><small data-i="playSub"></small></button>
+      <button class="bigbtn alt" id="b-multi"><span data-i="multi"></span><small data-i="multiSub"></small></button>
+      <div class="row2"><button class="btn" id="b-howto" data-i="howto"></button><button class="btn" id="b-settings" data-i="settings"></button></div>
+      <button class="btn ghost" id="b-quit" data-i="quit"></button>
+      <div id="stats"></div>
+    </div>
+  </section>
+
+  <section id="s-setup" class="screen hidden">
+    <div class="panel wide">
+      <h2 id="setup-title"></h2>
+      <div class="lab" data-i="mode"></div>
+      <div class="cards" id="modes">
+        <div class="card" data-v="dm"><h3 data-i="dm"></h3><p data-i="dmD"></p></div>
+        <div class="card" data-v="tdm"><h3 data-i="tdm"></h3><p data-i="tdmD"></p></div>
+        <div class="card" data-v="surv"><h3 data-i="surv"></h3><p data-i="survD"></p></div>
+      </div>
+      <div class="lab" data-i="layout"></div>
+      <div class="cards" id="layouts">
+        <div class="card" data-v="core"><h3 data-i="mapCore"></h3><p data-i="mapCoreD"></p></div>
+        <div class="card" data-v="maze"><h3 data-i="mapMaze"></h3><p data-i="mapMazeD"></p></div>
+        <div class="card" data-v="yard"><h3 data-i="mapYard"></h3><p data-i="mapYardD"></p></div>
+      </div>
+      <div class="lab" data-i="theme"></div>
+      <div class="cards three" id="themes">
+        <div class="card th foundry" data-v="foundry"><h3 data-i="foundry"></h3></div>
+        <div class="card th neon" data-v="neon"><h3 data-i="neon"></h3></div>
+        <div class="card th frost" data-v="frost"><h3 data-i="frost"></h3></div>
+      </div>
+      <div class="two">
+        <div><div class="lab"><span data-i="bots"></span>: <b id="bots-v">6</b></div><input type="range" id="bots" min="0" max="12" value="6"></div>
+        <div><div class="lab" data-i="diff"></div><div class="seg" id="diffs"><button data-v="0" data-i="easy"></button><button data-v="1" data-i="normal"></button><button data-v="2" data-i="hard"></button></div></div>
+      </div>
+      <div class="row2 end"><button class="btn ghost" id="setup-back" data-i="back"></button><button class="bigbtn go" id="setup-go"><span data-i="start"></span></button></div>
+    </div>
+  </section>
+
+  <section id="s-mp" class="screen hidden">
+    <div class="panel">
+      <h2 data-i="multi"></h2>
+      <div class="cards two-c">
+        <div class="card big" id="mp-host"><h3 data-i="host"></h3><p data-i="hostD"></p></div>
+        <div class="card big" id="mp-join"><h3 data-i="join"></h3><p data-i="joinD"></p></div>
+      </div>
+      <div class="cards one-c"><div class="card big auto" id="mp-auto"><h3 data-i="auto"></h3><p data-i="autoD"></p></div></div>
+      <div id="join-box" class="hidden"><div class="lab" data-i="code"></div><div class="row2"><input id="join-code" maxlength="5" autocomplete="off" spellcheck="false" placeholder="XXXXX"><button class="btn primary" id="join-go" data-i="connect"></button></div></div>
+      <div id="mp-status"></div>
+      <div class="hint"><span data-i="maxPlayers"></span> · <span data-i="botsOnHost"></span></div>
+      <div class="row2 end"><button class="btn ghost" id="mp-back" data-i="back"></button></div>
+    </div>
+  </section>
+
+  <section id="s-settings" class="screen hidden">
+    <div class="panel">
+      <h2 data-i="settings"></h2>
+      <label class="fld"><span data-i="name"></span><input id="set-name" maxlength="14" autocomplete="off"></label>
+      <label class="fld"><span data-i="sens"></span><input type="range" id="set-sens" min="0.2" max="3" step="0.05"><b id="set-sens-v"></b></label>
+      <label class="fld"><span data-i="fov"></span><input type="range" id="set-fov" min="70" max="110" step="1"><b id="set-fov-v"></b></label>
+      <label class="fld"><span data-i="vol"></span><input type="range" id="set-vol" min="0" max="1" step="0.05"><b id="set-vol-v"></b></label>
+      <label class="fld"><span data-i="quality"></span><select id="set-q"><option value="auto" data-i="qAuto"></option><option value="ultralow" data-i="qULow"></option><option value="low" data-i="qLow"></option><option value="medium" data-i="qMed"></option><option value="high" data-i="qHigh"></option><option value="ultra" data-i="qUHigh"></option></select></label>
+      <label class="fld chk"><input type="checkbox" id="set-bob"><span data-i="bob"></span></label>
+      <label class="fld chk"><input type="checkbox" id="set-inv"><span data-i="invert"></span></label>
+      <label class="fld chk"><input type="checkbox" id="set-cull"><span data-i="cull"></span></label>
+      <label class="fld chk"><input type="checkbox" id="set-fps"><span data-i="fps"></span></label>
+      <div class="row2 end"><button class="btn primary" id="set-back" data-i="back"></button></div>
+    </div>
+  </section>
+
+  <section id="s-howto" class="screen hidden">
+    <div class="panel wide">
+      <h2 data-i="howto"></h2>
+      <div class="keys">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-i="htMove"></span></div>
+        <div><kbd>🖱</kbd><span data-i="htLook"></span></div>
+        <div><kbd>LMB</kbd><span data-i="htFire"></span></div>
+        <div><kbd>RMB</kbd><span data-i="htAds"></span></div>
+        <div><kbd>R</kbd><span data-i="htReload"></span></div>
+        <div><kbd>Space</kbd><span data-i="htJump"></span></div>
+        <div><kbd>C</kbd><span data-i="htCrouch"></span></div>
+        <div><kbd>Shift</kbd><span data-i="htSprint"></span></div>
+        <div><kbd>G</kbd><span data-i="htGren"></span></div>
+        <div><kbd>1</kbd>–<kbd>8</kbd><kbd>⚙</kbd><span data-i="htSwitch"></span></div>
+        <div><kbd>Tab</kbd><span data-i="htBoard"></span></div>
+        <div><kbd>Esc</kbd><span data-i="htPause"></span></div>
+      </div>
+      <div class="lab" data-i="tips"></div>
+      <ul class="tips"><li data-i="tip1"></li><li data-i="tip2"></li><li data-i="tip3"></li><li data-i="tip4"></li></ul>
+      <div class="row2 end"><button class="btn primary" id="howto-back" data-i="back"></button></div>
+    </div>
+  </section>
+
+  <section id="s-pause" class="screen hidden dim">
+    <div class="panel small">
+      <h2 data-i="paused"></h2>
+      <div id="pause-room"></div>
+      <button class="bigbtn" id="p-resume"><span data-i="resume"></span></button>
+      <button class="btn" id="p-settings" data-i="settings"></button>
+      <button class="btn ghost" id="p-leave" data-i="leave"></button>
+    </div>
+  </section>
+
+  <section id="s-end" class="screen hidden dim">
+    <div class="panel wide">
+      <h2 id="end-title"></h2><div id="end-sub"></div>
+      <table id="end-table"></table>
+      <div class="row2 end"><button class="btn ghost" id="e-menu" data-i="leave"></button><button class="bigbtn go" id="e-again"><span data-i="rematch"></span></button></div>
+    </div>
+  </section>
+
+  <section id="s-err" class="screen hidden"><div class="panel small"><h2>!</h2><p id="err-msg"></p><button class="btn primary" id="err-ok" data-i="back"></button></div></section>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/map.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/weapons.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/net.js"></script>
+<script src="js/game.js"></script>
+<script src="js/game2.js"></script>
+<script src="js/game3.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src https://0.peerjs.com wss://0.peerjs.com; frame-src 'self'; img-src 'self' data:">
+<title>P2P Yayın</title>
+<style>
+  html,body{height:100%;margin:0;background:#0b1220;color:#e6e9f5;font-family:system-ui,sans-serif}
+  body{display:flex;flex-direction:column}
+  #bar{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:12.5px;background:#12182b;border-bottom:1px solid rgba(255,255,255,.12)}
+  #dot{width:9px;height:9px;border-radius:50%;background:#f5a623;flex:none}
+  #dot.ok{background:#3ddc84}#dot.err{background:#ff5a5a}
+  #msg{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:7px;padding:3px 10px;cursor:pointer}
+  #site{flex:1;border:0;background:#fff;width:100%}
+  #info{padding:24px;max-width:520px;margin:auto;text-align:center;line-height:1.5;opacity:.9}
+</style>
+</head>
+<body>
+<div id="bar"><span id="dot"></span><span id="msg"></span><button id="reload" title="Reload">↻</button></div>
+<iframe id="site" hidden></iframe>
+<div id="info"></div>
+<script>
+(function () {
+    'use strict';
+    var PEER_URL = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.0/dist/peerjs.min.js';
+    var ICE = [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+        { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+    ];
+    var tr = /^tr/i.test(navigator.language || '');
+    var T = function (a, b) { return tr ? a : b; };
+    var $ = function (id) { return document.getElementById(id); };
+    var id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {  }
+    var peer = null, conn = null, seq = 1, pending = {}, shown = false, retries = 0;
+
+    function status(kind, text) { $('dot').className = kind || ''; $('msg').textContent = text; }
+    function fail(text) { status('err', text); if (!shown) { $('info').textContent = text; } }
+    $('bar').title = '';
+    $('reload').onclick = function () { var f = $('site'); if (shown) f.src = f.src; else location.reload(); };
+
+    if (!/^bp-[a-z0-9]{8,40}$/.test(id)) { fail(T('Geçersiz yayın bağlantısı.', 'Invalid publish link.')); return; }
+    if (!('serviceWorker' in navigator)) { fail(T('Bu tarayıcı/adres service worker desteklemiyor (HTTPS gerekir).', 'This browser/address has no service worker support (HTTPS required).')); return; }
+
+    status('', T('Hazırlanıyor…', 'Preparing…'));
+    $('info').textContent = T('Bu site bir kişinin tarayıcısından doğrudan sana aktarılıyor (P2P). Yayıncı sekmeyi kapatırsa site erişilemez olur. Güvenmediğin sitelere şifre veya kişisel bilgi girme.',
+                              'This site is streamed directly from someone’s browser (P2P). If the publisher closes their tab the site goes offline. Don’t enter passwords or personal data on sites you don’t trust.');
+
+    function loadPeer() {
+        return new Promise(function (res, rej) {
+            if (window.Peer) return res();
+            var s = document.createElement('script'); s.src = PEER_URL; s.async = true;
+            s.onload = function () { window.Peer ? res() : rej(new Error('Peer')); };
+            s.onerror = function () { rej(new Error('load')); };
+            document.head.appendChild(s);
+            setTimeout(function () { rej(new Error('timeout')); }, 20000);
+        });
+    }
+    function toBuf(b) {
+        if (!b) return null;
+        if (b instanceof ArrayBuffer) return b;
+        if (b.buffer) return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
+        return null;
+    }
+    function request(path) {
+        return new Promise(function (resolve) {
+            if (!conn || !conn.open) return resolve({ status: 503 });
+            var n = seq++;
+            var t = setTimeout(function () { delete pending[n]; resolve({ status: 504 }); }, 40000);
+            pending[n] = function (m) { clearTimeout(t); resolve({ status: m.status, mime: m.mime, body: toBuf(m.body) }); };
+            try { conn.send({ t: 'get', id: n, path: String(path).slice(0, 500) }); } catch (e) { clearTimeout(t); delete pending[n]; resolve({ status: 502 }); }
+        });
+    }
+    navigator.serviceWorker.addEventListener('message', function (e) {
+        var d = e.data, port = e.ports && e.ports[0];
+        if (!d || d.t !== 'fetch' || !port) return;
+        if (d.site !== id) { port.postMessage({ ok: false }); return; }
+        request(d.path).then(function (r) { port.postMessage({ ok: true, status: r.status, mime: r.mime, body: r.body }, r.body ? [r.body] : []); });
+    });
+
+    function connect() {
+        status('', T('Yayıncıya bağlanılıyor…', 'Connecting to the publisher…'));
+        try { if (peer) peer.destroy(); } catch (e) {  }
+        peer = new window.Peer({ debug: 0, config: { iceServers: ICE, iceCandidatePoolSize: 4 } });
+        peer.on('error', function (err) {
+            if (err && err.type === 'peer-unavailable') fail(T('Yayıncı çevrimdışı ya da sekmesini kapatmış.', 'The publisher is offline or closed their tab.'));
+            else fail(T('Bağlantı hatası: ', 'Connection error: ') + (err && err.type || '?'));
+        });
+        peer.on('open', function () {
+            conn = peer.connect(id, { reliable: true });
+            conn.on('open', function () {
+                retries = 0;
+                status('ok', T('Bağlandın — içerik yayıncıdan geliyor (P2P).', 'Connected — content comes from the publisher (P2P).'));
+                if (!shown) { shown = true; $('info').hidden = true; var f = $('site'); f.hidden = false; f.src = 's/' + id + '/'; }
+            });
+            conn.on('data', function (m) {
+                if (!m || typeof m !== 'object') return;
+                if (m.t === 'busy') { fail(T('Yayıncı şu an dolu, biraz sonra dene.', 'The publisher is busy, try again shortly.')); return; }
+                if (m.t === 'res' && typeof m.id === 'number' && pending[m.id]) { var f = pending[m.id]; delete pending[m.id]; f(m); }
+            });
+            conn.on('close', function () {
+                status('err', T('Bağlantı koptu.', 'Connection lost.'));
+                if (retries++ < 3) setTimeout(connect, 2500);
+            });
+        });
+    }
+
+    navigator.serviceWorker.register('p2p-sw.js', { scope: './' })
+        .then(function () { return navigator.serviceWorker.ready; })
+        .then(loadPeer)
+        .then(connect)
+        .catch(function (e) { fail(T('Başlatılamadı: ', 'Could not start: ') + (e && e.message || e)); });
+})();
+</script>
+</body>
+</html>
