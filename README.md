@@ -6,7 +6,7 @@
 
 ### 🇹🇷 Türk WebOS · A Turkish-made desktop OS that lives in your browser
 
-*Boot a BIOS. Open 100+ apps. Play 30+ games. Talk to your own AI. All from a single tab. Nothing to install: just open it, and a 7-step setup wizard takes it from there.*
+*Boot a BIOS. Open 80+ apps. Play 25+ games. Talk to your own AI. All from a single tab. Nothing to install: just open it, and a 7-step setup wizard takes it from there.*
 
 <br>
 
@@ -15,8 +15,8 @@
 ![PWA](https://img.shields.io/badge/PWA-Installable-5a0fc8?style=for-the-badge&logo=pwa&logoColor=white)
 ![Made in Türkiye](https://img.shields.io/badge/Made%20in-T%C3%BCrkiye-e30a17?style=for-the-badge)
 
-![Apps](https://img.shields.io/badge/apps-100%2B-8a2be2)
-![Games](https://img.shields.io/badge/games-30%2B-ff5470)
+![Apps](https://img.shields.io/badge/apps-80%2B-8a2be2)
+![Games](https://img.shields.io/badge/games-25%2B-ff5470)
 ![Languages](https://img.shields.io/badge/languages-TR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20FR-2ea44f)
 ![Dependencies](https://img.shields.io/badge/server%20deps-0-brightgreen)
 
@@ -26,8 +26,7 @@
 
 <br>
 
-<!-- TODO: add a hero screenshot or GIF here -->
-<!-- <img src="docs/img/desktop.png" alt="BerkeOS desktop" width="900"> -->
+<img src="docs/img/hero.webp" alt="BerkeOS running the Halloween edition with File Explorer and Terminal" width="900">
 
 </div>
 
@@ -49,10 +48,27 @@ flowchart LR
     B --> C[✨ Boot animation]
     C --> D[🖥️ Desktop]
     D --> E[🤖 BerkeAI]
-    D --> F[🧩 100+ apps]
-    D --> G[🎮 30+ games]
+    D --> F[🧩 80+ apps]
+    D --> G[🎮 25+ games]
     D -.fail.-> H[🛟 BerkeRE recovery]
 ```
+
+## 📸 Screenshots
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/img/market.webp" alt="BerkeDW Market and Calculator (Sakura edition)"><br><sub>BerkeDW Market and Calculator (Sakura edition)</sub></td>
+<td align="center" width="50%"><img src="docs/img/berkeai.webp" alt="BerkeAI chat running on Gemini"><br><sub>BerkeAI chat running on Gemini</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/img/bios.webp" alt="UEFI-style BIOS"><br><sub>UEFI-style BIOS</sub></td>
+<td align="center" width="50%"><img src="docs/img/editions.webp" alt="Setup wizard: choose an edition"><br><sub>Setup wizard: choose an edition</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/img/shardfall.webp" alt="Shardfall, a 3D arena shooter with bots and P2P"><br><sub>Shardfall, a 3D arena shooter with bots and P2P</sub></td>
+<td align="center" width="50%"><img src="docs/img/lockscreen.webp" alt="Lock screen with daily Wikimedia photo and weather"><br><sub>Lock screen with daily Wikimedia photo and weather</sub></td>
+</tr>
+</table>
 
 ## ✨ Highlights
 

@@ -15,8 +15,8 @@
 ![PWA](https://img.shields.io/badge/PWA-Y%C3%BCklenebilir-5a0fc8?style=for-the-badge&logo=pwa&logoColor=white)
 ![Made in Türkiye](https://img.shields.io/badge/Made%20in-T%C3%BCrkiye-e30a17?style=for-the-badge)
 
-![Uygulama](https://img.shields.io/badge/uygulama-100%2B-8a2be2)
-![Oyun](https://img.shields.io/badge/oyun-30%2B-ff5470)
+![Uygulama](https://img.shields.io/badge/uygulama-80%2B-8a2be2)
+![Oyun](https://img.shields.io/badge/oyun-25%2B-ff5470)
 ![Diller](https://img.shields.io/badge/diller-TR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20FR-2ea44f)
 ![Bağımlılık](https://img.shields.io/badge/sunucu%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1%C4%9F%C4%B1-0-brightgreen)
 
@@ -26,8 +26,7 @@
 
 <br>
 
-<!-- TODO: buraya ana ekran görüntüsü veya GIF ekle -->
-<!-- <img src="docs/img/desktop.png" alt="BerkeOS masaüstü" width="900"> -->
+<img src="docs/img/hero.webp" alt="BerkeOS Halloween sürümü, Dosya Gezgini ve Terminal açık" width="900">
 
 </div>
 
@@ -49,10 +48,27 @@ flowchart LR
     B --> C[✨ Açılış animasyonu]
     C --> D[🖥️ Masaüstü]
     D --> E[🤖 BerkeAI]
-    D --> F[🧩 100+ uygulama]
-    D --> G[🎮 30+ oyun]
+    D --> F[🧩 80+ uygulama]
+    D --> G[🎮 25+ oyun]
     D -.hata.-> H[🛟 BerkeRE kurtarma]
 ```
+
+## 📸 Ekran görüntüleri
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/img/market.webp" alt="BerkeDW Market ve Hesap Makinesi (Sakura sürümü)"><br><sub>BerkeDW Market ve Hesap Makinesi (Sakura sürümü)</sub></td>
+<td align="center" width="50%"><img src="docs/img/berkeai.webp" alt="Gemini ile çalışan BerkeAI sohbeti"><br><sub>Gemini ile çalışan BerkeAI sohbeti</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/img/bios.webp" alt="UEFI tarzı BIOS"><br><sub>UEFI tarzı BIOS</sub></td>
+<td align="center" width="50%"><img src="docs/img/editions.webp" alt="Kurulum sihirbazı: sürüm seçimi"><br><sub>Kurulum sihirbazı: sürüm seçimi</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/img/shardfall.webp" alt="Shardfall: botlu ve P2P destekli 3D arena nişancı"><br><sub>Shardfall: botlu ve P2P destekli 3D arena nişancı</sub></td>
+<td align="center" width="50%"><img src="docs/img/lockscreen.webp" alt="Günlük Wikimedia fotoğrafı ve hava durumlu kilit ekranı"><br><sub>Günlük Wikimedia fotoğrafı ve hava durumlu kilit ekranı</sub></td>
+</tr>
+</table>
 
 ## ✨ Öne çıkanlar
 
