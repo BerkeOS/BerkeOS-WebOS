@@ -206,8 +206,6 @@ var f=window.fetch;if(f)window.fetch=function(i,o){
   else if(i&&i.url){
    var nu=tp(i.url),q=i;
    if(nu!==i.url){
-    // new Request(url, requestNesnesi) gövdeyi AKIŞ (stream) olarak taşır; Chrome akışlı yüklemeyi yalnızca HTTP/2'de yapar
-    // (http://localhost → ERR_ALPN_NEGOTIATION_FAILED). Bu yüzden gövde önce tamponlanır.
     var nb=(q.method==='GET'||q.method==='HEAD'),self=this;
     return (nb?Promise.resolve(undefined):q.arrayBuffer()).then(function(b){
      var init={method:q.method,headers:q.headers,mode:q.mode==='navigate'?'same-origin':q.mode,credentials:q.credentials,cache:q.cache,redirect:q.redirect,referrerPolicy:q.referrerPolicy,signal:q.signal,keepalive:q.keepalive};

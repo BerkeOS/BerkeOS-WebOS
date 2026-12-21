@@ -25,8 +25,7 @@ const TaskbarContext = (function () {
         if (document.getElementById('tbctx-style')) return;
         const s = document.createElement('style'); s.id = 'tbctx-style';
         s.textContent = `
-        /* Görünüm Alt Bar ayarlarını izler: Alt Bar 2'de "Alt bara sabitle" menüsüyle AYNI değişkenler (--b2-panel / --b2-blur / --b2-r),
-           diğer alt barlarda alt bar rengi, saydamlığı ve bulanıklığı (--taskbar-bg / --taskbar-blur). Liquid Glass açıksa alt barla aynı cam. */
+        
         #tbctx{--tbp:var(--taskbar-bg,rgba(30,34,44,.95));--tbb:var(--taskbar-blur,16px);--tbr:12px;--tbs:rgba(255,255,255,.14);
             position:fixed;z-index:100001;min-width:232px;padding:6px;border-radius:var(--tbr);color:#fff;font-size:13px;user-select:none;
             background:var(--tbp);border:1px solid var(--tbs);

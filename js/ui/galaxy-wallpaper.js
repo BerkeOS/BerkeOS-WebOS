@@ -1169,8 +1169,8 @@ precision mediump float;
 #endif
 uniform vec2 u_res;
 uniform float u_time;
-uniform vec3 u_cam;   // x: azimut, y: yükseliş, z: yalpa (roll)
-uniform vec2 u_off;   // sabit poz: ekranda konum kayması (yükseklik birimi)
+uniform vec3 u_cam;
+uniform vec2 u_off;
 uniform float u_zoom;
 uniform float u_bright;
 uniform float u_hue;
@@ -1247,7 +1247,7 @@ void main(){
   int nc = 0;
   bool escaped = false;
   const float RIN = 2.9, ROUT = 15.5;
-  const float SPIN = -1.0;   // -1: sol taraf bize yaklaşır (parlak), sağ taraf uzaklaşır (sönük)
+  const float SPIN = -1.0;
 
   for (int i = 0; i < 150; i++){
     float r2 = dot(pos,pos), r = sqrt(r2);
@@ -1259,7 +1259,6 @@ void main(){
     vec3 npos = pos + vel*dt;
     vec3 nvel = vel + acc*dt;
 
-    // thin volumetric haze around the disk plane
     float rr0 = length(pos.xz);
     if (rr0 > RIN && rr0 < ROUT){
       float hgt = 0.075*rr0;
@@ -1274,10 +1273,8 @@ void main(){
       }
       col += T * diskColor(tt*0.9) * tt*tt * k * gas * dt * 0.075;
     }
-    // Foton küresi (r = 1.5 rs): dar bant; ışık burada deliğin etrafında dolanır
     ringAcc += exp(-abs(r-1.5)*22.0) * dt;
 
-    // equatorial plane crossing
     if (pos.y * npos.y < 0.0){
       float s = pos.y/(pos.y-npos.y);
       vec3 hp = mix(pos, npos, s);
@@ -1286,9 +1283,8 @@ void main(){
         float tt = pow(RIN/rr, 0.75);
         float a = atan(hp.z, hp.x);
         float om = 3.2/pow(rr, 1.5);
-        float ang = a - SPIN*u_time*om;                 // diferansiyel dönüş: iç kısım daha hızlı
-        float ps = ang + 1.8*log(rr/RIN);              // sarmal (spiral) kollar
-        // 3B gürültü + alan bükme (domain warp): akan gaz/toz bulutu
+        float ang = a - SPIN*u_time*om;
+        float ps = ang + 1.8*log(rr/RIN);
         vec3 q = vec3(rr*3.0, cos(ps)*1.9, sin(ps)*1.9);
         vec3 wq = vec3(fbm(q + vec3(0.0,0.0,u_time*0.03)), fbm(q + vec3(5.2,1.3,2.8)), 0.0);
         float cloud = fbm(q + (wq - 0.5)*1.5 + vec3(0.0,0.0,u_time*0.05));
@@ -1297,17 +1293,15 @@ void main(){
         float dens = 0.14 + 1.45*smoothstep(0.22, 0.85, cloud) + 0.50*fil*fil;
         float inner = smoothstep(RIN, RIN+0.55, rr);
         float outer = 1.0 - smoothstep(ROUT*0.55, ROUT, rr);
-        // Doppler kayması: dönüş yönündeki (yaklaşan) taraf parlak ve sarı-beyaz, uzaklaşan taraf sönük ve kırmızımsı
         vec3 vd = SPIN * normalize(vec3(-hp.z, 0.0, hp.x));
         vec3 toCam = -normalize(nvel);
         float beta = clamp(0.95/sqrt(rr), 0.0, 0.62);
         float dop = 1.0/(1.0 - beta*dot(vd, toCam));
         float beam = clamp(pow(dop, 3.2), 0.12, 6.0);
-        // Önden geçen disk gölge dairesini doldurmasın: gölge tam yuvarlak ve simsiyah kalsın
-        float sd = length(uv) * th * 2.0 / 0.0722;   // gölge dairesine göre ekran uzaklığı (1 = gölge kenarı)
+        float sd = length(uv) * th * 2.0 / 0.0722;
         float inShadow = mix(0.06, 1.0, smoothstep(0.98, 1.45, sd));
-        float fade = (nc == 0) ? inShadow : 1.0;   // yalnızca gölge dairesinin içi/yakını söner; ön-arka ayrımı yok
-        float second = (nc == 0) ? 1.0 : 0.55;   // mercekli 2. görüntüler daha sönük
+        float fade = (nc == 0) ? inShadow : 1.0;
+        float second = (nc == 0) ? 1.0 : 0.55;
         float I = tt*tt*1.55 * dens * inner * outer * beam * fade * second;
         vec3 c = diskColor(clamp(tt*pow(dop, 1.3), 0.0, 1.0));
         col += T * c * I;
@@ -1319,14 +1313,11 @@ void main(){
     pos = npos; vel = nvel;
   }
   if (escaped) {
-    // Uzak alanda mercekleme yıldızları çizgiye çevirmesin: deliğe uzaklaştıkça bükülmeyi azalt
     float ang = length(uv) * th * 2.0;
     float w = 1.0 - smoothstep(0.10, 0.36, ang);
     vec3 bd = normalize(mix(dir, normalize(vel), w));
     col += T * background(bd);
   }
-  // Foton halkası: ince ve çok parlak; doygunluk ile gölge kenarında keskin bir çizgi verir
-  // Yalnızca kaçan ışınlar: deliğe düşenler gölgenin içini doldurmaz (siyah kalır)
   float ringI = escaped ? (1.0 - exp(-ringAcc*1.4)) : 0.0;
   col += vec3(1.0,0.92,0.78) * ringI * 0.9;
 
@@ -1336,8 +1327,6 @@ void main(){
   col = mix(col, u_tint*(l0*1.7), u_mono);
   col = 1.0 - exp(-col*1.25);
   col = pow(col, vec3(0.92));
-  // Premultiplied alpha: arka plan (kaçan ışın) şeffaf kalır, çevre noktaları altta görünür;
-  // olay ufku ve opak disk ise tamamen örter.
   float alphaOut = escaped ? clamp(1.0 - T, 0.0, 1.0) : 1.0;
   col += (h13(vec3(gl_FragCoord.xy, u_time))-0.5)/255.0 * alphaOut;
   gl_FragColor = vec4(col, alphaOut);

@@ -11,11 +11,11 @@ html.perf-dragging .window * {
 }
 
 
-html.perf-dragging.lg-refract .lg-layer {
+html.perf-dragging.lg-refract:not(#_a):not(#_b):not(#_c):not(#_d) [data-lg] {
     -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(1.5) !important;
     backdrop-filter: blur(var(--lg-blur)) saturate(1.5) !important;
 }
-html.perf-dragging.lg-refract .window .lg-layer {
+html.perf-dragging.lg-refract:not(#_a):not(#_b):not(#_c):not(#_d) .window[data-lg] {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
 }

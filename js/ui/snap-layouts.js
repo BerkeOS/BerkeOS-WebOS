@@ -52,7 +52,7 @@ const SNAP_LEGACY = { left: 'half:0', right: 'half:1', tl: 'quad:0', tr: 'quad:1
     const css = document.createElement('style');
     css.id = 'snap-layouts-css';
     css.textContent = `
-    /* Akrilik önizleme: düz mavi değil, buzlu/yarı saydam cam */
+    
     #snap-preview{position:fixed;z-index:99997;display:none;pointer-events:none;box-sizing:border-box;
         background:linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.10));
         -webkit-backdrop-filter:blur(26px) saturate(1.7) brightness(1.12);backdrop-filter:blur(26px) saturate(1.7) brightness(1.12);

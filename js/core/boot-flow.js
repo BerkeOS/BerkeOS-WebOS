@@ -323,9 +323,17 @@
                 if (!clockEl) return;
                 const locale = (typeof getCurrentLocale === 'function') ? getCurrentLocale() : undefined;
                 const now = (typeof NTPClock !== 'undefined') ? NTPClock.now() : new Date();
-                clockEl.innerHTML =
-                    '<div class="bf-lock-time">' + now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }) + '</div>' +
-                    '<div class="bf-lock-date">' + now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }) + '</div>';
+                // Kilit ekranı düzenleyicisindeki saat ayarlarını açılış/giriş ekranında da kullan.
+                // LockClock ayarları berkeos_lock_clock_v2 anahtarıyla localStorage'da saklanır.
+                if (typeof LockClock !== 'undefined' && typeof LockClock.html === 'function') {
+                    clockEl.innerHTML = LockClock.html(now, locale);
+                    clockEl.classList.add('bf-lock-clock-custom');
+                } else {
+                    clockEl.classList.remove('bf-lock-clock-custom');
+                    clockEl.innerHTML =
+                        '<div class="bf-lock-time">' + now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }) + '</div>' +
+                        '<div class="bf-lock-date">' + now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }) + '</div>';
+                }
             },
 
             _renderLockStyleLogin: function() {

@@ -33,7 +33,7 @@ html.berke-embed .window .window-header,html.berke-embed .window .resize-handle{
         style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.emulatorjs.org;
         img-src 'self' data: blob: https:;
         font-src 'self' data: https://cdn.jsdelivr.net https://cdn.emulatorjs.org;
-        connect-src 'self' blob: http://localhost:* http://127.0.0.1:* https://cdn.emulatorjs.org https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com https://cdn.jsdelivr.net https://cdn.dos.zone https://0.peerjs.com wss://0.peerjs.com https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai https://public.api.bsky.app https://api.bsky.app https://bsky.social https://*.bsky.network https://integrate.api.nvidia.com https://router.huggingface.co https://huggingface.co https://api.duckduckgo.com https://api.allorigins.win https://api.rss2json.com https://image.pollinations.ai https://gen.pollinations.ai https://duckduckgo.com https://archive.org https://i.copy.sh https://data.jsdelivr.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://*.archive.org https://www.wikipedia.org https://developer.mozilla.org https://www.googleapis.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.frankfurter.dev https://api.bigdatacloud.net https://api-bdc.io https://api.nasa.gov https://images-api.nasa.gov https://images-assets.nasa.gov https://*.nasa.gov https://apod.nasa.gov https://api.pexels.com https://images.pexels.com https://videos.pexels.com https://www.pexels.com https://images.unsplash.com https://api.unsplash.com https://cdn.pixabay.com https://upload.wikimedia.org https://collectionapi.metmuseum.org https://api.artic.edu https://www.artic.edu https://worldtimeapi.org https://timeapi.io https://ipwho.is https://*.wikipedia.org;
+        connect-src 'self' blob: http://localhost:* http://127.0.0.1:* https://cdn.emulatorjs.org https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com https://cdn.jsdelivr.net https://cdn.dos.zone https://0.peerjs.com wss://0.peerjs.com https://api.audius.co https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai https://public.api.bsky.app https://api.bsky.app https://bsky.social https://*.bsky.network https://integrate.api.nvidia.com https://router.huggingface.co https://huggingface.co https://api.duckduckgo.com https://api.allorigins.win https://api.rss2json.com https://image.pollinations.ai https://gen.pollinations.ai https://duckduckgo.com https://archive.org https://i.copy.sh https://data.jsdelivr.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://*.archive.org https://www.wikipedia.org https://developer.mozilla.org https://www.googleapis.com https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.frankfurter.dev https://api.bigdatacloud.net https://api-bdc.io https://api.nasa.gov https://images-api.nasa.gov https://images-assets.nasa.gov https://*.nasa.gov https://apod.nasa.gov https://api.pexels.com https://images.pexels.com https://videos.pexels.com https://www.pexels.com https://images.unsplash.com https://api.unsplash.com https://cdn.pixabay.com https://upload.wikimedia.org https://collectionapi.metmuseum.org https://api.artic.edu https://www.artic.edu https://worldtimeapi.org https://timeapi.io https://ipwho.is https://*.wikipedia.org;
         worker-src 'self' blob:;
         frame-src 'self' blob: https: http://localhost:* http://127.0.0.1:* https://www.youtube-nocookie.com https://www.youtube.com;
         child-src 'self' blob: https: http://localhost:* http://127.0.0.1:* https://www.youtube-nocookie.com https://www.youtube.com;
@@ -70,6 +70,7 @@ html.berke-embed .window .window-header,html.berke-embed .window .resize-handle{
     <link rel="stylesheet" href="css/lite-suite.css">
     <link rel="stylesheet" href="css/liquid-glass.css">
     <link rel="stylesheet" href="css/music-widgets.css">
+    <link rel="stylesheet" href="css/music-player.css">
     <link rel="stylesheet" href="css/weather-widgets.css">
     <link rel="stylesheet" href="css/clock-widgets.css">
     <link rel="stylesheet" href="css/photo-widgets.css">
@@ -83,6 +84,7 @@ html.berke-embed .window .window-header,html.berke-embed .window .resize-handle{
     <link rel="stylesheet" href="css/taskbar-position.css">
     <link rel="stylesheet" href="css/aurora-bar.css">
     <link rel="stylesheet" href="boot/advanced-setup/boot-anim.css">
+    <link rel="stylesheet" href="css/next.css">
     <script src="boot/advanced-setup/i18n.js"></script>
     <script src="boot/advanced-setup/boot-core.js"></script>
     <script src="boot/advanced-setup/boot-anim.js"></script>
@@ -685,6 +687,7 @@ html.berke-embed .window .window-header,html.berke-embed .window .resize-handle{
     <script src="js/core/lazy-loader.js"></script>
     <script src="js/core/lazy-css.js"></script>
     <script src="js/core/lazy-modules.js"></script>
+    <script src="js/core/lazy-hooks.js"></script>
     <script src="js/core/avatar-utils.js"></script>
     <script src="js/security/sanitize.js"></script>
     <script src="js/ui/os-dialog.js"></script>
@@ -806,6 +809,8 @@ html.berke-embed .window .window-header,html.berke-embed .window .resize-handle{
     <script src="js/ui/window-tabs.js"></script>
     <script src="js/ui/widget-dnd.js"></script>
     <script src="js/ui/spotlight.js"></script>
+    <script src="js/ui/lock-clock-fonts.js"></script>
+    <script src="js/ui/lock-clock.js"></script>
     <script src="js/ui/pm-autofill.js"></script>
     <script src="js/ui/quick-actions.js"></script>
     <script src="js/ui/fullscreen-hotkey.js"></script>
@@ -814,6 +819,7 @@ html.berke-embed .window .window-header,html.berke-embed .window .resize-handle{
     <script src="js/ui/ai-context-actions.js"></script>
     <script src="js/ui/virtual-keyboard.js"></script>
     <script src="js/apps/music.js"></script>
+    <script src="js/apps/music-plus.js"></script>
     <script src="js/ui/music-widgets.js"></script>
     <script src="js/ui/weather-widgets.js"></script>
     <script src="js/ui/clock-widgets.js"></script>
@@ -859,6 +865,7 @@ html.berke-embed .window .window-header,html.berke-embed .window .resize-handle{
     <script src="js/ui/taskbar-context.js"></script>
     <script src="js/core/lite5.js"></script>
     <script src="js/core/lite6-core.js"></script>
+    <script src="js/core/next-core.js"></script>
     <script src="js/ui/lite7.js"></script>
     <script src="js/i18n/wow-i18n.js"></script>
     <script src="js/ui/recall.js"></script>

@@ -54,6 +54,7 @@ BerkeChat.ui = {
             <div class="bc-main">
               <div class="bc-thread">
                 <div class="bc-msgs" data-el="msgs"></div>
+                <button class="bc-goend" data-el="goend">⌄</button>
                 <div class="bc-typing" data-el="typing"></div>
                 <div class="bc-tray">
                   <div class="bc-imgprev bc-hidden" data-el="imgPrev"><img data-el="imgPrevImg" alt=""><button class="bc-icon-btn" data-bc="img-cancel">✕</button></div>
@@ -96,6 +97,11 @@ BerkeChat.ui = {
         this.root = body.querySelector('[data-el="root"]');
         this.el = {};
         this.root.querySelectorAll('[data-el]').forEach(n => { this.el[n.dataset.el] = n; });
+        if (this.el.msgs && this.el.goend) {
+            const ms = this.el.msgs, ge = this.el.goend;
+            ms.addEventListener('scroll', () => ge.classList.toggle('show', ms.scrollHeight - ms.scrollTop - ms.clientHeight > 220));
+            ge.addEventListener('click', () => { ms.scrollTop = ms.scrollHeight; });
+        }
         this.el.root = this.root;
 
         const T = (k) => this.tx(k);
@@ -315,7 +321,18 @@ BerkeChat.ui = {
     renderAll: function() {
         this.el.msgs.innerHTML = ''; this.nodes = {};
         this.s.msgs.forEach(m => this.el.msgs.appendChild(this.buildNode(m)));
+        Array.prototype.forEach.call(this.el.msgs.querySelectorAll('.bc-msg'), n => this.group(n, true));
         this.scrollEnd(true);
+    },
+    group: function(n, solo) {
+        if (!n || !n.classList || !n.classList.contains('bc-msg')) return;
+        const same = (a, b) => a && b && a.classList.contains('bc-msg') && b.classList.contains('bc-msg') && a.dataset.from === b.dataset.from;
+        const p = n.previousElementSibling, x = n.nextElementSibling;
+        n.classList.toggle('cont', same(p, n));
+        n.classList.toggle('tail', !same(n, x));
+        if (solo) return;
+        if (p && p.classList.contains('bc-msg')) p.classList.toggle('tail', !same(p, n));
+        if (x && x.classList.contains('bc-msg')) x.classList.toggle('cont', same(n, x));
     },
     scrollEnd: function(force) {
         const c = this.el.msgs; if (!c) return;
@@ -336,6 +353,7 @@ BerkeChat.ui = {
     avatarChip: function(avatar, extraClass) {
         const d = document.createElement('div'), c = BerkeChat.avatarColor(avatar);
         d.className = 'bc-msg-av' + (extraClass ? ' ' + extraClass : '');
+        d.setAttribute('data-emoji-ok', '1');
         if (BerkeChatLogic.isImageAvatar(avatar)) BerkeChat.setAv(d, avatar);
         else { d.style.background = c + '26'; d.style.color = c; d.textContent = avatar || '👤'; }
         return d;
@@ -350,19 +368,24 @@ BerkeChat.ui = {
             n = document.createElement('div'); n.className = 'bc-msg ' + (m.mine ? 'mine' : 'them') + (m.old ? ' old' : ''); n.dataset.id = m.id;
             n.appendChild(this.avatarChip(m.avatar));
             const main = document.createElement('div'); main.className = 'bc-msg-main';
+            n.dataset.from = (m.mine ? 'me' : (m.from || '') + '|' + (m.name || ''));
             const head = document.createElement('div'); head.className = 'bc-msg-head';
             const nm = document.createElement('span'); nm.className = 'bc-msg-name'; nm.textContent = m.mine ? m.name + ' · ' + this.tx('you') : m.name; nm.style.color = m.mine ? 'var(--lt-accent)' : BerkeChat.avatarColor(m.avatar);
+            head.appendChild(nm);
             const tm = document.createElement('span'); tm.className = 'bc-time'; tm.textContent = m.time || '';
             const ed = document.createElement('span'); ed.className = 'bc-edited';
             const st = document.createElement('span'); st.className = 'bc-status';
             const more = document.createElement('button'); more.className = 'bc-more'; more.textContent = '⋯'; more.dataset.bc = 'menu'; more.dataset.id = m.id;
-            head.append(nm, tm, ed, st, more);
             const bodyEl = document.createElement('div'); bodyEl.className = 'bc-msg-body';
             if (m.kind === 'text') { const t = document.createElement('div'); t.className = 'bc-text'; t.textContent = m.text; bodyEl.appendChild(t); }
-            else if (m.kind === 'image') { const img = document.createElement('img'); img.className = 'bc-img'; img.src = m.dataUrl; img.alt = ''; img.dataset.bc = 'lightbox'; bodyEl.appendChild(img); }
+            else if (m.kind === 'image') { const img = document.createElement('img'); img.className = 'bc-img'; img.src = m.dataUrl; img.alt = ''; img.dataset.bc = 'lightbox'; bodyEl.appendChild(img); n.classList.add('media'); }
             else if (m.kind === 'voice') bodyEl.appendChild(this.buildVoice(m));
+            else if (m.kind === 'song') { bodyEl.appendChild(BerkeChat.songCard(m)); n.classList.add('media'); }
+            const meta = document.createElement('span'); meta.className = 'bc-meta'; meta.append(tm, ed, st);
+            const bubble = document.createElement('div'); bubble.className = 'bc-bubble'; bubble.append(bodyEl, meta);
+            const row = document.createElement('div'); row.className = 'bc-row'; row.append(bubble, more);
             const rc = document.createElement('div'); rc.className = 'bc-reacts';
-            main.append(head, bodyEl, rc); n.appendChild(main);
+            main.append(head, row, rc); n.appendChild(main);
             this.fillMeta(n, m);
         }
         this.nodes[m.id] = n;
@@ -370,9 +393,13 @@ BerkeChat.ui = {
     },
     fillMeta: function(n, m) {
         const ed = n.querySelector('.bc-edited'), st = n.querySelector('.bc-status'), rc = n.querySelector('.bc-reacts');
-        if (ed) ed.textContent = m.edited ? '· ' + this.tx('edited') : '';
+        if (ed) ed.textContent = (m.edited ? '· ' + this.tx('edited') : '') + (m.synced ? (m.edited ? ' ' : '· ') + '↺ ' + this.tx('syncTag') : '');
         if (st) {
-            if (m.mine && !m.old) { st.textContent = '· ' + this.tx(m.status === 'delivered' ? 'delivered' : 'sent'); st.classList.toggle('delivered', m.status === 'delivered'); }
+            if (m.mine && (!m.old || m.status === 'pending')) {
+                const k = m.status === 'delivered' ? 'delivered' : (m.status === 'pending' ? 'pending' : 'sent');
+                st.textContent = '· ' + (k === 'pending' ? '⏳ ' : '') + this.tx(k);
+                st.classList.toggle('delivered', k === 'delivered'); st.classList.toggle('pending', k === 'pending');
+            }
             else st.textContent = '';
         }
         if (rc) {
@@ -429,7 +456,7 @@ BerkeChat.ui = {
     addMsg: function(m) {
         if (!this.root || !this.s.inChat || !this.el.msgs) return;
         const c = this.el.msgs, near = c.scrollHeight - c.scrollTop - c.clientHeight < 140;
-        c.appendChild(this.buildNode(m));
+        const nn = this.buildNode(m); c.appendChild(nn); this.group(nn);
         if (m.mine || m.kind === 'ai' || near) { c.scrollTop = c.scrollHeight; }
     },
     updateMsg: function(m) {
@@ -439,7 +466,8 @@ BerkeChat.ui = {
         this.fillMeta(n, m);
     },
     removeMsg: function(id) {
-        const n = this.nodes[id]; if (n) { n.remove(); delete this.nodes[id]; }
+        const n = this.nodes[id];
+        if (n) { const p = n.previousElementSibling, x = n.nextElementSibling; n.remove(); delete this.nodes[id]; if (p) this.group(p); if (x) this.group(x); }
         if (this.audios[id]) { try { this.audios[id].pause(); } catch (e) {} delete this.audios[id]; }
     },
 
@@ -487,7 +515,7 @@ BerkeChat.ui = {
         const m = BerkeChat.findMsg(id); if (!m) return;
         this.closeMenu();
         const menu = document.createElement('div'); menu.className = 'bc-menu';
-        const reacts = document.createElement('div'); reacts.className = 'bc-menu-reacts';
+        const reacts = document.createElement('div'); reacts.className = 'bc-menu-reacts'; reacts.setAttribute('data-emoji-ok', '1');
         BerkeChatLogic.REACTIONS.forEach(r => { const sp = document.createElement('span'); sp.textContent = r; sp.dataset.bc = 'react'; sp.dataset.id = id; sp.dataset.arg = r; reacts.appendChild(sp); });
         menu.appendChild(reacts);
         const add = (label, bc, cls) => { const b = document.createElement('button'); b.textContent = label; b.dataset.bc = bc; b.dataset.id = id; if (cls) b.className = cls; menu.appendChild(b); };

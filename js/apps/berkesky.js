@@ -457,10 +457,10 @@ textarea.bsk-in{border-radius:14px;resize:vertical;min-height:110px;line-height:
 .bsk-toast{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);background:#111c;color:#fff;border:1px solid rgba(255,255,255,.15);padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:7;max-width:90%;text-align:center;backdrop-filter:blur(8px)}
 .bsk-toast.show{opacity:1}
 .bsk-sbar{display:none}
-/* Orta genişlik: simge şeridi, sağ sütun yok */
+
 .bsk.w-md .bsk-nav{width:64px;align-items:center}.bsk.w-md .bsk-ni{justify-content:center;padding:12px}.bsk.w-md .bsk-ni span,.bsk.w-md .bsk-brand span,.bsk.w-md .bsk-who{display:none}.bsk.w-md .bsk-brand{padding:6px 0 10px}
 .bsk.w-md .bsk-side{display:none}.bsk.w-md .bsk-sbar,.bsk.w-sm .bsk-sbar{display:block}
-/* Dar genişlik (mobil): tek sütun, alt menü */
+
 .bsk.w-sm{flex-direction:column-reverse}
 .bsk.w-sm .bsk-nav{width:100%;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid var(--line);padding:4px 6px;overflow:hidden}
 .bsk.w-sm .bsk-ni{width:auto;flex:1;justify-content:center;padding:10px 6px;border-radius:12px}.bsk.w-sm .bsk-ni span,.bsk.w-sm .bsk-brand,.bsk.w-sm .bsk-sp,.bsk.w-sm .bsk-who{display:none}

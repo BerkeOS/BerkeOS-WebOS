@@ -11,6 +11,19 @@ LazyLoader.app('berkestudio', {
     }
 });
 
+
+LazyLoader.app('webosstudio', {
+    scripts: ['js/apps/webos-studio.js'],
+    css: ['css/webos-studio.css'],
+    init: function () {
+        try {
+            if (!localStorage.getItem('berkeos_win_webosstudio')) {
+                localStorage.setItem('berkeos_win_webosstudio', JSON.stringify({ width: 1180, height: 740, left: 60, top: 30 }));
+            }
+        } catch (e) {}
+    }
+});
+
 LazyLoader.app('berkechat', {
     scripts: [
         'js/apps/berkechat/berkechat-core.js',
@@ -20,7 +33,10 @@ LazyLoader.app('berkechat', {
         'js/apps/berkechat/berkechat-ui.js',
         'js/apps/berkechat/berkechat-board.js',
         'js/apps/berkechat/berkechat-extras-logic.js',
-        'js/apps/berkechat/berkechat-extras.js'
+        'js/apps/berkechat/berkechat-extras.js',
+        'js/apps/berkechat/berkechat-desk.js',
+        'js/apps/berkechat/berkechat-music.js',
+        'js/apps/berkechat/berkechat-sync.js'
     ],
     css: ['css/berkechat.css']
 });
@@ -217,6 +233,7 @@ LazyLoader.app('wordle', { scripts: ['js/apps/games/game-kit.js', 'js/apps/games
 LazyLoader.app('neonkapan', { scripts: ['js/apps/games/game-kit.js', 'js/apps/games/game-room.js', 'js/apps/games/neonkapan.js'] });
 LazyLoader.app('tetris', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/games/tetris.js'] });
 LazyLoader.app('sudoku', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/games/sudoku.js'] });
+LazyLoader.app('yapboz', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/games/game-kit.js', 'js/apps/games/game-room.js', 'js/apps/games/yapboz.js'] });
 LazyLoader.app('snake', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/games/snake.js'] });
 LazyLoader.app('tycoon', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/games/tycoon.js'] });
 LazyLoader.app('neonstorm', { scripts: ['js/apps/games/neonstorm.js'], css: ['css/lazy/neonstorm.css'] });
@@ -249,3 +266,15 @@ LazyLoader.app('web_openlibrary', { scripts: ['js/apps/web-apps.js'] });
     LazyLoader.app('presentation', def);
     LazyLoader.fns(['presentationOpenFile'], def, { appId: 'presentation' });
 })();
+
+LazyLoader.app('contacts', {
+    scripts: ['js/apps/berke-contacts.js']
+});
+
+LazyLoader.app('berkewrapped', {
+    scripts: ['js/apps/berke-wrapped.js']
+});
+
+LazyLoader.app('berkepack', {
+    scripts: ['js/apps/berke-pack.js']
+});

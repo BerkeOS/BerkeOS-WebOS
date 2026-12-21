@@ -6,7 +6,7 @@
 
 ### 🇹🇷 Türk WebOS · A Turkish-made desktop OS that lives in your browser
 
-*Boot a BIOS. Open 80+ apps. Play 25+ games. Talk to your own AI. All from a single tab. Nothing to install: just open it, and a 7-step setup wizard takes it from there.*
+*Boot into a BIOS, explore 84 apps, play 28 games, and use your own AI — all from a browser tab. No traditional installation required; the 7-step setup wizard guides your first launch.*
 
 <br>
 
@@ -15,8 +15,8 @@
 ![PWA](https://img.shields.io/badge/PWA-Installable-5a0fc8?style=for-the-badge&logo=pwa&logoColor=white)
 ![Made in Türkiye](https://img.shields.io/badge/Made%20in-T%C3%BCrkiye-e30a17?style=for-the-badge)
 
-![Apps](https://img.shields.io/badge/apps-80%2B-8a2be2)
-![Games](https://img.shields.io/badge/games-25%2B-ff5470)
+![Apps](https://img.shields.io/badge/apps-84-8a2be2)
+![Games](https://img.shields.io/badge/games-28-ff5470)
 ![Languages](https://img.shields.io/badge/languages-TR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20FR-2ea44f)
 ![Dependencies](https://img.shields.io/badge/server%20deps-0-brightgreen)
 
@@ -26,7 +26,9 @@
 
 <br>
 
-<img src="docs/img/hero.webp" alt="BerkeOS running the Halloween edition with File Explorer and Terminal" width="900">
+![BerkeOS desktop with BerkeAI open](docs/img/hero-berkeai.webp)
+
+[**Try BerkeOS live →**](https://berkeos.github.io/BerkeOS-WebOS/)
 
 </div>
 
@@ -48,27 +50,30 @@ flowchart LR
     B --> C[✨ Boot animation]
     C --> D[🖥️ Desktop]
     D --> E[🤖 BerkeAI]
-    D --> F[🧩 80+ apps]
-    D --> G[🎮 25+ games]
+    D --> F[🧩 84 apps]
+    D --> G[🎮 28 games]
     D -.fail.-> H[🛟 BerkeRE recovery]
 ```
 
-## 📸 Screenshots
+## 🖼️ Screenshots
 
-<table>
-<tr>
-<td align="center" width="50%"><img src="docs/img/market.webp" alt="BerkeDW Market and Calculator (Sakura edition)"><br><sub>BerkeDW Market and Calculator (Sakura edition)</sub></td>
-<td align="center" width="50%"><img src="docs/img/berkeai.webp" alt="BerkeAI chat running on Gemini"><br><sub>BerkeAI chat running on Gemini</sub></td>
-</tr>
-<tr>
-<td align="center" width="50%"><img src="docs/img/bios.webp" alt="UEFI-style BIOS"><br><sub>UEFI-style BIOS</sub></td>
-<td align="center" width="50%"><img src="docs/img/editions.webp" alt="Setup wizard: choose an edition"><br><sub>Setup wizard: choose an edition</sub></td>
-</tr>
-<tr>
-<td align="center" width="50%"><img src="docs/img/shardfall.webp" alt="Shardfall, a 3D arena shooter with bots and P2P"><br><sub>Shardfall, a 3D arena shooter with bots and P2P</sub></td>
-<td align="center" width="50%"><img src="docs/img/lockscreen.webp" alt="Lock screen with daily Wikimedia photo and weather"><br><sub>Lock screen with daily Wikimedia photo and weather</sub></td>
-</tr>
-</table>
+A quick look at BerkeOS in action. The screenshots below are stored in `docs/img/`.
+
+| BerkeAI | Themed desktop |
+|---|---|
+| ![BerkeAI assistant](docs/img/hero-berkeai.webp) | ![Halloween desktop with File Explorer and Terminal](docs/img/desktop-halloween.webp) |
+
+| Sakura edition and apps | BIOS |
+|---|---|
+| ![Sakura desktop with app launcher and calculator](docs/img/sakura-apps.webp) | ![BerkeOS BIOS control panel](docs/img/bios.webp) |
+
+| Edition picker | Gameplay |
+|---|---|
+| ![BerkeOS edition selection](docs/img/edition-picker.webp) | ![Gameplay in BerkeOS](docs/img/gameplay.webp) |
+
+| Command palette | Lock screen |
+|---|---|
+| ![BerkeOS command palette](docs/img/command-palette.webp) | ![BerkeOS lock screen](docs/img/lock-screen-mountain.webp) |
 
 ## ✨ Highlights
 
@@ -76,8 +81,8 @@ flowchart LR
 - **BerkeAI** window: streaming, reasoning levels, attachments, a token/context budget manager, and several providers (Groq, Gemini, OpenRouter, BerkeAI, plus local models)
 - **Bring your own model (BYOM):** Ollama / LM Studio / llama.cpp / vLLM endpoints, in-browser **WebLLM** (WebGPU) and **wllama** (GGUF via WASM). No model is bundled. BYOM also covers **local image generation**
 - **Berke Assistant:** Siri-style voice panel (`Alt+A`) with voice commands and text-to-speech
-- **Berke Operator:** give it a goal ("open the calculator and type 25*4") and it drives the desktop with a visible cursor, limited to a whitelist of actions
-- **Berke Recall:** natural-language search over your files and clipboard ("the budget note from last week"), computed fully on-device with no network
+- **Berke Operator:** give it a goal ("open the calculator and type 25*4") and it drives the desktop with a visible cursor, limited to a whitelist of actions Shortcut: `Ctrl+Alt+O`. Glass UI, step-by-step ✓/✕ log, Esc to cancel; risky actions such as delete/format are blocked.
+- **Berke Recall:** natural-language search over your files and clipboard ("the budget note from last week"), computed fully on-device with no network Shortcut: `Ctrl+Alt+M`. Glass UI, example queries, ↑↓/Enter navigation.
 - **Command palette agent:** "open yesterday's PDF", "organize downloads". Destructive actions need preview and confirmation and can be undone
 - Photo search (Gemini), web search, OCR, AI file actions (suggest file names, smart tags, tab grouping), **Berke Agent / Berke CLI**
 - Token-saving options (lean prompts, history trimming)
@@ -99,6 +104,7 @@ flowchart LR
 - **Screenshot Studio** (screen/window/tab capture, delay, crop, pen, arrows, text, blur) and a **Game Bar** (FPS, screenshot, recording)
 - Clipboard history, system-wide undo/redo, hot corners, quick actions, global search
 - Accessibility: magnifier, on-screen keyboard (TR/EN/DE/FR), dictation, night light, sticky keys, screen reader, color filters
+- **Music Player:** modern layout with a sidebar, search, glowing live waveform, favorites, library view, a "Now Playing" queue panel and a bottom bar
 
 ### 🔐 Security & privacy
 - Real **AES-256-GCM** file/folder encryption
@@ -111,6 +117,7 @@ flowchart LR
 - **Git-like file versioning** with a diff viewer, backups and restore points, **Time Machine**, trash auto-clean, smart file tags, "Open with"
 - Export/import all settings as one JSON file, session restore, real-time sync between tabs
 - **BerkeCloud** (simulated): snapshot export/import between browsers, with no real server
+- File context menu has **Export** (saves to your device); the Desktop folder in File Explorer lists your desktop apps (open, hide, delete)
 
 ### ⚙️ System layer
 - **UEFI BIOS** (MSI Click BIOS-style theme) running on real browser APIs. Values a browser cannot read are labeled `SIM`, real ones `REAL`
@@ -124,6 +131,8 @@ flowchart LR
 - **BerkeDOS:** DOS programs and games (js-dos), with a small starter catalog (DOOM shareware, Digger) and support for your own `.jsdos` bundles
 - **Berke Flash:** `.swf` playback via [Ruffle](https://github.com/ruffle-rs/ruffle)
 - **BerkeRetro:** retro console player (EmulatorJS) with save states and an experimental **Retro Rewind**
+
+- **WebOS Studio:** code AgaOS's own source with a live preview, and install it back into BerkeOS as an app (lazy-loaded)
 
 > Engines, BIOS files and ROM/disk images are **not included**. Engines are downloaded on demand (or pre-fetched with *Offline Packs*) and you supply your own game files.
 
@@ -349,4 +358,50 @@ If you like BerkeOS, a ⭐ helps a lot!
 
 </div>
 
-Third-party components keep their own licenses: [three.js](https://threejs.org/) (MIT), [CodeMirror 6](https://codemirror.net/) (MIT), [v86](https://github.com/copy/v86) (BSD-2-Clause), [Ruffle](https://github.com/ruffle-rs/ruffle) (MIT/Apache-2.0), [EmulatorJS](https://emulatorjs.org/), [Pyodide](https://pyodide.org/), [PeerJS](https://peerjs.com/), [Webamp](https://github.com/captbaritone/webamp), JSZip, DOMPurify, Tesseract.js. <!-- verify this list against js/vendor and CDN usage -->
+Third-party components keep their own licenses: [three.js](https://threejs.org/) (MIT), [CodeMirror 6](https://codemirror.net/) (MIT), [v86](https://github.com/copy/v86) (BSD-2-Clause), [Ruffle](https://github.com/ruffle-rs/ruffle) (MIT/Apache-2.0), [EmulatorJS](https://emulatorjs.org/), [Pyodide](https://pyodide.org/), [PeerJS](https://peerjs.com/), [Webamp](https://github.com/captbaritone/webamp), JSZip, DOMPurify, Tesseract.js. 
+
+
+## 🆕 What's new
+
+New additions compared to the previous version:
+
+### New apps and games
+
+- **Yapboz (Jigsaw):** complete a picture from pieces (images come from Wikimedia); play solo, with bots or with friends in a room. Listed in BerkeOyun.
+- **Contacts:** address book with groups; vCard (`.vcf`) import/export. BerkeChat's people panel uses it.
+- **Berke Wrapped:** a yearly recap of how you use BerkeOS, with streaks and hours per app.
+- **Pack Store (BerkePack):** a theme/pack gallery. Packs can be shared as a link and imported by others.
+- **WebOS Studio:** code AgaOS's own source with a live preview, and install it back into BerkeOS as an app (ZIP export included).
+- **Classroom Mode:** a teacher opens a class and students join with a 6-digit code. Hand out tasks, send messages, restrict apps, collect submissions. No server needed.
+- **Berke Maker:** connect Arduino/ESP32 and similar boards from the browser (Web Serial or Bluetooth UART) with a serial monitor, live plotter and CSV recording.
+- **Berke Mesh:** link your devices without a server: browse files, sync a folder, send files.
+- **Screen Agent & Macros:** record what you do and replay it as a macro, or state a goal and let BerkeAI operate the windows.
+- **OS Branches:** save desktop settings and files as branches, switch between them, see differences, merge and share them as a file.
+- **Modify with AI:** AI patches to the system source that are reverted automatically if something breaks.
+
+### Lock screen and login clock
+
+- Fully customizable clock: 6 fonts (Tower, Bold, Thin, Round, Classic, Geometric), 8 looks (Solid, Glass, Outline, Neon, Shadow line, Dotted, Striped, 3D), side-by-side or stacked layout, presets, colors, size, spacing, opacity and background blur.
+- The same clock is shown on the lock screen, the login screen and the taskbar lock overlay. Edit it from the lock screen editor or from Settings.
+
+### Music
+
+- **Music Player** rebuilt with Home, Library, Favorites, Recent, playlists, search, shuffle/repeat and a Now Playing queue.
+- **Music+:** online song search and discovery via Audius, archive, and settings for cover style, visualizer, autoplay and playback speed.
+
+### BerkeChat
+
+- **Shared desktop:** notes, a notepad and a whiteboard that everyone in the room sees live.
+- **Song sharing and listening together** (play, pause, seek).
+- **Message sync:** missed messages are synced and queued messages are delivered when you reconnect.
+- People & Groups panel with saved groups and contacts, grouped message bubbles and a "jump to latest" button.
+
+### System and interface
+
+- **File Explorer:** **Export** in the file menu saves a file to your device; the Desktop folder lists desktop apps (open, hide, delete).
+- Berke Operator (`Ctrl+Alt+O`) and Berke Recall (`Ctrl+Alt+M`) have a redesigned glass interface.
+- **Window interface renewed:** new window body spacing, refined resize handle and a rewritten, simpler Liquid Glass renderer.
+- **`eval` vulnerability fixed:** the Terminal calculator no longer runs input through `Function(...)` (eval-like); it now uses a safe math parser that only allows numbers, operators and a short list of math functions.
+- BerkeAI: the JavaScript check is now a bracket-balance check (not a full syntax validation).
+- Better WebRTC connectivity with extra STUN/TURN servers.
+- Service worker cache updated to `v339`; new files are registered automatically via `tools/gen-sw-lists.js`.

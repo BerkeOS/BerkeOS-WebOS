@@ -6,7 +6,7 @@
 
 ### 🇹🇷 Türk WebOS · Tarayıcında yaşayan, Türkiye'de yapılmış bir masaüstü işletim sistemi
 
-*BIOS'u aç, 100'den fazla uygulamayı çalıştır, 30'dan fazla oyun oyna, kendi yapay zekanla konuş. Hepsi tek bir sekmede. Kurulacak bir şey yok: aç, 7 adımlı kurulum sihirbazı gerisini halleder.*
+*BIOS'u başlat, 84 uygulamayı keşfet, 28 oyun oyna ve kendi yapay zekanı kullan — hepsi tarayıcıda. Geleneksel bir kurulum gerektirmez; 7 adımlı sihirbaz ilk açılışta sana rehberlik eder.*
 
 <br>
 
@@ -15,8 +15,8 @@
 ![PWA](https://img.shields.io/badge/PWA-Y%C3%BCklenebilir-5a0fc8?style=for-the-badge&logo=pwa&logoColor=white)
 ![Made in Türkiye](https://img.shields.io/badge/Made%20in-T%C3%BCrkiye-e30a17?style=for-the-badge)
 
-![Uygulama](https://img.shields.io/badge/uygulama-80%2B-8a2be2)
-![Oyun](https://img.shields.io/badge/oyun-25%2B-ff5470)
+![Uygulama](https://img.shields.io/badge/uygulama-84-8a2be2)
+![Oyun](https://img.shields.io/badge/oyun-28-ff5470)
 ![Diller](https://img.shields.io/badge/diller-TR%20%C2%B7%20EN%20%C2%B7%20DE%20%C2%B7%20FR-2ea44f)
 ![Bağımlılık](https://img.shields.io/badge/sunucu%20ba%C4%9F%C4%B1ml%C4%B1l%C4%B1%C4%9F%C4%B1-0-brightgreen)
 
@@ -26,7 +26,9 @@
 
 <br>
 
-<img src="docs/img/hero.webp" alt="BerkeOS Halloween sürümü, Dosya Gezgini ve Terminal açık" width="900">
+![BerkeAI açıkken BerkeOS masaüstü](docs/img/hero-berkeai.webp)
+
+[**BerkeOS'u canlı dene →**](https://berkeos.github.io/BerkeOS-WebOS/)
 
 </div>
 
@@ -48,27 +50,30 @@ flowchart LR
     B --> C[✨ Açılış animasyonu]
     C --> D[🖥️ Masaüstü]
     D --> E[🤖 BerkeAI]
-    D --> F[🧩 80+ uygulama]
-    D --> G[🎮 25+ oyun]
+    D --> F[🧩 84 uygulama]
+    D --> G[🎮 28 oyun]
     D -.hata.-> H[🛟 BerkeRE kurtarma]
 ```
 
-## 📸 Ekran görüntüleri
+## 🖼️ Ekran görüntüleri
 
-<table>
-<tr>
-<td align="center" width="50%"><img src="docs/img/market.webp" alt="BerkeDW Market ve Hesap Makinesi (Sakura sürümü)"><br><sub>BerkeDW Market ve Hesap Makinesi (Sakura sürümü)</sub></td>
-<td align="center" width="50%"><img src="docs/img/berkeai.webp" alt="Gemini ile çalışan BerkeAI sohbeti"><br><sub>Gemini ile çalışan BerkeAI sohbeti</sub></td>
-</tr>
-<tr>
-<td align="center" width="50%"><img src="docs/img/bios.webp" alt="UEFI tarzı BIOS"><br><sub>UEFI tarzı BIOS</sub></td>
-<td align="center" width="50%"><img src="docs/img/editions.webp" alt="Kurulum sihirbazı: sürüm seçimi"><br><sub>Kurulum sihirbazı: sürüm seçimi</sub></td>
-</tr>
-<tr>
-<td align="center" width="50%"><img src="docs/img/shardfall.webp" alt="Shardfall: botlu ve P2P destekli 3D arena nişancı"><br><sub>Shardfall: botlu ve P2P destekli 3D arena nişancı</sub></td>
-<td align="center" width="50%"><img src="docs/img/lockscreen.webp" alt="Günlük Wikimedia fotoğrafı ve hava durumlu kilit ekranı"><br><sub>Günlük Wikimedia fotoğrafı ve hava durumlu kilit ekranı</sub></td>
-</tr>
-</table>
+BerkeOS'tan birkaç görüntü. Görseller `docs/img/` klasöründe bulunur.
+
+| BerkeAI | Temalı masaüstü |
+|---|---|
+| ![BerkeAI asistanı](docs/img/hero-berkeai.webp) | ![Dosya Gezgini ve Terminal açık Halloween masaüstü](docs/img/desktop-halloween.webp) |
+
+| Sakura sürümü ve uygulamalar | BIOS |
+|---|---|
+| ![Uygulama menüsü ve hesap makinesi açık Sakura masaüstü](docs/img/sakura-apps.webp) | ![BerkeOS BIOS kontrol paneli](docs/img/bios.webp) |
+
+| Sürüm seçimi | Oyun |
+|---|---|
+| ![BerkeOS sürüm seçimi](docs/img/edition-picker.webp) | ![BerkeOS oyun içi görüntüsü](docs/img/gameplay.webp) |
+
+| Komut paleti | Kilit ekranı |
+|---|---|
+| ![BerkeOS komut paleti](docs/img/command-palette.webp) | ![BerkeOS kilit ekranı](docs/img/lock-screen-mountain.webp) |
 
 ## ✨ Öne çıkanlar
 
@@ -76,8 +81,8 @@ flowchart LR
 - **BerkeAI** penceresi: akış (streaming), akıl yürütme seviyeleri, ek dosyalar, token/bağlam bütçe yöneticisi ve birden çok sağlayıcı (Groq, Gemini, OpenRouter, BerkeAI ve yerel modeller)
 - **Kendi modelini getir (BYOM):** Ollama / LM Studio / llama.cpp / vLLM uç noktaları, tarayıcıda **WebLLM** (WebGPU) ve **wllama** (WASM ile GGUF). Pakete model dahil değildir. BYOM **yerel görsel üretimini** de kapsar
 - **Berke Asistan:** Siri tarzı sesli panel (`Alt+A`), sesli komut ve metin okuma
-- **Berke Operator:** hedefi yaz ("hesap makinesini aç, 25*4 yaz"), masaüstünü görünür bir imleçle senin yerine kullanır; yalnızca beyaz listedeki eylemleri yapar
-- **Berke Recall:** dosyalarında ve panonda doğal cümleyle arama ("geçen hafta yazdığım bütçe notu"). Tamamen cihazda hesaplanır, ağ kullanmaz
+- **Berke Operator:** hedefi yaz ("hesap makinesini aç, 25*4 yaz"), masaüstünü görünür bir imleçle senin yerine kullanır; yalnızca beyaz listedeki eylemleri yapar Kısayol: `Ctrl+Alt+O`. Cam arayüz, adım adım ✓/✕ günlük, Esc ile iptal; silme/format gibi riskli eylemler engellenir.
+- **Berke Recall:** dosyalarında ve panonda doğal cümleyle arama ("geçen hafta yazdığım bütçe notu"). Tamamen cihazda hesaplanır, ağ kullanmaz Kısayol: `Ctrl+Alt+M`. Cam arayüz, örnek aramalar, ↑↓/Enter ile gezinme.
 - **Komut paleti ajanı:** "dünkü PDF'i aç", "indirilenleri düzenle". Yıkıcı eylemler önizleme ve onay ister, geri alınabilir
 - Fotoğraf arama (Gemini), web arama, OCR, yapay zeka dosya eylemleri (ad önerisi, akıllı etiket, sekme gruplama), **Berke Agent / Berke CLI**
 - Token tasarrufu seçenekleri (sade istem, geçmiş kırpma)
@@ -99,6 +104,7 @@ flowchart LR
 - **Screenshot Studio** (ekran/pencere/sekme yakalama, gecikme, kırpma, kalem, ok, metin, bulanıklaştırma) ve **Oyun Çubuğu** (FPS, ekran görüntüsü, kayıt)
 - Pano geçmişi, sistem geneli geri al/yinele, sıcak köşeler, hızlı işlemler, genel arama
 - Erişilebilirlik: büyüteç, ekran klavyesi (TR/EN/DE/FR), dikte, gece ışığı, yapışkan tuşlar, ekran okuyucu, renk filtreleri
+- **Müzik Çalar:** kenar çubuklu modern arayüz, arama, canlı parlayan dalga formu, favoriler, kitaplık görünümü, "Şimdi Çalınanlar" paneli ve alt çubuk
 
 ### 🔐 Güvenlik ve gizlilik
 - Gerçek **AES-256-GCM** dosya/klasör şifreleme
@@ -111,6 +117,7 @@ flowchart LR
 - Diff görüntüleyicili **Git benzeri dosya sürümleme**, yedekler ve geri yükleme noktaları, **Time Machine**, çöp kutusu otomatik temizleme, akıllı dosya etiketleri, "Birlikte aç"
 - Tüm ayarları tek JSON dosyası olarak dışa/içe aktarma, oturum geri yükleme, sekmeler arası anlık senkron
 - **BerkeCloud** (simülasyon): tarayıcılar arası anlık görüntü dışa/içe aktarma, gerçek sunucu yok
+- Dosya sağ tık menüsünde **Dışa Aktar** (cihazına kaydeder); Dosya Gezgini'ndeki Masaüstü klasörü masaüstü uygulamalarını listeler (aç, gizle, sil)
 
 ### ⚙️ Sistem katmanı
 - Gerçek tarayıcı API'leriyle çalışan **UEFI BIOS** (MSI Click BIOS tarzı tema). Tarayıcıdan okunamayan değerler `SIM`, gerçekler `REAL` etiketiyle işaretlidir
@@ -124,6 +131,8 @@ flowchart LR
 - **BerkeDOS:** DOS programları ve oyunları (js-dos); küçük bir başlangıç kataloğu (DOOM shareware, Digger) ve kendi `.jsdos` paketlerin için destek
 - **Berke Flash:** [Ruffle](https://github.com/ruffle-rs/ruffle) ile `.swf` oynatma
 - **BerkeRetro:** kayıt noktalı retro konsol oynatıcı (EmulatorJS) ve deneysel **Retro Rewind**
+
+- **WebOS Studio:** AgaOS'un kendi kaynağını canlı önizlemeyle kodla ve BerkeOS'a uygulama olarak geri kur (lazy load)
 
 > Motorlar, BIOS dosyaları ve ROM/disk imajları **pakete dahil değildir**. Motorlar istendiğinde indirilir (ya da *Çevrimdışı Paketler* ile önceden indirilir), oyun dosyalarını sen getirirsin.
 
@@ -341,7 +350,7 @@ Issue ve pull request'ler memnuniyetle karşılanır. Yeni uygulamaları tembel 
 
 [MIT](LICENSE) © Berke
 
-Üçüncü taraf bileşenler kendi lisanslarını korur: [three.js](https://threejs.org/) (MIT), [CodeMirror 6](https://codemirror.net/) (MIT), [v86](https://github.com/copy/v86) (BSD-2-Clause), [Ruffle](https://github.com/ruffle-rs/ruffle) (MIT/Apache-2.0), [EmulatorJS](https://emulatorjs.org/), [Pyodide](https://pyodide.org/), [PeerJS](https://peerjs.com/), [Webamp](https://github.com/captbaritone/webamp), JSZip, DOMPurify, Tesseract.js. <!-- bu listeyi js/vendor ve CDN kullanımınla karşılaştır -->
+Üçüncü taraf bileşenler kendi lisanslarını korur: [three.js](https://threejs.org/) (MIT), [CodeMirror 6](https://codemirror.net/) (MIT), [v86](https://github.com/copy/v86) (BSD-2-Clause), [Ruffle](https://github.com/ruffle-rs/ruffle) (MIT/Apache-2.0), [EmulatorJS](https://emulatorjs.org/), [Pyodide](https://pyodide.org/), [PeerJS](https://peerjs.com/), [Webamp](https://github.com/captbaritone/webamp), JSZip, DOMPurify, Tesseract.js. 
 
 <div align="center">
 
@@ -350,3 +359,49 @@ Issue ve pull request'ler memnuniyetle karşılanır. Yeni uygulamaları tembel 
 BerkeOS'u beğendiysen bir ⭐ çok işe yarar!
 
 </div>
+
+
+## 🆕 Yeni eklenenler
+
+Önceki sürüme göre yeni eklenenler:
+
+### Yeni uygulamalar ve oyunlar
+
+- **Yapboz:** resmi parçalardan tamamla (görseller Wikimedia'dan gelir); tek başına, botlarla ya da arkadaşlarınla bir odada oyna. BerkeOyun'da listelenir.
+- **Rehber:** gruplu kişi rehberi; vCard (`.vcf`) içe/dışa aktarma. BerkeChat'in kişiler paneli bunu kullanır.
+- **Berke Wrapped:** BerkeOS kullanımının yıllık özeti; seriler ve uygulama başına süreler.
+- **Paket Mağazası (BerkePack):** tema/paket galerisi. Paketler link olarak paylaşılır, başkaları içe aktarabilir.
+- **WebOS Studio:** AgaOS'un kendi kaynağını canlı önizlemeyle kodla ve BerkeOS'a uygulama olarak geri kur (ZIP dışa aktarma dahil).
+- **Sınıf Modu:** öğretmen sınıf açar, öğrenciler 6 haneli kodla katılır. Ödev dağıt, mesaj gönder, uygulamaları kısıtla, teslimleri topla. Sunucu gerekmez.
+- **Berke Maker:** Arduino/ESP32 ve benzeri kartları tarayıcıdan bağla (Web Serial veya Bluetooth UART); seri monitör, canlı grafik ve CSV kaydı.
+- **Berke Mesh:** cihazlarını sunucusuz birbirine bağla: dosyalara göz at, klasör senkronla, dosya gönder.
+- **Ekran Ajanı ve Makro:** yaptığın işi kaydedip makro olarak tekrar oynat, ya da hedefi yaz, BerkeAI pencereleri senin yerine kullansın.
+- **OS Dalları:** masaüstü ayarlarını ve dosyalarını dal olarak sakla, dallar arasında geç, farkları gör, birleştir, dosyayla paylaş.
+- **AI ile Değiştir:** sistem kaynağına AI yamaları; bir şey bozulursa otomatik geri alınır.
+
+### Kilit ekranı ve giriş ekranı saati
+
+- Tamamen özelleştirilebilir saat: 6 yazı tipi (Kule, Kalın, İnce, Yuvarlak, Klasik, Geometrik), 8 görünüm (Dolu, Cam, Kontur, Neon, Gölge çizgi, Noktalı, Şeritli, 3B), yan yana veya alt alta düzen, hazır ayarlar, renk, boyut, aralık, opaklık ve arka plan bulanıklığı.
+- Aynı saat kilit ekranında, giriş ekranında ve görev çubuğundaki kilit katmanında görünür. Kilit ekranı düzenleyicisinden veya Ayarlar'dan düzenlenir.
+
+### Müzik
+
+- **Müzik Çalar** yeniden tasarlandı: Ana Sayfa, Kitaplık, Favoriler, Son Eklenenler, çalma listeleri, arama, karıştır/tekrarla ve "Şimdi Çalınanlar" kuyruğu.
+- **Müzik+:** Audius ile internetten şarkı arama ve keşfet, arşiv; kapak stili, görselleştirici, otomatik geçiş ve çalma hızı ayarları.
+
+### BerkeChat
+
+- **Ortak masaüstü:** odadaki herkesin canlı gördüğü notlar, defter ve beyaz tahta.
+- **Şarkı paylaşımı ve birlikte dinleme** (oynat, duraklat, ileri sar).
+- **Mesaj eşitleme:** kaçırılan mesajlar eşitlenir, bekleyen mesajlar yeniden bağlanınca gönderilir.
+- Kayıtlı grup ve kişilerin olduğu Kişiler ve Gruplar paneli, gruplanmış mesaj balonları ve "en alta git" düğmesi.
+
+### Sistem ve arayüz
+
+- **Dosya Gezgini:** dosya menüsündeki **Dışa Aktar** dosyayı cihazına kaydeder; Masaüstü klasörü masaüstü uygulamalarını listeler (aç, gizle, sil).
+- Berke Operator (`Ctrl+Alt+O`) ve Berke Recall (`Ctrl+Alt+M`) yenilenmiş cam arayüze sahip.
+- **Pencere arayüzü yenilendi:** yeni pencere gövdesi boşlukları, düzenlenmiş boyutlandırma tutamağı ve yeniden yazılıp sadeleştirilmiş Liquid Glass çizimi.
+- **`eval` açığı giderildi:** Terminal hesap makinesi artık girdiyi `Function(...)` (eval benzeri) ile çalıştırmıyor; sadece sayı, işlem ve kısa bir matematik fonksiyonu listesine izin veren güvenli bir ayrıştırıcı kullanıyor.
+- BerkeAI: JavaScript kontrolü artık parantez dengesi kontrolü (tam sözdizimi doğrulaması değil).
+- Ek STUN/TURN sunucularıyla daha iyi WebRTC bağlantısı.
+- Service worker önbelleği `v339`'a güncellendi; yeni dosyalar `tools/gen-sw-lists.js` ile otomatik kaydedilir.
