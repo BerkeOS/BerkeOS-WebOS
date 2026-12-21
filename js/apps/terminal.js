@@ -1,3 +1,44 @@
+const TerminalSafeMath = {
+    FN: { sqrt: Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan, log: Math.log10, ln: Math.log, round: Math.round, floor: Math.floor, ceil: Math.ceil, exp: Math.exp, min: Math.min, max: Math.max },
+    CONST: { pi: Math.PI, e: Math.E },
+    run: function(src) {
+        const text = String(src).replace(/×/g, '*').replace(/÷/g, '/').replace(/\^/g, '**');
+        if (text.length > 200) throw new Error('too long');
+        const toks = text.match(/\d+\.?\d*(?:e[+-]?\d+)?|\.\d+|\*\*|[A-Za-z_]+|[-+*\/%(),]|\S/g) || [];
+        let i = 0;
+        const peek = () => toks[i];
+        const take = () => toks[i++];
+        const fail = () => { throw new Error('invalid'); };
+        const primary = () => {
+            const t = take();
+            if (t === undefined) fail();
+            if (/^(\d|\.\d)/.test(t)) return parseFloat(t);
+            if (t === '(') { const v = sum(); if (take() !== ')') fail(); return v; }
+            if (t === '-') return -power();
+            if (t === '+') return power();
+            if (/^[A-Za-z_]+$/.test(t)) {
+                const k = t.toLowerCase();
+                if (Object.prototype.hasOwnProperty.call(this.CONST, k)) return this.CONST[k];
+                if (Object.prototype.hasOwnProperty.call(this.FN, k)) {
+                    if (take() !== '(') fail();
+                    const args = [];
+                    if (peek() !== ')') { args.push(sum()); while (peek() === ',') { take(); args.push(sum()); } }
+                    if (take() !== ')') fail();
+                    return this.FN[k].apply(null, args);
+                }
+            }
+            return fail();
+        };
+        const unary = () => primary();
+        const power = () => { const b = unary(); if (peek() === '**') { take(); return Math.pow(b, power()); } return b; };
+        const prod = () => { let v = power(); while (peek() === '*' || peek() === '/' || peek() === '%') { const o = take(); const r = power(); v = o === '*' ? v * r : o === '/' ? v / r : v % r; } return v; };
+        const sum = () => { let v = prod(); while (peek() === '+' || peek() === '-') { const o = take(); const r = prod(); v = o === '+' ? v + r : v - r; } return v; };
+        const out = sum();
+        if (i < toks.length || typeof out !== 'number' || isNaN(out)) fail();
+        return out;
+    }
+};
+
 
         const RealHW = {
             fmtBytes: function(b) {
@@ -1526,7 +1567,7 @@
                         if (!args[0]) { this.print('❌ Enter an operation: calc [operation]', 'error'); break; }
                         try {
                             const calcExpr = args.join(' ').replace(/×/g, '*').replace(/÷/g, '/');
-                            const calcResult = Function('"use strict"; return (' + calcExpr + ')')();
+                            const calcResult = TerminalSafeMath.run(calcExpr);
                             this.print(`🧮 ${calcExpr} = ${calcResult}`, 'success');
                         } catch {
                             this.print('❌ Invalid operation!', 'error');

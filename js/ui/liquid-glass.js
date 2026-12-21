@@ -1,7 +1,7 @@
 const LiquidGlass = {
     KEY: 'berkeos_liquid_glass',
     DEFAULTS: { on: false, refract: 60, blur: 12, clarity: 55, specular: true, aberration: 40 },
-    PAD: 48,
+    MAX_SCALE: 150,
     EXPERIMENTAL_REFRACT: true,
     current: null,
 
@@ -15,83 +15,45 @@ const LiquidGlass = {
     },
 
     KINDS: {
-        win:  { bevel: 34, sel: '.window,#start-menu,#b2-start2,#b2-grid' },
-        card: { bevel: 26, sel: '.mw2,.widget-music-card,.widget-weather-card,.widget-clock-block,#context-menu,#explorer-context-menu,.notification,.volume-slider,#dock,#qa-panel,.b2-circle' },
-        bar:  { bevel: 16, sel: 'body:not(.taskbar-bar2):not(.taskbar-aurora) #taskbar,.b2-pill,#apple-dock,body.taskbar-bar2 .taskbar-tray,#a3-dock,#a3-island,body.taskbar-aurora .taskbar-tray,#tbctx' }
+        win:  { sel: '.window,#start-menu,#b2-start2,#b2-grid' },
+        card: { sel: '.mw2,.widget-music-card,.widget-weather-card,.widget-clock-block,#context-menu,#explorer-context-menu,.notification,.volume-slider,#dock,#qa-panel,.b2-circle' },
+        bar:  { sel: 'body:not(.taskbar-bar2):not(.taskbar-aurora) #taskbar,.b2-pill,#apple-dock,body.taskbar-bar2 .taskbar-tray,#a3-dock,#a3-island,body.taskbar-aurora .taskbar-tray,#tbctx' }
     },
-    _els: null, _n: 0, _ro: null, _mo: null, _raf: 0, _mapCache: {},
+    NS: 'http://www.w3.org/2000/svg',
+    _els: null, _n: 0, _ro: null, _mo: null, _mb: null, _raf: 0, _tracked: [],
 
-    _makeMap: function (w, h, bevelPx, padPx) {
-        padPx = padPx || 0;
-        const key = w + 'x' + h + 'b' + bevelPx + 'p' + padPx;
-        if (this._mapCache[key]) return this._mapCache[key];
-        const W = w + 2 * padPx, H = h + 2 * padPx;
-        const c = document.createElement('canvas');
-        c.width = W; c.height = H;
-        const ctx = c.getContext('2d');
-        const img = ctx.createImageData(W, H);
-        const f = (d, b) => { const t = Math.min(1, Math.max(0, 1 - d / b)); return t * t; };
-        for (let y = 0; y < H; y++) {
-            const vy = y - padPx + 0.5;
-            for (let x = 0; x < W; x++) {
-                const vx = x - padPx + 0.5;
-                const dx = f(vx, bevelPx) - f(w - vx, bevelPx);
-                const dy = f(vy, bevelPx) - f(h - vy, bevelPx);
-                const i = (y * W + x) * 4;
-                img.data[i]     = Math.max(0, Math.min(255, 128 + 127 * dx));
-                img.data[i + 1] = Math.max(0, Math.min(255, 128 + 127 * dy));
-                img.data[i + 2] = 128;
-                img.data[i + 3] = 255;
-            }
-        }
-        ctx.putImageData(img, 0, 0);
-        const url = c.toDataURL('image/png');
-        const keys = Object.keys(this._mapCache);
-        if (keys.length > 40) delete this._mapCache[keys[0]];
-        this._mapCache[key] = url;
-        return url;
+    _displacementMap: function (w, h, r) {
+        const i = Math.max(3, Math.round(Math.min(w, h) * 0.08));
+        const rx = Math.max(2, Math.min(r, h / 2) - i);
+        const b = Math.max(3, Math.round(Math.min(w, h) * 0.14));
+        const raw = `<svg xmlns="${this.NS}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+            `<defs><linearGradient id="Y" x1="0" x2="0" y1="7%" y2="93%"><stop offset="0%" stop-color="#0F0"/><stop offset="100%" stop-color="#000"/></linearGradient>` +
+            `<linearGradient id="X" x1="5%" x2="95%" y1="0" y2="0"><stop offset="0%" stop-color="#F00"/><stop offset="100%" stop-color="#000"/></linearGradient></defs>` +
+            `<rect width="${w}" height="${h}" fill="#808080"/>` +
+            `<g filter="blur(2px)"><rect width="${w}" height="${h}" fill="#000080"/>` +
+            `<rect width="${w}" height="${h}" fill="url(#Y)" style="mix-blend-mode:screen"/>` +
+            `<rect width="${w}" height="${h}" fill="url(#X)" style="mix-blend-mode:screen"/>` +
+            `<rect x="${i}" y="${i}" width="${w - 2 * i}" height="${h - 2 * i}" rx="${rx}" ry="${rx}" fill="#808080" filter="blur(${b}px)"/></g></svg>`;
+        return 'data:image/svg+xml;utf8,' + encodeURIComponent(raw);
     },
 
-    _ensureSVG: function () {
+    _channel: function (k, res, matrix) {
+        return `<feDisplacementMap in="SourceGraphic" in2="displacementMap" scale="${k}" xChannelSelector="R" yChannelSelector="G"/>` +
+            `<feColorMatrix type="matrix" result="${res}" values="${matrix}"/>`;
+    },
+
+    _container: function () {
         let svg = document.getElementById('lg-defs');
         if (!svg) {
-            svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg = document.createElementNS(this.NS, 'svg');
             svg.id = 'lg-defs';
-            svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+            svg.setAttribute('width', '0');
+            svg.setAttribute('height', '0');
             svg.setAttribute('aria-hidden', 'true');
             svg.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
-            svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'defs'));
             document.body.appendChild(svg);
         }
-        return svg.firstChild;
-    },
-
-    _filterHTML: function (id, w, h, href) {
-        const ch = (n, m) => `<feDisplacementMap in="SourceGraphic" in2="m" scale="28" xChannelSelector="R" yChannelSelector="G" class="lg-d${n}" result="d${n}"/>` +
-            `<feColorMatrix in="d${n}" type="matrix" values="${m}" result="c${n}"/>`;
-        return `<filter id="${id}" color-interpolation-filters="sRGB">` +
-            `<feImage href="${href}" preserveAspectRatio="none" result="m"/>` +
-            ch('r', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0') +
-            ch('g', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0') +
-            ch('b', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0') +
-            `<feBlend in="cr" in2="cg" mode="screen" result="rg"/>` +
-            `<feBlend in="rg" in2="cb" mode="screen"/></filter>`;
-    },
-
-    _whenReady: function (href, cb) {
-        let done = false;
-        const go = () => { if (done) return; done = true; requestAnimationFrame(() => requestAnimationFrame(cb)); };
-        const im = new Image();
-        im.onload = go; im.onerror = go;
-        im.src = href;
-        if (im.decode) im.decode().then(go, go);
-        setTimeout(go, 500);
-    },
-
-    nudge: function (el) {
-        const els = el ? [el] : Array.from(document.querySelectorAll('.window.active, #taskbar, #apple-dock'));
-        els.forEach(e => { try { e.style.willChange = 'transform'; } catch (x) {} });
-        requestAnimationFrame(() => requestAnimationFrame(() => els.forEach(e => { try { e.style.willChange = ''; } catch (x) {} })));
+        return svg;
     },
 
     _kindOf: function (el) {
@@ -99,143 +61,133 @@ const LiquidGlass = {
         return null;
     },
 
-    _ensureLayers: function (el, rec) {
-        if (rec.layer && rec.layer.parentNode === el && rec.rim && rec.rim.parentNode === el) return;
-        if (rec.layer) rec.layer.remove();
-        if (rec.rim) rec.rim.remove();
-        if (getComputedStyle(el).position === 'static') { el.style.position = 'relative'; rec.madeRelative = true; }
-        const layer = document.createElement('span'); layer.className = 'lg-layer'; layer.setAttribute('aria-hidden', 'true');
-        const rim = document.createElement('span'); rim.className = 'lg-rim'; rim.setAttribute('aria-hidden', 'true');
-        el.insertBefore(layer, el.firstChild); el.appendChild(rim);
-        rec.layer = layer; rec.rim = rim;
-    },
-
-    _fit: function (el) {
-        const rec = this._els.get(el); if (!rec) return;
-        const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
-        if (w < 8 || h < 8) return;
-        this._ensureLayers(el, rec);
-        const kind = this.KINDS[rec.kind], PAD = this.PAD;
-        const k = Math.min(1, 192 / Math.max(w, h));
-        const mw = Math.max(8, Math.round(w * k)), mh = Math.max(8, Math.round(h * k)), mp = Math.round(PAD * k);
-        const bevel = Math.max(3, Math.min(kind.bevel * k, Math.min(mw, mh) / 2));
-        const mapKey = mw + 'x' + mh + 'p' + mp + 'b' + Math.round(bevel);
-        const defs = this._ensureSVG();
-        let f = rec.filter;
-        if (!f) {
-            const t = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-            t.innerHTML = this._filterHTML(rec.id, w, h, this._makeMap(mw, mh, bevel, mp));
-            f = rec.filter = t.firstChild; defs.appendChild(f);
-            this._applyScale(f);
-            rec.ready = false;
-            const fid = rec.id, href = t.firstChild.querySelector('feImage').getAttribute('href');
-            this._whenReady(href, () => {
-                if (rec.filter !== f || rec.id !== fid || !el.isConnected) return;
-                rec.ready = true;
-                el.style.setProperty('--lg-u', 'url(#' + fid + ')');
-            });
-        } else if (rec.key !== mapKey) {
-            clearTimeout(rec.t);
-            rec.t = setTimeout(() => {
-                const r2 = this._els && this._els.get(el); if (!r2 || !el.isConnected) return;
-                if (r2.filter) r2.filter.remove();
-                el.style.removeProperty('--lg-u'); r2.ready = false;
-                r2.filter = null; r2.key = null; r2.id = 'lg-f' + (++this._n);
-                this._fit(el);
-                this.nudge(el);
-            }, 120);
-            return;
-        }
-        rec.w = w; rec.h = h; rec.key = mapKey;
-        const cs = getComputedStyle(el);
-        const r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, Math.min(w, h) / 2);
-        el.style.setProperty('--lg-pad', PAD + 'px');
-        el.style.setProperty('--lg-r', r + 'px');
-        if (rec.ready) el.style.setProperty('--lg-u', 'url(#' + rec.id + ')');
-    },
-
-    _applyScale: function (root) {
-        const c = this.current || this.DEFAULTS;
-        const s = (c.refract / 100) * 46;
-        const a = ((c.aberration === undefined ? 40 : c.aberration) / 100) * 0.3;
-        const set = (n, k) => (root || document).querySelectorAll('.lg-d' + n).forEach(e => e.setAttribute('scale', (s * k).toFixed(1)));
-        set('r', 1 + a); set('g', 1); set('b', 1 - a);
-    },
-
-    _rebuild: function () {
-        this._tracked.forEach(el => {
-            const rec = this._els.get(el); if (!rec) return;
-            if (rec.filter) rec.filter.remove();
-            el.style.removeProperty('--lg-u'); rec.ready = false;
-            rec.filter = null; rec.id = 'lg-f' + (++this._n);
-            this._fit(el);
+    _covered: function (el) {
+        if (!el.matches('.window')) return false;
+        const area = el.offsetWidth * el.offsetHeight;
+        if (!area) return false;
+        let sum = 0;
+        el.querySelectorAll('iframe,canvas,video,webview,embed,object').forEach(n => {
+            const r = n.getBoundingClientRect();
+            sum += r.width * r.height;
         });
+        return sum / area > 0.35;
+    },
+
+    _build: function (el, force) {
+        const rec = this._els && this._els.get(el);
+        if (!rec || !el.isConnected) return;
+        const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+        if (!w || !h) return;
+        if (!force && Math.abs(w - rec.w) < 2 && Math.abs(h - rec.h) < 2) return;
+        rec.w = w; rec.h = h;
+        const seq = ++rec.seq;
+        const c = this.current || this.DEFAULTS;
+        const r = parseFloat(getComputedStyle(el).borderTopLeftRadius) || h / 2;
+        const sc = Math.max(1, Math.round(Math.min(w, h, this.MAX_SCALE) * (c.refract / 100)));
+        const step = ((c.aberration === undefined ? 40 : c.aberration) / 100) * 10;
+        const blur = Math.max(0.5, c.blur * 0.35);
+        const uri = this._displacementMap(w, h, r);
+        const go = () => {
+            if (rec.seq !== seq || !el.isConnected || this._els.get(el) !== rec) return;
+            rec.filter.innerHTML =
+                `<feImage x="0" y="0" width="${w}" height="${h}" href="${uri}" result="displacementMap"/>` +
+                this._channel(sc, 'displacedR', '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0') +
+                this._channel(Math.max(0, sc - step / 2), 'displacedG', '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0') +
+                this._channel(Math.max(0, sc - step), 'displacedB', '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0') +
+                '<feBlend in="displacedR" in2="displacedG" mode="screen" result="rg"/>' +
+                '<feBlend in="rg" in2="displacedB" mode="screen"/>';
+            el.style.setProperty('--lg-bf', 'blur(0px)');
+            void el.offsetWidth;
+            el.style.setProperty('--lg-bf', `blur(0.5px) url(#${rec.id}) blur(${blur.toFixed(1)}px) saturate(1.6) brightness(1.08)`);
+        };
+        const img = new Image();
+        img.src = uri;
+        if (img.decode) img.decode().then(go, go); else img.onload = go;
+    },
+
+    _track: function (el) {
+        const id = 'lg-f' + (++this._n);
+        const filter = document.createElementNS(this.NS, 'filter');
+        filter.setAttribute('id', id);
+        filter.setAttribute('x', '0');
+        filter.setAttribute('y', '0');
+        filter.setAttribute('width', '100%');
+        filter.setAttribute('height', '100%');
+        filter.setAttribute('color-interpolation-filters', 'sRGB');
+        this._container().appendChild(filter);
+        this._els.set(el, { id, filter, kind: this._kindOf(el), w: 0, h: 0, seq: 0, t: 0 });
+        this._tracked.push(el);
+        el.setAttribute('data-lg', '1');
+        this._ro.observe(el);
+        this._build(el, true);
+        setTimeout(() => { if (this._els && !this._raf) this._raf = requestAnimationFrame(() => this._scan()); }, 1500);
     },
 
     _release: function (el) {
-        const rec = this._els && this._els.get(el); if (!rec) return;
-        if (rec.layer) rec.layer.remove();
-        if (rec.rim) rec.rim.remove();
+        const rec = this._els && this._els.get(el);
+        if (!rec) return;
+        clearTimeout(rec.t);
+        rec.seq++;
         if (rec.filter) rec.filter.remove();
-        if (rec.madeRelative) el.style.position = '';
-        ['--lg-u', '--lg-pad', '--lg-r'].forEach(v => el.style.removeProperty(v));
-        this._els.delete(el); this._ro.unobserve(el);
+        el.removeAttribute('data-lg');
+        el.style.removeProperty('--lg-bf');
+        this._els.delete(el);
+        if (this._ro) this._ro.unobserve(el);
+    },
+
+    nudge: function (el) {
+        const els = el ? [el] : Array.from(document.querySelectorAll('.window.active, #taskbar, #apple-dock'));
+        els.forEach(e => { try { e.style.willChange = 'transform'; } catch (x) { } });
+        requestAnimationFrame(() => requestAnimationFrame(() => els.forEach(e => { try { e.style.willChange = ''; } catch (x) { } })));
+    },
+
+    _rebuild: function () {
+        this._tracked.forEach(el => this._build(el, true));
     },
 
     _scan: function () {
         this._raf = 0;
         if (!this._els) return;
         this._tracked = this._tracked.filter(el => {
-            if (!el.isConnected) return true;
-            if (this._kindOf(el)) return true;
+            if (!el.isConnected) { this._release(el); return false; }
+            if (this._kindOf(el) && !this._covered(el)) return true;
             this._release(el);
             return false;
         });
-        this._tracked.forEach(el => {
-            const rec = this._els.get(el);
-            if (rec && rec.layer && el.isConnected && (rec.layer.parentNode !== el || rec.rim.parentNode !== el)) this._fit(el);
-        });
         document.querySelectorAll(Object.values(this.KINDS).map(k => k.sel).join(',')).forEach(el => {
-            if (this._els.has(el)) return;
-            this._els.set(el, { id: 'lg-f' + (++this._n), kind: this._kindOf(el) });
-            this._tracked.push(el);
-            this._ro.observe(el);
-            this._fit(el);
-        });
-        this._tracked = this._tracked.filter(el => {
-            if (el.isConnected) return true;
-            const rec = this._els.get(el);
-            if (rec && rec.filter) rec.filter.remove();
-            this._els.delete(el); this._ro.unobserve(el);
-            return false;
+            if (!this._els.has(el) && !this._covered(el)) this._track(el);
         });
     },
 
     _start: function () {
         if (this._els) return;
-        this._els = new WeakMap(); this._tracked = [];
-        this._ro = new ResizeObserver(es => es.forEach(e => this._fit(e.target)));
-        this._mo = new MutationObserver(() => { if (!this._raf) this._raf = requestAnimationFrame(() => this._scan()); });
+        this._els = new WeakMap();
+        this._tracked = [];
+        const queue = () => { if (!this._raf) this._raf = requestAnimationFrame(() => this._scan()); };
+        this._ro = new ResizeObserver(es => es.forEach(e => {
+            const rec = this._els && this._els.get(e.target);
+            if (!rec) return;
+            clearTimeout(rec.t);
+            rec.t = setTimeout(() => this._build(e.target, false), 90);
+        }));
+        this._mo = new MutationObserver(queue);
         this._mo.observe(document.body, { childList: true, subtree: true });
-        this._mb = new MutationObserver(() => { if (!this._raf) this._raf = requestAnimationFrame(() => this._scan()); });
+        this._mb = new MutationObserver(queue);
         this._mb.observe(document.body, { attributes: true, attributeFilter: ['class'] });
         this._scan();
     },
 
     _stop: function () {
         if (!this._els) return;
-        this._mo.disconnect(); this._ro.disconnect(); if (this._mb) { this._mb.disconnect(); this._mb = null; }
-        this._tracked.forEach(el => {
-            const rec = this._els.get(el);
-            if (rec) {
-                if (rec.layer) rec.layer.remove();
-                if (rec.rim) rec.rim.remove();
-                if (rec.madeRelative) el.style.position = '';
-            }
-            ['--lg-u', '--lg-pad', '--lg-r'].forEach(v => el.style.removeProperty(v));
-        });
-        const d = document.getElementById('lg-defs'); if (d) d.remove();
-        this._els = null; this._tracked = [];
+        this._mo.disconnect();
+        this._mb.disconnect();
+        this._ro.disconnect();
+        if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; }
+        this._tracked.slice().forEach(el => this._release(el));
+        const d = document.getElementById('lg-defs');
+        if (d) d.remove();
+        this._els = null;
+        this._tracked = [];
     },
 
     apply: function (cfg) {
@@ -249,7 +201,7 @@ const LiquidGlass = {
         if (wantR) {
             const was = !!this._els;
             this._start();
-            if (was) this._rebuild(); else this._applyScale();
+            if (was) this._rebuild();
         } else { this._stop(); }
         if (cfg.on) {
             root.style.setProperty('--lg-blur', cfg.blur + 'px');

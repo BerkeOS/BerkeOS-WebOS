@@ -1,10 +1,8 @@
 
-const CACHE_VERSION = 'v325';
+const CACHE_VERSION = 'v339';
 const CACHE_NAME = `berkeos-shell-${CACHE_VERSION}`;
 
-const OFFLINE_CACHE = 'berkeos-offline-v1';
-const OFFLINE_HOSTS = ['cdn.jsdelivr.net'];
-
+// ---- OTOMATİK ÜRETİLİR: node tools/gen-sw-lists.js ----
 const CORE_URLS = [
     "js/core/sandbox-compat.js",
     "js/ui/shortcut-guard.js",
@@ -20,6 +18,7 @@ const CORE_URLS = [
     "js/core/lazy-loader.js",
     "js/core/lazy-css.js",
     "js/core/lazy-modules.js",
+    "js/core/lazy-hooks.js",
     "js/core/avatar-utils.js",
     "js/security/sanitize.js",
     "js/ui/os-dialog.js",
@@ -134,6 +133,8 @@ const CORE_URLS = [
     "js/ui/window-tabs.js",
     "js/ui/widget-dnd.js",
     "js/ui/spotlight.js",
+    "js/ui/lock-clock-fonts.js",
+    "js/ui/lock-clock.js",
     "js/ui/pm-autofill.js",
     "js/ui/quick-actions.js",
     "js/ui/fullscreen-hotkey.js",
@@ -142,6 +143,7 @@ const CORE_URLS = [
     "js/ui/ai-context-actions.js",
     "js/ui/virtual-keyboard.js",
     "js/apps/music.js",
+    "js/apps/music-plus.js",
     "js/ui/music-widgets.js",
     "js/ui/weather-widgets.js",
     "js/ui/clock-widgets.js",
@@ -186,6 +188,7 @@ const CORE_URLS = [
     "js/ui/taskbar-context.js",
     "js/core/lite5.js",
     "js/core/lite6-core.js",
+    "js/core/next-core.js",
     "js/ui/lite7.js",
     "js/i18n/wow-i18n.js",
     "js/ui/recall.js",
@@ -204,16 +207,6 @@ const CORE_URLS = [
     "js/ui/multi-instance.js",
     "js/core/desk3d-core.js",
     "js/core/berke3d-core.js",
-    "js/apps/berke3d/b3d-geo.js",
-    "js/apps/berke3d/b3d-io.js",
-    "js/apps/berke3d/b3d-engine.js",
-    "js/apps/berke3d/b3d-ui.js",
-    "js/apps/berke3d/b3d-app.js",
-    "js/apps/berke3d/b3d-menus.js",
-    "js/apps/berke3d/b3d-panels.js",
-    "js/apps/berke3d/b3d-view.js",
-    "js/apps/berke3d/b3d-tl.js",
-    "js/apps/berke3d/b3d-register.js",
     "js/ui/notif-style.js",
     "js/ui/desk-fx.js",
     "js/ui/quick-peek.js",
@@ -255,6 +248,7 @@ const CORE_URLS = [
     "css/lite-suite.css",
     "css/liquid-glass.css",
     "css/music-widgets.css",
+    "css/music-player.css",
     "css/weather-widgets.css",
     "css/clock-widgets.css",
     "css/photo-widgets.css",
@@ -268,6 +262,7 @@ const CORE_URLS = [
     "css/taskbar-position.css",
     "css/aurora-bar.css",
     "boot/advanced-setup/boot-anim.css",
+    "css/next.css",
     "./",
     "index.html",
     "bios/index.html",
@@ -285,6 +280,21 @@ const CORE_URLS = [
 ];
 
 const LAZY_URLS = [
+    "js/apps/webos-studio.js",
+    "js/apps/berke-contacts.js",
+    "js/apps/berke-wrapped.js",
+    "js/apps/berke-pack.js",
+    "css/webos-studio.css",
+    "js/apps/berke3d/b3d-geo.js",
+    "js/apps/berke3d/b3d-io.js",
+    "js/apps/berke3d/b3d-engine.js",
+    "js/apps/berke3d/b3d-ui.js",
+    "js/apps/berke3d/b3d-app.js",
+    "js/apps/berke3d/b3d-menus.js",
+    "js/apps/berke3d/b3d-panels.js",
+    "js/apps/berke3d/b3d-view.js",
+    "js/apps/berke3d/b3d-tl.js",
+    "js/apps/berke3d/b3d-register.js",
     "js/apps/desk3d.js",
     "js/vendor/three.min.js",
     "js/apps/lite6/extras.js",
@@ -366,6 +376,9 @@ const LAZY_URLS = [
     "js/apps/berkechat/berkechat-ui.js",
     "js/apps/berkechat/berkechat-extras-logic.js",
     "js/apps/berkechat/berkechat-extras.js",
+    "js/apps/berkechat/berkechat-desk.js",
+    "js/apps/berkechat/berkechat-music.js",
+    "js/apps/berkechat/berkechat-sync.js",
     "js/apps/device-center.js",
     "js/vfs/repair-assistant.js",
     "js/apps/pdf-reader.js",
@@ -430,6 +443,7 @@ const LAZY_URLS = [
     "js/apps/games/arcade-kit.js",
     "js/apps/games/tetris.js",
     "js/apps/games/sudoku.js",
+    "js/apps/games/yapboz.js",
     "js/apps/games/snake.js",
     "js/apps/games/tycoon.js",
     "js/apps/games/neonkapan.js",
@@ -441,7 +455,15 @@ const LAZY_URLS = [
     "assets/icons/apps/shaderstudio.svg",
     "assets/icons/apps/berkebeat.svg",
     "assets/icons/apps/screentime.svg",
+    "assets/icons/apps/contacts.svg",
+    "assets/icons/apps/berkewrapped.svg",
+    "assets/icons/apps/berkepack.svg",
     "assets/icons/apps/berkeflow.svg",
+    "assets/icons/apps/branches.svg",
+    "assets/icons/apps/maker.svg",
+    "assets/icons/apps/mesh.svg",
+    "assets/icons/apps/classroom.svg",
+    "assets/icons/apps/screenagent.svg",
     "assets/icons/apps/hackeracademy.svg",
     "js/apps/berkeoyun.js",
     "games/berkecraft/css/game.css",
@@ -488,8 +510,52 @@ const LAZY_URLS = [
     "assets/icons/apps/desk3d.svg",
     "assets/icons/apps/berke3d.svg",
     "js/apps/game-archive.js",
-    "css/lazy/gamearchive.css"
+    "css/lazy/gamearchive.css",
+    "apps/webos-studio/css/apps.css",
+    "apps/webos-studio/css/base.css",
+    "apps/webos-studio/css/shell.css",
+    "apps/webos-studio/css/windows.css",
+    "apps/webos-studio/index.html",
+    "apps/webos-studio/js/apps/apps.js",
+    "apps/webos-studio/js/apps/browser.js",
+    "apps/webos-studio/js/apps/calc.js",
+    "apps/webos-studio/js/apps/editor.js",
+    "apps/webos-studio/js/apps/files.js",
+    "apps/webos-studio/js/apps/music.js",
+    "apps/webos-studio/js/apps/notes.js",
+    "apps/webos-studio/js/apps/photos.js",
+    "apps/webos-studio/js/apps/settings.js",
+    "apps/webos-studio/js/apps/terminal.js",
+    "apps/webos-studio/js/bridge.js",
+    "apps/webos-studio/js/fs.js",
+    "apps/webos-studio/js/i18n.js",
+    "apps/webos-studio/js/icons.js",
+    "apps/webos-studio/js/main.js",
+    "apps/webos-studio/js/player.js",
+    "apps/webos-studio/js/shell.js",
+    "apps/webos-studio/js/store.js",
+    "apps/webos-studio/js/templates.js",
+    "apps/webos-studio/js/theme.js",
+    "apps/webos-studio/js/util.js",
+    "apps/webos-studio/js/wallpaper.js",
+    "apps/webos-studio/js/widgets.js",
+    "apps/webos-studio/js/wm.js",
+    "apps/webos-studio/js/zip.js",
+    "apps/webos-studio/js/sourcepack.js",
+    "apps/webos-studio/js/studio.js",
+    "js/apps/next/branches.js",
+    "js/apps/next/classroom.js",
+    "js/apps/next/maker.js",
+    "js/apps/next/mesh.js",
+    "js/apps/next/screenagent.js"
 ];
+
+// ---- OTOMATİK ÜRETİLİR: node tools/gen-sw-lists.js ----
+
+
+const OFFLINE_CACHE = 'berkeos-offline-v1';
+const OFFLINE_HOSTS = ['cdn.jsdelivr.net'];
+
 
 
 

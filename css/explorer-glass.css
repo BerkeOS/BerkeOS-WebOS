@@ -373,3 +373,10 @@
 .exg-sgic { width: 20px; text-align: center; flex: none; }
 .exg-sgt { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
 .exg-sgi small { margin-left: auto; opacity: .6; padding-left: 14px; }
+
+
+.exg-orb, .exg > .exg-orb { display: none !important; }
+
+
+.exg-appicon .exg-ti .icon, .exg-appicon .exg-ti img, .exg-appicon .exg-ti svg { width: 64px; height: 64px; object-fit: contain; font-size: 54px; }
+.exg-appicon.dim { opacity: .45; }

@@ -1407,12 +1407,46 @@ function simpleLineDiff(before, after) {
                 return false;
             },
 
+            _jsBalance: function(src) {
+                const pairs = { ')': '(', ']': '[', '}': '{' };
+                const stack = [];
+                let i = 0, line = 1, prev = '';
+                const n = src.length;
+                while (i < n) {
+                    const c = src[i], d = src[i + 1];
+                    if (c === '\n') { line++; i++; continue; }
+                    if (c === '/' && d === '/') { while (i < n && src[i] !== '\n') i++; continue; }
+                    if (c === '/' && d === '*') { i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { if (src[i] === '\n') line++; i++; } i += 2; continue; }
+                    if (c === '"' || c === "'" || c === '`') {
+                        const q = c; i++;
+                        while (i < n && src[i] !== q) { if (src[i] === '\\') i++; if (src[i] === '\n') line++; i++; }
+                        i++; prev = q; continue;
+                    }
+                    if (c === '/' && (prev === '' || '(,=:[!&|?{};+-*%<>~^'.includes(prev))) {
+                        i++;
+                        let cls = false;
+                        while (i < n && src[i] !== '\n' && (cls || src[i] !== '/')) { if (src[i] === '\\') i++; else if (src[i] === '[') cls = true; else if (src[i] === ']') cls = false; i++; }
+                        i++; prev = '/'; continue;
+                    }
+                    if (c === '(' || c === '[' || c === '{') stack.push([c, line]);
+                    else if (pairs[c]) {
+                        const top = stack.pop();
+                        if (!top || top[0] !== pairs[c]) return `'${c}' (satır ${line})`;
+                    }
+                    if (!/\s/.test(c)) prev = c;
+                    i++;
+                }
+                if (stack.length) return `'${stack[stack.length - 1][0]}' kapatılmamış (satır ${stack[stack.length - 1][1]})`;
+                return '';
+            },
+
             _verifyFileContent: function(filename, content) {
                 const ext = (filename.split('.').pop() || '').toLowerCase();
                 try {
                     if (ext === 'js') {
-                        new Function(content);
-                        return { ok: true, message: `✓ '${filename}' JavaScript sözdizimi geçerli.` };
+                        const bal = this._jsBalance(content);
+                        if (bal) return { ok: false, message: `✗ '${filename}' JavaScript parantez dengesi bozuk: ${bal}` };
+                        return { ok: true, message: `✓ '${filename}' temel JavaScript kontrolü geçti (parantez dengesi). Not: bu tam bir sözdizimi doğrulaması değildir.` };
                     }
                     if (ext === 'json') {
                         JSON.parse(content);

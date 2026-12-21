@@ -1794,6 +1794,7 @@
                 <div class="divider"></div>
                 <div class="item" onclick="explorerContextAction('rename', '${Security.jsArg(filename)}')"><span class="icon" data-icon="edit"></span> ${t('explorer.context_rename')}</div>
                 <div class="item" onclick="explorerContextAction('compress', '${Security.jsArg(filename)}')"><span class="icon" data-icon="archive"></span> ${t('explorer.context_compress')}</div>
+                ${type !== 'folder' ? `<div class="item" onclick="explorerContextAction('exportDevice', '${Security.jsArg(filename)}')"><span class="icon" data-icon="download"></span> ${t('explorer.context_export', 'Dışa Aktar')}</div>` : ''}
                 ${editItem}
                 ${convertItem}
                 ${privateItem}
@@ -1823,6 +1824,27 @@
                 }, { once: true });
             }, 10);
         }
+
+        async function explorerExportToDevice(names) {
+            const dir = VirtualFS.getCurrentDir();
+            let n = 0;
+            for (const name of names) {
+                const node = dir && dir.children && dir.children[name];
+                if (!node || node.type === 'folder') continue;
+                const content = typeof node.content === 'string' ? node.content : '';
+                let blob;
+                try { blob = /^data:/.test(content) ? await (await fetch(content)).blob() : new Blob([content], { type: 'text/plain;charset=utf-8' }); }
+                catch (e) { blob = new Blob([content], { type: 'text/plain;charset=utf-8' }); }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = name;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+                n++;
+            }
+            if (n) showNotification(t('explorer.exported', '⬇️ Dışa Aktarıldı'), n > 1 ? `${n} dosya cihazına kaydedildi.` : `${names[0]} cihazına kaydedildi.`, '⬇️', true);
+        }
+        window.explorerExportToDevice = explorerExportToDevice;
 
         function explorerContextAction(action, filename) {
             const menu = document.getElementById('explorer-context-menu');
@@ -1876,6 +1898,9 @@
                     } else {
                         showNotification('❌ Hata', t('explorer.paste_failed', 'Yapıştırılamadı.'), '❌');
                     }
+                    break;
+                case 'exportDevice':
+                    explorerExportToDevice(multiTarget.length ? multiTarget : [filename]);
                     break;
                 case 'compress':
                     archiveCompress(multiTarget.length ? multiTarget : [filename]);

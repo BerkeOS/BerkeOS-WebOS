@@ -286,7 +286,7 @@ Object.assign(BerkeChat, {
             }
             case 'pin': {
                 const m = this.findMsg(d.msgId);
-                const text = m ? (m.kind === 'text' ? m.text : (m.kind === 'image' ? '🖼️ ' + this.tx('image') : '🎤')) : L_.cleanText(d.text, L_.LIMITS.pin);
+                const text = m ? (m.kind === 'text' ? m.text : (m.kind === 'image' ? '🖼️ ' + this.tx('image') : (m.kind === 'song' ? '🎵 ' + m.title : '🎤'))) : L_.cleanText(d.text, L_.LIMITS.pin);
                 if (text) this.setPinned({ id: L_.isValidId(d.msgId) ? d.msgId : null, text: text.slice(0, L_.LIMITS.pin) }, true);
                 break;
             }
@@ -310,7 +310,7 @@ Object.assign(BerkeChat, {
         if (!BerkeChatLogic.isValidId(id) || !this.s) return null;
         for (let i = this.s.msgs.length - 1; i >= 0; i--) {
             const m = this.s.msgs[i];
-            if (m.id === id && (m.kind === 'text' || m.kind === 'image' || m.kind === 'voice')) return m;
+            if (m.id === id && (m.kind === 'text' || m.kind === 'image' || m.kind === 'voice' || m.kind === 'song')) return m;
         }
         return null;
     },
@@ -327,7 +327,7 @@ Object.assign(BerkeChat, {
         const s = this.s;
         const drop = (m) => { const i = s.msgs.indexOf(m); if (i >= 0) s.msgs.splice(i, 1); this.ui.removeMsg(m.id); };
         while (s.msgs.length > 300) drop(s.msgs[0]);
-        let media = s.msgs.filter(m => m.kind === 'image' || m.kind === 'voice');
+        let media = s.msgs.filter(m => m.kind === 'image' || m.kind === 'voice' || m.kind === 'song');
         while (media.length > 30) { drop(media.shift()); }
     },
     addSys: function(text) {
@@ -390,7 +390,7 @@ Object.assign(BerkeChat, {
     },
     pinMsg: function(id) {
         const m = this.findMsg(id); if (!m) return;
-        const text = m.kind === 'text' ? m.text : (m.kind === 'image' ? '🖼️ ' + this.tx('image') : '🎤');
+        const text = m.kind === 'text' ? m.text : (m.kind === 'image' ? '🖼️ ' + this.tx('image') : (m.kind === 'song' ? '🎵 ' + m.title : '🎤'));
         this.setPinned({ id, text: text.slice(0, BerkeChatLogic.LIMITS.pin) }, false);
     },
     setPinned: function(p, fromRemote) {

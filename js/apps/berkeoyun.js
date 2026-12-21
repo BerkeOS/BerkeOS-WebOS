@@ -25,6 +25,7 @@ const BerkeOyun = {
         neonkapan:   ['l.berkeoyun.meta_neonkapan', 'party'],
         tetris:      ['l.berkeoyun.meta_tetris', 'solo'],
         sudoku:      ['l.berkeoyun.meta_sudoku', 'solo'],
+        yapboz:      ['l.berkeoyun.meta_yapboz', 'party'],
         snake:       ['l.berkeoyun.meta_snake', 'solo'],
         tycoon:      ['l.berkeoyun.meta_tycoon', 'solo'],
         berkecraft:  ['l.berkeoyun.meta_berkecraft', 'solo'],
@@ -39,13 +40,13 @@ const BerkeOyun = {
         berkeretro: ['#f43f5e', '#7c3aed'], solitaire: ['#16a34a', '#064e3b'], pinball: ['#a855f7', '#ec4899'], xox: ['#06b6d4', '#6366f1'],
         battleship: ['#0284c7', '#1e3a8a'], connect4: ['#facc15', '#dc2626'], dama: ['#d97706', '#78350f'], tavla: ['#b45309', '#7f1d1d'],
         rps: ['#fb7185', '#f59e0b'], hangman: ['#8b5cf6', '#0f172a'], memory: ['#2dd4bf', '#8b5cf6'], reversi: ['#10b981', '#0f766e'],
-        uno: ['#ef4444', '#f59e0b'], tombala: ['#f472b6', '#8b5cf6'], mafia: ['#7f1d1d', '#111827'], wordle: ['#22c55e', '#ca8a04'], neonkapan: ['#0ea5e9', '#d946ef'], neonstorm: ['#06b6d4', '#7c3aed'], vektor: ['#0ea5e9', '#ea580c'], tetris: ['#22d3ee', '#7c3aed'], sudoku: ['#38bdf8', '#4f46e5'], snake: ['#34d399', '#0e7490'], tycoon: ['#fbbf24', '#ea580c'], berkecraft: ['#5fb23a', '#2e6b8f']
+        uno: ['#ef4444', '#f59e0b'], tombala: ['#f472b6', '#8b5cf6'], mafia: ['#7f1d1d', '#111827'], wordle: ['#22c55e', '#ca8a04'], neonkapan: ['#0ea5e9', '#d946ef'], neonstorm: ['#06b6d4', '#7c3aed'], vektor: ['#0ea5e9', '#ea580c'], tetris: ['#22d3ee', '#7c3aed'], sudoku: ['#38bdf8', '#4f46e5'], yapboz: ['#ef6a63', '#f2a33a'], snake: ['#34d399', '#0e7490'], tycoon: ['#fbbf24', '#ea580c'], berkecraft: ['#5fb23a', '#2e6b8f']
     },
     FEATURED: ['vektor', 'tycoon', 'berkecraft', 'neonstorm', 'tetris', 'snake', 'sudoku', 'chess', 'uno', 'pinball', 'game2048', 'mafia', 'wordle', 'berkeretro'],
     TAGLINES: {
         chess: 'l.berkeoyun.tagline_chess', uno: 'l.berkeoyun.tagline_uno', pinball: 'l.berkeoyun.tagline_pinball',
         game2048: 'l.berkeoyun.tagline_game2048', mafia: 'l.berkeoyun.tagline_mafia', wordle: 'l.berkeoyun.tagline_wordle', neonkapan: 'l.berkeoyun.tagline_neonkapan', neonstorm: 'l.berkeoyun.tagline_neonstorm',
-        tetris: 'l.berkeoyun.tagline_tetris', sudoku: 'l.berkeoyun.tagline_sudoku', snake: 'l.berkeoyun.tagline_snake', tycoon: 'l.berkeoyun.tagline_tycoon',
+        tetris: 'l.berkeoyun.tagline_tetris', sudoku: 'l.berkeoyun.tagline_sudoku', yapboz: 'l.berkeoyun.tagline_yapboz', snake: 'l.berkeoyun.tagline_snake', tycoon: 'l.berkeoyun.tagline_tycoon',
         berkecraft: 'l.berkeoyun.tagline_berkecraft',
         vektor: 'l.berkeoyun.tagline_vektor',
         berkeretro: 'l.berkeoyun.tagline_berkeretro'

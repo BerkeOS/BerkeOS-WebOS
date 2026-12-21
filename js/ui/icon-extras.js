@@ -211,7 +211,7 @@
         '[class*="preview"]', '[class*="slide"]', '[class*="canvas"]', '[class*="doc-page"]', '[class*="note-body"]', '[class*="sn-text"]', '[class*="md-body"]', '[class*="cell"]',
         '[class*="game"]:not([class*="gamehub"]):not([class*="game-hub"]):not([class*="games-"])', '[class*="chessboard"]', '[class*="gboard"]', '[class*="frutiger"]', '[class*="chess"]', '[class*="mines"]', '[class*="pinball"]', '[class*="solitaire"]'
     ].join(',');
-    const SKIP_APPS = /^(terminal|terminal-?plus|terminalplus|terminalascii|terminalpython|frutiger|chess|game2048|minesweeper|solitaire|pinball|berkepet|sandbox|livepreview|webamp|devtools|berkechat|battleship|connect4|dama|tavla|rps|hangman|memory|reversi|uno|tombala|mafia|wordle|tetris|sudoku|snake|tycoon|xox|neonkapan|neonstorm|berkecraft)$/i;
+    const SKIP_APPS = /^(terminal|terminal-?plus|terminalplus|terminalascii|terminalpython|frutiger|chess|game2048|minesweeper|solitaire|pinball|berkepet|sandbox|livepreview|webamp|devtools|berkechat|battleship|connect4|dama|tavla|rps|hangman|memory|reversi|uno|tombala|mafia|wordle|tetris|sudoku|yapboz|snake|tycoon|xox|neonkapan|neonstorm|berkecraft)$/i;
     const UI_TAGS = /^(BUTTON|A|H1|H2|H3|H4|H5|H6|LABEL|SUMMARY|LI|TH|LEGEND|DT|SMALL)$/;
     const UI_CLASS = /(^|[\s_-])(btn|button|title|tt|head|header|hd|heading|tab|tabs|menu|item|it|label|lbl|badge|chip|pill|status|section|card|hint|help|toast|notif|nav|opt|option|link|cta|act|action|ic|ico|icon|val|value|sub|desc|warn|ok|err|info|state|key|row)([\s_-]|$)/i;
     const FAST_RE = /[\u2190-\u2BFF\u{1F000}-\u{1FAFF}]/u;

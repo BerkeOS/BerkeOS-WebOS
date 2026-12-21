@@ -214,25 +214,42 @@
         if (document.getElementById('recall-css')) return;
         const st = document.createElement('style'); st.id = 'recall-css';
         st.textContent = `
-#recall-ov{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding-top:10vh}
-#recall-card{width:min(720px,92vw);max-height:76vh;display:flex;flex-direction:column;border-radius:18px;background:rgba(22,24,34,.92);color:#eef;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 80px rgba(0,0,0,.6);overflow:hidden;font-family:inherit}
-#recall-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
-#recall-head .rc-logo{font-size:20px}
-#recall-in{flex:1;background:transparent;border:0;outline:0;color:inherit;font-size:17px}
-#recall-in::placeholder{color:rgba(255,255,255,.45)}
-#recall-meta{padding:6px 16px;font-size:11.5px;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.06)}
-#recall-list{overflow-y:auto;padding:6px}
-.rc-item{display:flex;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer}
-.rc-item:hover,.rc-item.sel{background:rgba(255,255,255,.09)}
-.rc-ic{font-size:20px;flex:0 0 auto;width:28px;text-align:center}
+#recall-ov{position:fixed;inset:0;z-index:100000;background:radial-gradient(ellipse at 50% 0%,rgba(0,0,0,.22),rgba(0,0,0,.55));backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);display:flex;align-items:flex-start;justify-content:center;padding-top:11vh;animation:rcf .18s ease-out}
+@keyframes rcf{from{opacity:0}to{opacity:1}}
+@keyframes rcp{from{opacity:0;transform:translateY(-10px) scale(.975)}to{opacity:1;transform:none}}
+#recall-card{width:min(700px,92vw);max-height:72vh;display:flex;flex-direction:column;border-radius:22px;background:linear-gradient(180deg,rgba(40,44,62,.72),rgba(20,22,34,.84));color:#eef1ff;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(34px) saturate(1.7);-webkit-backdrop-filter:blur(34px) saturate(1.7);overflow:hidden;font-family:inherit;animation:rcp .22s cubic-bezier(.2,.9,.3,1.1)}
+#recall-head{display:flex;align-items:center;gap:12px;padding:16px 18px 12px}
+.rc-logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(135deg,var(--accent-color,#00D4FF),#7a5cff);color:#04121a;box-shadow:0 6px 18px rgba(0,212,255,.28)}
+.rc-logo svg{width:20px;height:20px}
+#recall-in{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font-size:18px;font-weight:500;letter-spacing:.1px}
+#recall-in::placeholder{color:rgba(255,255,255,.4);font-weight:400}
+.rc-kbd{font:600 10.5px ui-monospace,Consolas,monospace;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+#recall-meta{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.rc-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 10px 3px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7)}
+.rc-chip svg{width:12px;height:12px}
+.rc-chip.ok{background:rgba(80,220,150,.13);color:#8be9b5}
+#recall-list{overflow-y:auto;padding:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.rc-item{display:flex;gap:12px;padding:11px 12px;border-radius:14px;cursor:pointer;border:1px solid transparent;transition:background .12s,border-color .12s}
+.rc-item:hover{background:rgba(255,255,255,.06)}
+.rc-item.sel{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.14);box-shadow:inset 3px 0 0 var(--accent-color,#00D4FF)}
+.rc-ic{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--accent-color,#00D4FF)}
+.rc-ic.clip{color:#c4a8ff}
+.rc-ic svg{width:18px;height:18px}
 .rc-body{flex:1;min-width:0}
-.rc-t{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
-.rc-t small{font-weight:400;opacity:.55;font-size:11.5px}
-.rc-sn{font-size:12.5px;opacity:.78;margin-top:3px;line-height:1.45;max-height:3.9em;overflow:hidden}
-.rc-sn mark{background:rgba(0,212,255,.28);color:inherit;border-radius:3px;padding:0 2px}
-.rc-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}
-.rc-bar i{display:block;height:100%;background:var(--accent-color,#00D4FF)}
-.rc-empty{padding:28px;text-align:center;opacity:.6;font-size:13.5px;line-height:1.6}
+.rc-t{font-weight:600;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.rc-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-t small{font-weight:500;font-size:11px;opacity:.55;white-space:nowrap}
+.rc-path{font-size:11px;opacity:.42;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-sn{font-size:12.5px;opacity:.8;margin-top:5px;line-height:1.5;max-height:3.9em;overflow:hidden}
+.rc-sn mark{background:rgba(0,212,255,.26);color:#fff;font-weight:600;border-radius:4px;padding:0 3px}
+.rc-bar{height:3px;border-radius:2px;background:rgba(255,255,255,.09);margin-top:8px;overflow:hidden}
+.rc-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent-color,#00D4FF),#7a5cff)}
+.rc-empty{padding:30px 20px 26px;text-align:center;opacity:.9;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.65)}
+.rc-ex{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.rc-ex button{font:inherit;font-size:12.5px;color:#eef1ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;cursor:pointer;transition:background .12s,transform .12s}
+.rc-ex button:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.rc-foot{display:flex;gap:16px;justify-content:center;padding:9px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.5)}
+.rc-foot b{font:600 10px ui-monospace,Consolas,monospace;padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.09);margin-right:5px;color:rgba(255,255,255,.75)}
 `;
         document.head.appendChild(st);
     }
@@ -255,12 +272,21 @@
         return d <= 0 ? T('bugün', 'today') : d === 1 ? T('dün', 'yesterday') : d + T(' gün önce', ' days ago');
     }
 
+    const SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+    const I = {
+        search: SV + '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+        file: SV + '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+        clip: SV + '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>',
+        lock: SV + '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+    };
+
     function paint(q) {
         const list = document.getElementById('recall-list'); if (!list) return;
         const meta = document.getElementById('recall-meta');
-        meta.textContent = T('Cihazda indekslendi: ', 'Indexed on-device: ') + state.stats.files + T(' dosya, ', ' files, ') + state.stats.clips + T(' pano kaydı · veri dışarı çıkmaz', ' clips · nothing leaves your device');
+        meta.innerHTML = `<span class="rc-chip">${I.file}${state.stats.files}${esc(T(' dosya', ' files'))}</span><span class="rc-chip">${I.clip}${state.stats.clips}${esc(T(' pano kaydı', ' clips'))}</span><span class="rc-chip ok">${I.lock}${esc(T('Cihazda · veri dışarı çıkmaz', 'On-device · nothing leaves'))}</span>`;
         if (!q.trim()) {
-            list.innerHTML = `<div class="rc-empty">${esc(T('Doğal cümleyle ara: “dünkü bütçe notu”, “geçen hafta yazdığım kod fikri”', 'Search naturally: “yesterday’s budget note”, “code idea I wrote last week”'))}</div>`;
+            const ex = [T('dünkü bütçe notu', 'yesterday’s budget note'), T('geçen hafta yazdığım kod fikri', 'code idea from last week'), T('toplantı sunumu', 'meeting presentation')];
+            list.innerHTML = `<div class="rc-empty"><div>${esc(T('Doğal cümleyle ara', 'Search in plain language'))}</div><div class="rc-ex">${ex.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`;
             return;
         }
         if (!results.length) { list.innerHTML = `<div class="rc-empty">${esc(T('Eşleşme yok. Daha genel kelimeler dene.', 'No match. Try broader words.'))}</div>`; return; }
@@ -268,8 +294,9 @@
         list.innerHTML = results.map((r, i) => {
             const it = r.item, isF = it.kind === 'file';
             return `<div class="rc-item${i === sel ? ' sel' : ''}" data-i="${i}">
-                <div class="rc-ic">${isF ? '📄' : '📋'}</div>
-                <div class="rc-body"><div class="rc-t">${esc(isF ? it.name : T('Pano', 'Clipboard'))}<small>${esc(isF ? 'C:\\BerkeOS\\' + it.dirPath.join('\\') : '')} ${esc(ago(it.time))}</small></div>
+                <div class="rc-ic${isF ? '' : ' clip'}">${isF ? I.file : I.clip}</div>
+                <div class="rc-body"><div class="rc-t"><span>${esc(isF ? it.name : T('Pano', 'Clipboard'))}</span><small>${esc(ago(it.time))}</small></div>
+                ${isF ? `<div class="rc-path">${esc('C:\\BerkeOS\\' + it.dirPath.join('\\'))}</div>` : ''}
                 <div class="rc-sn">${highlight(r.snippet, q)}</div>
                 <div class="rc-bar"><i style="width:${Math.max(6, Math.min(100, Math.round(r.score / top * 100)))}%"></i></div></div></div>`;
         }).join('');
@@ -298,9 +325,10 @@
         injectCss();
         const ov = document.createElement('div'); ov.id = 'recall-ov';
         ov.innerHTML = `<div id="recall-card" role="dialog" aria-label="Recall">
-            <div id="recall-head"><span class="rc-logo">🧠</span>
-            <input id="recall-in" autocomplete="off" spellcheck="false" placeholder="${esc(T('Berke Recall — ne hatırlamak istiyorsun?', 'Berke Recall — what do you want to remember?'))}"></div>
-            <div id="recall-meta"></div><div id="recall-list"></div></div>`;
+            <div id="recall-head"><span class="rc-logo">${I.search}</span>
+            <input id="recall-in" autocomplete="off" spellcheck="false" placeholder="${esc(T('Berke Recall — ne hatırlamak istiyorsun?', 'Berke Recall — what do you want to remember?'))}"><span class="rc-kbd">Esc</span></div>
+            <div id="recall-meta"></div><div id="recall-list"></div>
+            <div class="rc-foot"><span><b>↑↓</b>${esc(T('seç', 'select'))}</span><span><b>Enter</b>${esc(T('aç', 'open'))}</span><span><b>Esc</b>${esc(T('kapat', 'close'))}</span></div></div>`;
         document.body.appendChild(ov);
         const input = ov.querySelector('#recall-in'), list = ov.querySelector('#recall-list');
         const run = async () => {
@@ -317,7 +345,10 @@
             else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); paint(input.value); }
             else if (e.key === 'Enter') { e.preventDefault(); openResult(sel); }
         });
-        list.addEventListener('click', e => { const el = e.target.closest('.rc-item'); if (el) openResult(Number(el.dataset.i)); });
+        list.addEventListener('click', e => {
+            const ex = e.target.closest('.rc-ex button'); if (ex) { input.value = ex.dataset.q; input.dispatchEvent(new Event('input')); input.focus(); return; }
+            const el = e.target.closest('.rc-item'); if (el) openResult(Number(el.dataset.i));
+        });
         ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
         if (prefill) input.value = prefill;
         input.focus();

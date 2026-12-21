@@ -188,12 +188,9 @@
             function paint() {
                 const locale = getCurrentLocale();
                 const now = (typeof NTPClock !== 'undefined') ? NTPClock.now() : new Date();
-                clockEl.innerHTML = `
-                    <div style="font-size:88px;font-weight:200;letter-spacing:2px;">${now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</div>
-                    <div style="font-size:20px;color:rgba(255,255,255,0.75);">${now.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
-                `;
+                clockEl.innerHTML = LockClock.html(now, locale);
             }
-            paint();
+            LockClock.attach(overlay, paint);
             const tickId = setInterval(paint, 15000);
 
             let keyHandler = null;
@@ -235,8 +232,8 @@
             } else {
                 authEl.innerHTML = `<div style="margin-top:40px;font-size:13px;color:rgba(255,255,255,0.55);">${t('lock.hint', 'Kilidi açmak için tıkla veya bir tuşa bas')}</div>`;
                 document.body.appendChild(overlay);
-                keyHandler = unlock;
-                overlay.addEventListener('click', unlock);
+                keyHandler = () => { if (!LockClock.editing) unlock(); };
+                overlay.addEventListener('click', keyHandler);
                 document.addEventListener('keydown', keyHandler);
             }
 

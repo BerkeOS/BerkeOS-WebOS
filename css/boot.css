@@ -343,3 +343,16 @@
     color: rgba(255, 255, 255, 0.8);
     min-height: 16px;
 }
+/* BerkeOS LockClock v2 — ortak saat tasarımını giriş ekranında da gösterir. */
+#bf-lock-clock.bf-lock-clock-custom {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; width:min(94vw, 560px);
+}
+#bf-lock-clock.bf-lock-clock-custom > div:first-child {
+    font-size:20px !important; color:rgba(255,255,255,.82) !important;
+    text-shadow:0 2px 12px rgba(0,0,0,.35);
+}
+#bf-lock-clock.bf-lock-clock-custom > svg {
+    display:block; width:min(94vw, 460px) !important; max-height:30vh !important;
+    overflow:visible;
+}

@@ -16,8 +16,11 @@ const BerkeChatLogic = {
         voiceSec: 60, voiceB64: 3 * 1024 * 1024,
         members: 5, history: 200,
         avatarB64: 60000, rooms: 30, roomTitle: 40,
-        aiContext: 10, aiMsgClip: 500, aiQuestion: 1000
+        aiContext: 10, aiMsgClip: 500, aiQuestion: 1000,
+        sync: 50, syncIds: 400, songTitle: 60, songUrl: 500,
+        notes: 12, noteText: 400, padText: 4000
     },
+    NOTE_COLORS: ['#ffd54f', '#ff8a80', '#80d8ff', '#b9f6ca', '#ea80fc', '#ffab40'],
 
     cleanName: function(s) {
         if (typeof s !== 'string') return '';
@@ -45,7 +48,8 @@ const BerkeChatLogic = {
             .slice(-this.LIMITS.history).map(h => ({
                 id: h.id, mine: !!h.mine, name: this.cleanName(h.name) || '?',
                 avatar: this.AVATARS.indexOf(h.avatar) >= 0 ? h.avatar : '',
-                text: this.cleanText(h.text), time: String(h.time || '').slice(0, 12), edited: !!h.edited
+                text: this.cleanText(h.text), time: String(h.time || '').slice(0, 12), edited: !!h.edited,
+                ts: this.cleanTs(h.ts, true), pending: !!h.pending
             })) : [];
         return {
             id: r.id, code: this.isPeerCode(r.code) ? r.code : '', host: !!r.host,
@@ -64,6 +68,61 @@ const BerkeChatLogic = {
     cleanText: function(s, max) {
         if (typeof s !== 'string') return '';
         return s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max || this.LIMITS.text);
+    },
+    cleanTs: function(t, keepZero) {
+        t = Number(t);
+        if (!isFinite(t) || t < 1e12 || t > Date.now() + 60000) return keepZero ? 0 : Date.now();
+        return Math.round(t);
+    },
+    cleanClock: function(s) { return typeof s === 'string' ? s.replace(/[\u0000-\u001F\u007F]/g, '').slice(0, 12) : ''; },
+    SONG_EXT: { mpeg: 'mp3', mp3: 'mp3', wav: 'wav', 'x-wav': 'wav', wave: 'wav', ogg: 'ogg', webm: 'weba', mp4: 'm4a', aac: 'aac', 'x-m4a': 'm4a', m4a: 'm4a', flac: 'flac', 'x-flac': 'flac' },
+    songMime: function(u) {
+        const m = /^data:audio\/([a-z0-9.+-]+)(;codecs=[A-Za-z0-9.,=\-]+)?;base64,/.exec(typeof u === 'string' ? u.slice(0, 120) : '');
+        return m && this.SONG_EXT[m[1]] ? m[1] : null;
+    },
+    safeSongUrl: function(u) {
+        if (typeof u !== 'string' || u.length > this.LIMITS.voiceB64 + 120) return null;
+        const m = /^data:audio\/([a-z0-9.+-]+)(;codecs=[A-Za-z0-9.,=\-]+)?;base64,/.exec(u.slice(0, 120));
+        if (!m || !this.SONG_EXT[m[1]]) return null;
+        const body = u.slice(m[0].length);
+        if (!body.length || body.length > this.LIMITS.voiceB64) return null;
+        return /^[A-Za-z0-9+\/]+={0,2}$/.test(body) ? u : null;
+    },
+    safeHttpsUrl: function(u) {
+        if (typeof u !== 'string' || u.length > this.LIMITS.songUrl) return null;
+        return /^https:\/\/[A-Za-z0-9.-]+(:\d{1,5})?(\/[^\s"'<>\\]*)?$/.test(u) ? u : null;
+    },
+    cleanSongTitle: function(s) {
+        if (typeof s !== 'string') return '';
+        return s.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, this.LIMITS.songTitle);
+    },
+    cleanPeerFrac: function(n) { n = Number(n); return isFinite(n) ? Math.min(1, Math.max(0, n)) : 0; },
+    cleanNote: function(r, now) {
+        if (!r || typeof r !== 'object' || !this.isValidId(r.id)) return null;
+        const v = Number(r.v);
+        if (!isFinite(v) || v <= 0 || v > (now || Date.now()) + 3600000) return null;
+        const c = Math.round(Number(r.c));
+        return {
+            id: r.id, x: this.cleanPeerFrac(r.x), y: this.cleanPeerFrac(r.y),
+            c: (c >= 0 && c < this.NOTE_COLORS.length) ? c : 0,
+            text: this.cleanText(r.text, this.LIMITS.noteText), v: Math.round(v)
+        };
+    },
+    cleanPad: function(r, now) {
+        if (!r || typeof r !== 'object') return null;
+        const v = Number(r.v);
+        if (!isFinite(v) || v < 0 || v > (now || Date.now()) + 3600000) return null;
+        return { text: this.cleanText(r.text, this.LIMITS.padText), v: Math.round(v) };
+    },
+    mergeNote: function(cur, inc) {
+        if (!inc) return false;
+        if (!cur) return true;
+        return inc.v > cur.v;
+    },
+    insertByTime: function(list, add) {
+        const all = list.map((m, i) => ({ m, i })).concat(add.map((m, i) => ({ m, i: list.length + i })));
+        all.sort((a, b) => ((a.m.ts || 0) - (b.m.ts || 0)) || (a.i - b.i));
+        return all.map(x => x.m);
     },
     isValidId: function(id) { return typeof id === 'string' && /^[a-z0-9]{6,24}$/.test(id); },
     isPeerCode: function(c) { return typeof c === 'string' && /^[A-Za-z0-9_-]{4,80}$/.test(c); },
@@ -365,6 +424,7 @@ const BerkeChat = {
     setAv: function(el, avatar) {
         if (!el) return;
         const url = BerkeChatLogic.safeAvatarUrl(avatar);
+        el.setAttribute('data-emoji-ok', '1');
         if (url) { el.textContent = ''; el.style.background = ''; el.style.backgroundImage = 'url("' + url + '")'; el.classList.add('av-img'); }
         else { el.classList.remove('av-img'); el.style.backgroundImage = ''; el.textContent = avatar || '👤'; }
     },
@@ -438,9 +498,9 @@ const BerkeChat = {
         const r = (s && s.roomId) ? this.getRoom(s.roomId) : null;
         if (!r) return [];
         return r.msgs.map(h => ({
-            id: h.id, from: h.mine ? 'me' : 'old', mine: !!h.mine, kind: 'text', old: true,
+            id: h.id, from: h.mine ? 'me' : 'old', mine: !!h.mine, kind: 'text', old: !h.pending,
             text: h.text, name: h.name, avatar: h.mine ? s.profile.avatar : (h.avatar || '👤'),
-            time: h.time, edited: !!h.edited, reactions: {}, status: 'sent'
+            time: h.time, ts: h.ts || 0, edited: !!h.edited, reactions: {}, status: h.pending ? 'pending' : 'sent'
         }));
     },
     persist: function(now) {
@@ -451,7 +511,8 @@ const BerkeChat = {
             const L_ = BerkeChatLogic;
             const list = s.msgs.filter(m => m.kind === 'text').slice(-L_.LIMITS.history).map(m => ({
                 id: m.id, mine: !!m.mine, name: m.name, avatar: L_.AVATARS.indexOf(m.avatar) >= 0 ? m.avatar : '',
-                text: m.text, time: m.time, edited: !!m.edited
+                text: m.text, time: m.time, edited: !!m.edited,
+                ts: m.ts || 0, pending: !!(m.mine && m.status === 'pending')
             }));
             this.patchRoom(s.roomId, { msgs: list, updated: Date.now() });
         };

@@ -2998,6 +2998,7 @@
                 <div class="settings-section">
                     <h4>${IconSettings.render('lock', {size:16})} ${tl('l.settings.lock_screen')}</h4>
                     <p style="color:#888;font-size:12px;">${tl('l.settings.after_boot_a_lock_screen_with_the_cl')}</p>
+                    <button onclick="lockScreen({auto:true});LockClock.edit()">🎨 Kilit ekranı saatini özelleştir</button>
                     <label style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.05);padding:10px;border-radius:8px;margin-top:10px;cursor:pointer;">
                         <span>${tl('l.settings.show_lock_screen_at_startup')}</span>
                         <input type="checkbox" id="lockcover-on" ${typeof LockCover !== 'undefined' && LockCover.isOn() ? 'checked' : ''}>

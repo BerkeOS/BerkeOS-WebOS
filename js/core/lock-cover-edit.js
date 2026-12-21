@@ -93,7 +93,7 @@
     .lc-editing [data-lcw].lcw-sel { outline: 2px solid #00c8f5; }
     .lc-editing .lc-hint { opacity: .8; }
     .lc-editing .lc-fact-link { pointer-events: none; }
-    /* yeni widget'lar */
+    
     .lc-w { position: absolute; left: 50%; top: 40%; text-align: center; text-shadow: 0 0 3px rgba(0,0,0,.85), 0 1px 5px rgba(0,0,0,.8), 0 2px 16px rgba(0,0,0,.6); z-index: 2; }
     .lc-w-card { padding: 12px 18px; border-radius: 14px; background: rgba(14, 40, 56, .3); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px) saturate(1.2); -webkit-backdrop-filter: blur(6px) saturate(1.2); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
     .lc-w-text { font-size: 28px; font-weight: 600; max-width: min(80vw, 640px); line-height: 1.25; }
@@ -343,13 +343,27 @@
         const hasWeight = d ? d.weight : (type === 'text' || type === 'proverb' || type === 'count' || type === 'year');
         const sc = Math.round((+st.s || 1) * 100);
         let h = `<div class="lce-ctl" data-ctl="${esc(id)}">`;
+        if (id === 'time' && window.LockClock) {
+            const c = LockClock.config();
+            const chip = (attr, value, label, active) => `<button type="button" ${attr}="${esc(value)}" class="lce-btn" style="border-color:${active ? '#00c8f5' : 'rgba(255,255,255,.2)'};background:${active ? 'rgba(0,190,240,.25)' : 'rgba(255,255,255,.1)'}">${esc(label)}</button>`;
+            h += `<div style="font-weight:700;font-size:12px">Saat tasarımı</div><div class="lce-grid">${Object.keys({ 'Kızıl':1,'Cam':1,'Dev ikili':1,'Sis':1,'Zarif':1,'Neon':1,'Tüy':1,'Retro':1,'Gün batımı':1 }).map(n => chip('data-clock-preset', n, n, false)).join('')}</div>`;
+            h += `<div style="font-size:11px;opacity:.7;margin-top:4px">Yazı tipi</div><div class="lce-grid">${Object.entries({anton:'Kule',black:'Kalın',thin:'İnce',round:'Yuvarlak',serif:'Klasik',geo:'Geometrik'}).map(([k,n]) => chip('data-clock-font', k, n, c.font === k)).join('')}</div>`;
+            h += `<div style="font-size:11px;opacity:.7;margin-top:4px">Görünüm</div><div class="lce-grid">${Object.entries({solid:'Dolu',glass:'Cam',outline:'Kontur',neon:'Neon',duo:'Gölge çizgi',dots:'Noktalı',stripes:'Şeritli',deep:'3B'}).map(([k,n]) => chip('data-clock-look', k, n, c.look === k)).join('')}</div>`;
+            h += `<div class="lce-grid">${chip('data-clock-layout','row','Yan yana',c.layout==='row')}${chip('data-clock-layout','stack','Alt alta',c.layout==='stack')}</div>`;
+            const cr = (k, label, min, max) => `<div class="lce-field"><label>${label}</label><input type="range" data-clock-field="${k}" min="${min}" max="${max}" value="${c[k]}"><span class="lce-val">${c[k]}</span></div>`;
+            h += `<div class="lce-field"><label>Üst renk</label><input type="color" data-clock-field="c1" value="${esc(c.c1)}"><span></span></div><div class="lce-field"><label>Alt renk</label><input type="color" data-clock-field="c2" value="${esc(c.c2)}"><span></span></div>`;
+            h += cr('w','Genişlik',60,240)+cr('h','Yükseklik',90,460)+cr('t','Kalınlık',-8,24)+cr('gap','Rakam aralığı',2,60)+cr('o1','Üst opaklık',0,100)+cr('o2','Alt opaklık',0,100)+cr('bg','Arka plan bulanıklığı',0,40);
+            h += `<button class="lce-btn" type="button" data-clock-reset="1">${ico('reset',16)} Saat ayarlarını sıfırla</button><div style="font-size:11px;opacity:.65">Bu ayarlar kilit ekranına ve giriş ekranındaki saate birlikte uygulanır.</div>`;
+        }
         if (type === 'text') h += `<div class="lce-field"><label>${esc(tl('l.lock_cover_edit.text'))}</label><input type="text" data-f="text" value="${esc(st.text || '')}" maxlength="120"></div>`;
         if (type === 'count') h += `<div class="lce-field"><label>${esc(tl('l.lock_cover_edit.label'))}</label><input type="text" data-f="label" value="${esc(st.label || '')}" maxlength="40"></div>
             <div class="lce-field"><label>${esc(tl('l.lock_cover_edit.date'))}</label><input type="date" data-f="date" value="${esc(st.date || '')}"></div>`;
         if (type === 'proverb') h += `<div class="lce-field"><label></label><button class="lce-btn" data-act="shuffle" style="grid-column:2/4">${ico('reset', 16)}${esc(tl('l.lock_cover_edit.another_proverb'))}</button></div>`;
-        h += `<div class="lce-field"><label>${esc(tl('l.lock_cover_edit.colour'))}</label><input type="color" data-f="color" value="${esc(st.color || '#ffffff')}"><button class="lce-iconbtn" data-act="colorreset" title="${esc(tl('l.lock_cover_edit.default_colour'))}">${ico('reset', 15)}</button></div>
-            <div class="lce-field"><label>${esc(tl('l.lock_cover_edit.size'))}</label><input type="range" data-f="s" min="40" max="300" step="5" value="${sc}"><span class="lce-val">${sc}%</span></div>`;
-        if (hasWeight) h += `<div class="lce-field"><label>${esc(tl('l.lock_cover_edit.weight'))}</label><input type="range" data-f="w" min="300" max="900" step="100" value="${st.w || 600}"><span class="lce-val">${st.w || 600}</span></div>`;
+        if (id !== 'time') {
+            h += `<div class="lce-field"><label>${esc(tl('l.lock_cover_edit.colour'))}</label><input type="color" data-f="color" value="${esc(st.color || '#ffffff')}"><button class="lce-iconbtn" data-act="colorreset" title="${esc(tl('l.lock_cover_edit.default_colour'))}">${ico('reset', 15)}</button></div>
+                <div class="lce-field"><label>${esc(tl('l.lock_cover_edit.size'))}</label><input type="range" data-f="s" min="40" max="300" step="5" value="${sc}"><span class="lce-val">${sc}%</span></div>`;
+            if (hasWeight) h += `<div class="lce-field"><label>${esc(tl('l.lock_cover_edit.weight'))}</label><input type="range" data-f="w" min="300" max="900" step="100" value="${st.w || 600}"><span class="lce-val">${st.w || 600}</span></div>`;
+        }
         h += `<button class="lce-btn" data-act="pos">${ico('reset', 16)}${esc(tl('l.lock_cover_edit.reset_position'))}</button></div>`;
         return h;
     }
@@ -361,6 +375,16 @@
     }
 
     function onPanelClick(e) {
+        const clockBtn = e.target.closest('[data-clock-preset], [data-clock-font], [data-clock-look], [data-clock-layout], [data-clock-reset]');
+        if (clockBtn && window.LockClock) {
+            e.stopPropagation();
+            if (clockBtn.dataset.clockPreset) LockClock.preset(clockBtn.dataset.clockPreset);
+            else if (clockBtn.dataset.clockFont) LockClock.update({ font: clockBtn.dataset.clockFont });
+            else if (clockBtn.dataset.clockLook) LockClock.update({ look: clockBtn.dataset.clockLook });
+            else if (clockBtn.dataset.clockLayout) LockClock.update({ layout: clockBtn.dataset.clockLayout });
+            else if (clockBtn.dataset.clockReset) LockClock.update({ font:'anton',look:'solid',layout:'row',c1:'#ff8f7a',c2:'#c8141f',w:118,h:300,t:0,gap:12,o1:100,o2:92,b1:0,b2:0,bg:10 });
+            render(); return;
+        }
         const a = e.target.closest('[data-act]');
         if (a) {
             e.stopPropagation();
@@ -378,6 +402,13 @@
         if (row && !e.target.closest('button')) select(row.dataset.id);
     }
     function onPanelInput(e) {
+        const cf = e.target.dataset && e.target.dataset.clockField;
+        if (cf && sel === 'time' && window.LockClock) {
+            const v = e.target.type === 'range' ? +e.target.value : e.target.value;
+            LockClock.update({ [cf]: v });
+            const val = e.target.parentNode.querySelector('.lce-val'); if (val) val.textContent = e.target.value;
+            return;
+        }
         const f = e.target.dataset && e.target.dataset.f;
         if (!f || !sel) return;
         const st = stateOf(sel), v = e.target.value;

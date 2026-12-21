@@ -14,7 +14,9 @@ for (const m of sw.matchAll(/^\s*"([^"]+)",?\s*$/gm)) prev.add(m[1]);
 const lm = fs.readFileSync('js/core/lazy-modules.js', 'utf8') + fs.readFileSync('js/core/lazy-css.js', 'utf8');
 for (const m of lm.matchAll(/'((?:js|css)\/[^']+\.(?:js|css))'/g)) prev.add(m[1]);
 try { fs.readdirSync('js/apps/lite4').filter(f => f.endsWith('.js')).forEach(f => prev.add('js/apps/lite4/' + f)); } catch (e) {}
+try { fs.readdirSync('js/apps/next').filter(f => f.endsWith('.js')).forEach(f => prev.add('js/apps/next/' + f)); } catch (e) {}
 try { const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? walk(d + '/' + e.name) : prev.add(d + '/' + e.name)); walk('games/shardfall'); prev.add('assets/icons/apps/shardfall.svg'); } catch (e) {}
+try { const walkW = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? walkW(d + '/' + e.name) : prev.add(d + '/' + e.name)); walkW('apps/webos-studio'); } catch (e) {}
 const exists = f => f === './' || fs.existsSync(f);
 const core = [...eager].filter(exists);
 const lazy = [...prev].filter(f => !eager.has(f) && exists(f) && !/logo(-blue|-red)?\.png$/.test(f));

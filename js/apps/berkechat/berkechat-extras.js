@@ -24,7 +24,14 @@
         pollNoVotes: ['Oy kullanılmadı', 'No votes cast', 'Keine Stimmen abgegeben', 'Aucun vote'],
         pollBy: ['{name} tarafından', 'by {name}', 'von {name}', 'par {name}'],
         meetBtn: ['Toplantı planla', 'Schedule meeting', 'Meeting planen', 'Planifier une réunion'],
-        meetPanel: ['Toplantılar', 'Meetings', 'Meetings', 'Réunions'],
+        meetPanel: ['Kişiler ve Gruplar', 'People & Groups', 'Kontakte & Gruppen', 'Contacts et groupes'],
+        pplGroups: ['Gruplar', 'Groups', 'Gruppen', 'Groupes'],
+        pplContacts: ['Kişiler', 'Contacts', 'Kontakte', 'Contacts'],
+        pplNoGroups: ['Kayıtlı grup yok', 'No saved groups', 'Keine gespeicherten Gruppen', 'Aucun groupe enregistré'],
+        pplNoContacts: ['Rehberde kişi yok', 'No contacts yet', 'Keine Kontakte', 'Aucun contact'],
+        pplCurrent: ['Şu an buradasın', 'You are here', 'Du bist hier', 'Vous êtes ici'],
+        pplOpen: ['Gir', 'Open', 'Öffnen', 'Ouvrir'],
+        pplMsgs: ['{n} mesaj', '{n} messages', '{n} Nachrichten', '{n} messages'],
         meetNew: ['Yeni toplantı', 'New meeting', 'Neues Meeting', 'Nouvelle réunion'],
         meetTitle: ['Başlık', 'Title', 'Titel', 'Titre'],
         meetDesc: ['Açıklama', 'Description', 'Beschreibung', 'Description'],
@@ -428,9 +435,49 @@
             this.saveMeetings(this.loadMeetings().filter(m => m.id !== id));
             this.renderMeetings();
         },
+        renderPeople: function () {
+            const box = this.xel && this.xel.peopleList; if (!box) return;
+            box.textContent = '';
+            const sec = (t) => box.appendChild(h('div', 'bc-lbl bc-ppl-h', t));
+            const s = this.s;
+            sec('🗂️ ' + T('pplGroups'));
+            const rooms = this.loadRooms();
+            if (!rooms.length) box.appendChild(h('div', 'bc-ppl-empty', T('pplNoGroups')));
+            rooms.forEach(r => {
+                const cur = s && s.roomId === r.id;
+                const row = h('div', 'bc-ppl-row' + (cur ? ' cur' : ''));
+                const ic = h('div', 'bc-ppl-ic', (r.host ? '👑' : '👥'));
+                const g = h('div', 'grow');
+                g.append(h('div', 'nm', r.title || this.defaultTitle(r.created || Date.now())), h('div', 'sb', cur ? T('pplCurrent') : T('pplMsgs', { n: (r.msgs || []).length })));
+                row.append(ic, g);
+                if (!cur) { const b = h('button', 'lite-btn small', T('pplOpen')); b.dataset.bc = 'ppl-open'; b.dataset.id = r.id; row.appendChild(b); }
+                box.appendChild(row);
+            });
+            sec('📇 ' + T('pplContacts'));
+            const api = window.BerkeContacts;
+            if (!api) {
+                box.appendChild(h('div', 'bc-ppl-empty', T('pplNoContacts')));
+                if (window.LazyLoader && LazyLoader.ensure && !this._pplTried) { this._pplTried = true; Promise.resolve(LazyLoader.ensure('contacts')).then(() => { if (this.s && this.xel) this.renderPeople(); }).catch(() => {}); }
+                return;
+            }
+            const cs = api.list();
+            if (!cs.length) { box.appendChild(h('div', 'bc-ppl-empty', T('pplNoContacts'))); return; }
+            const byGroup = {};
+            cs.forEach(c => { (byGroup[c.group || ''] = byGroup[c.group || ''] || []).push(c); });
+            Object.keys(byGroup).sort((a, b) => (a === '' ? 1 : 0) - (b === '' ? 1 : 0) || a.localeCompare(b)).forEach(gn => {
+                if (gn) box.appendChild(h('div', 'bc-ppl-gh', gn));
+                byGroup[gn].forEach(c => {
+                    const row = h('div', 'bc-ppl-row');
+                    const av = h('div', 'bc-ppl-ic', String(c.name).trim().slice(0, 1).toUpperCase());
+                    const g = h('div', 'grow');
+                    g.append(h('div', 'nm', (c.fav ? '⭐ ' : '') + c.name), h('div', 'sb', c.phone || c.email || c.org || ''));
+                    row.append(av, g); box.appendChild(row);
+                });
+            });
+        },
         toggleMeetingsPanel: function (open) {
             const r = ui.root, on = (open === undefined) ? !r.classList.contains('meet-open') : !!open;
-            if (on) { r.classList.remove('side-open'); ui.el.tSide && ui.el.tSide.classList.remove('active'); this.renderMeetings(); }
+            if (on) { r.classList.remove('side-open'); ui.el.tSide && ui.el.tSide.classList.remove('active'); this.renderPeople(); }
             r.classList.toggle('meet-open', on);
             this.xel.meetBtn.classList.toggle('active', on);
         },
@@ -681,6 +728,13 @@
                 case 'poll-end': if (s.poll && s.poll.creatorId === s.myId) this.closePoll(s.poll.pollId, false); return true;
                 case 'poll-dismiss': this.xel.pollDisplay.classList.add('bc-hidden'); return true;
                 case 'meet-open': this.openMeetingCreator(); return true;
+                case 'ppl-open': {
+                    const rid = id;
+                    if (!rid || !this.getRoom(rid)) return true;
+                    ui.leave();
+                    setTimeout(() => { if (BerkeChat.s && !BerkeChat.s.inChat) BerkeChat.reopenRoom(rid); }, 60);
+                    return true;
+                }
                 case 'meet-panel': this.toggleMeetingsPanel(); return true;
                 case 'meet-panel-close': this.toggleMeetingsPanel(false); return true;
                 case 'meet-join': this.joinMeeting(id); return true;
@@ -699,13 +753,12 @@
         _mount.apply(this, arguments);
         const el = this.el, x = B.xel = {};
         const mk = (ic, a, key, tkey, hidden) => { const b = h('button', 'bc-icon-btn' + (hidden ? ' bc-hidden' : ''), ic, { title: T(tkey) }); b.dataset.bc = a; x[key] = b; return b; };
-        el.tWb.after(mk('📊', 'poll-open', 'pollBtn', 'pollBtn'), mk('📅', 'meet-open', 'meetNewBtn', 'meetBtn'), mk('🗓️', 'meet-panel', 'meetBtn', 'meetPanel'), mk('🧠', 'analysis-open', 'anBtn', 'anBtn', true));
+        el.tWb.after(mk('📊', 'poll-open', 'pollBtn', 'pollBtn'), mk('📅', 'meet-open', 'meetNewBtn', 'meetBtn'), mk('📇', 'meet-panel', 'meetBtn', 'meetPanel'), mk('🧠', 'analysis-open', 'anBtn', 'anBtn', true));
         const aside = h('aside', 'bc-side bc-meet', null, { id: 'meetingsPanel' });
-        const hd = h('div', 'bc-side-h'); hd.append(h('span', null, '🗓️ ' + T('meetPanel')));
-        const nw = h('button', 'bc-icon-btn', '＋', { title: T('meetNew'), style: 'width:24px;height:24px' }); nw.dataset.bc = 'meet-open';
+        const hd = h('div', 'bc-side-h'); hd.append(h('span', null, '📇 ' + T('meetPanel')));
         const cl = h('button', 'bc-icon-btn', '✕', { style: 'width:24px;height:24px' }); cl.dataset.bc = 'meet-panel-close';
-        const hb = h('span', null, null, { style: 'display:flex;gap:2px' }); hb.append(nw, cl); hd.appendChild(hb);
-        x.meetList = h('div', 'bc-members bc-meet-list'); aside.append(hd, x.meetList);
+        const hb = h('span', null, null, { style: 'display:flex;gap:2px' }); hb.append(cl); hd.appendChild(hb);
+        x.meetList = h('div', 'bc-hidden'); x.peopleList = h('div', 'bc-members bc-people-list'); aside.append(hd, x.peopleList, x.meetList);
         el.side.after(aside);
         x.pollDisplay = h('div', 'bc-poll bc-hidden', null, { id: 'pollDisplay' });
         el.msgs.parentNode.insertBefore(x.pollDisplay, el.msgs);

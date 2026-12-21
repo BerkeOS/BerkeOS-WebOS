@@ -57,7 +57,7 @@ function getConsoleBridgeScript() {
         '        level: level,',
         '        args: Array.prototype.map.call(args, safeStringify)',
         '      }, "*");',
-        '    } catch (e) { /* postMessage asla önizlemeyi çökertmesin */ }',
+        '    } catch (e) {  }',
         '  }',
         '  ["log", "warn", "error", "info"].forEach(function (level) {',
         '    var orig = console[level] ? console[level].bind(console) : function () {};',

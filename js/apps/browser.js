@@ -406,15 +406,14 @@
                                 const a = e.target.closest('a[href]');
                                 if (!a) return;
                                 let href = a.getAttribute('href') || '';
-                                // Parsoid çıktısı bağlantıları './Makale' biçiminde verir; '/wiki/Makale' da desteklenir
                                 if (href.startsWith('./')) href = '/wiki/' + href.slice(2);
                                 if (href.startsWith('/wiki/') && !href.includes(':')) {
                                     e.preventDefault();
                                     parent.postMessage({ berkeWikiNav: '${info.origin}' + href }, '*');
                                 } else if (href.startsWith('#')) {
-                                    /* sayfa içi bağlantı: varsayılan davranış */
+                                    
                                 } else {
-                                    e.preventDefault();   // diğer bağlantılar çerçeveyi bozmasın
+                                    e.preventDefault();
                                 }
                             });
                         <\/script>

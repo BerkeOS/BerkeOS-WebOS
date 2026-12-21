@@ -221,15 +221,16 @@ body.desk-peek .window {
     position: relative;
     padding: 0;
 
-    padding-bottom: 8px;
+    padding-bottom: 0;
     background: rgba(0, 0, 0, 0.2);
 
-    margin-right: 10px;
-    margin-bottom: 10px;
+    margin-left: 6px;
+    margin-right: 6px;
+    margin-bottom: 6px;
 }
 
 @media (pointer: coarse) {
-    .window-body { padding-bottom: 20px; margin-right: 14px; margin-bottom: 14px; }
+    .window-body { padding-bottom: 0; margin-left: 10px; margin-right: 10px; margin-bottom: 10px; }
 }
 
 .resize-handle {
@@ -288,18 +289,6 @@ body.desk-peek .window {
 .resize-se { bottom: 0; right: 0; cursor: nwse-resize; }
 
 .resize-sw { bottom: 0; left: 0; cursor: nesw-resize; }
-
-.resize-se::after {
-    content: '';
-    position: absolute;
-    bottom: 6px;
-    right: 6px;
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid rgba(255, 255, 255, 0.3);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
-    opacity: 0.6;
-}
 
 .window[data-maximized="true"] .resize-handle {
     display: none;
@@ -419,3 +408,29 @@ html.winctl-mac .window:not(.active):not(.focused) .window-controls button { fil
 @keyframes wc-dissolve { from { opacity: 1; filter: blur(0); transform: scale(1); } to { opacity: 0; filter: blur(14px); transform: scale(1.05); } }
 @keyframes wc-pop      { 0% { opacity: 1; transform: scale(1); } 35% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0; transform: scale(.2); } }
 @keyframes wc-spin     { from { opacity: 1; transform: rotate(0) scale(1); } to { opacity: 0; transform: rotate(-12deg) scale(.6); } }
+
+html:not(.winctl-mac) .window-header { padding-top: 0; padding-bottom: 0; padding-right: 0; height: 34px; min-height: 34px; }
+html:not(.winctl-mac) .window-controls { gap: 0; align-self: stretch; align-items: stretch; margin-left: 4px; margin-right: -1px; }
+html:not(.winctl-mac) .window-controls button {
+    position: relative; width: 34px; height: auto; align-self: stretch; padding: 0;
+    border: 0; border-radius: 0; background: transparent; color: transparent; --wc: rgba(255, 255, 255, 0.5); text-indent: -9999px; overflow: hidden;
+    font-size: 0; line-height: 0; transition: background .12s ease, color .12s ease;
+}
+html:not(.winctl-mac) .window-controls button:hover { background: rgba(255, 255, 255, 0.14); --wc: #fff; }
+html:not(.winctl-mac) .window-controls .btn-minimize:hover { background: rgba(255, 255, 255, 0.16); }
+html:not(.winctl-mac) .window-controls .btn-maximize:hover { background: rgba(255, 255, 255, 0.16); }
+html:not(.winctl-mac) .window-controls button:active { background: rgba(255, 255, 255, 0.08); }
+html:not(.winctl-mac) .window-controls .btn-close:hover { background: #e81123; --wc: #fff; }
+html:not(.winctl-mac) .window-controls .btn-close:active { background: #f1707a; }
+html:not(.winctl-mac) .window-controls button::before,
+html:not(.winctl-mac) .window-controls button::after { content: ''; position: absolute; left: 50%; top: 50%; box-sizing: border-box; }
+html:not(.winctl-mac) .window-controls .btn-minimize::before { width: 10px; height: 1px; background: var(--wc); transform: translate(-50%, -50%); }
+html:not(.winctl-mac) .window-controls .btn-maximize::before { width: 10px; height: 10px; border: 1px solid var(--wc); transform: translate(-50%, -50%); }
+html:not(.winctl-mac) .window-controls .btn-close::before,
+html:not(.winctl-mac) .window-controls .btn-close::after { width: 14px; height: 1px; background: var(--wc); }
+html:not(.winctl-mac) .window-controls .btn-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+html:not(.winctl-mac) .window-controls .btn-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+html.lg-on:not(.winctl-mac) .window-controls button:hover,
+html.lg-on:not(.winctl-mac) .window-controls button:active { transform: none !important; box-shadow: none !important; background: rgba(255, 255, 255, 0.14) !important; }
+html.lg-on:not(.winctl-mac) .window-controls .btn-close:hover { background: #e81123 !important; }
+@media (max-width: 480px) { html:not(.winctl-mac) .window-controls button { width: 34px; height: auto; } }

@@ -49,7 +49,11 @@
                 { id: 'pdfreader', name: t('dwapp.pdf_reader', 'PDF Okuyucu'), icon: '📕', category: t('dw.cat_productivity', 'Verimlilik'), installed: true },
                 { id: 'markdown', name: t('appname.markdown', 'Markdown Editörü'), icon: '🗒️', category: t('dw.cat_productivity', 'Verimlilik'), installed: true },
                 { id: 'fontviewer', name: t('appname.fontviewer', 'Font Görüntüleyici'), icon: '🔤', category: t('dw.cat_tool', 'Araç'), installed: true },
+                { id: 'webosstudio', name: t('appname.webosstudio', 'WebOS Studio'), icon: '🪐', category: t('dw.cat_tool', 'Araç'), installed: true },
                 { id: 'berkestudio', name: 'BerkeStudio', icon: '🎬', category: t('dw.cat_media', 'Medya'), installed: true },
+                { id: 'contacts', name: t('appname.contacts', 'Rehber'), icon: '📇', category: t('dw.cat_tool', 'Araç'), installed: true },
+                { id: 'berkewrapped', name: 'Berke Wrapped', icon: '🎁', category: t('dw.cat_tool', 'Araç'), installed: true },
+                { id: 'berkepack', name: t('appname.berkepack', 'Paket Mağazası'), icon: '🛍️', category: t('dw.cat_tool', 'Araç'), installed: true },
                 { id: 'presentation', name: t('appname.presentation', 'Sunum'), icon: '📽️', category: t('dw.cat_productivity', 'Verimlilik'), installed: true },
                 { id: 'web_youtube', name: 'YouTube', icon: '▶️', category: t('dw.cat_internet', 'İnternet'), installed: false },
                 { id: 'web_spotify', name: 'Spotify', icon: '🎧', category: t('dw.cat_internet', 'İnternet'), installed: false },
@@ -90,6 +94,7 @@
                 { id: 'wordle', name: tl('l.berke_dw.wordle_race'), icon: '🔤', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'tetris', name: 'Tetris', icon: '🧱', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'sudoku', name: 'Sudoku', icon: '🔢', category: t('dw.cat_game', 'Oyun'), installed: false },
+                { id: 'yapboz', name: 'Yapboz', icon: '🧩', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'snake', name: 'Snake', icon: '🐍', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'tycoon', name: 'BerkeOS Tycoon', icon: '💼', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'berkeoyun', name: 'BerkeOyun', icon: '🎮', category: t('dw.cat_game', 'Oyun'), installed: true },
@@ -151,7 +156,7 @@
             get PACKS() { return [
                 { id: 'office', icon: '📄', name: t('dwx.office_pack', 'Ofis Paketi'), desc: t('dwx.documents_spreadsheets_notes_calendar_and', 'Belge, e-tablo, notlar, takvim ve PDF'), apps: ['documenteditor', 'spreadsheet', 'stickynotes', 'calendar', 'notepad', 'pdfreader', 'presentation'] },
                 { id: 'media', icon: '🎬', name: t('dwx.media_pack', 'Medya Paketi'), desc: t('dwx.music_video_photos_youtube_and', 'Müzik, video, fotoğraf, YouTube ve Paint'), apps: ['music', 'videoplayer', 'photoviewer', 'youtube', 'paint', 'berkestudio'] },
-                { id: 'dev', icon: '🧑‍💻', name: t('dwx.developer_pack', 'Geliştirici Paketi'), desc: t('dwx.code_editor_terminal_task_manager', 'Kod editörü, Terminal, Görev Yöneticisi, Sandbox'), apps: ['codeeditor', 'terminal', 'devcenter', 'taskmgr', 'sandbox', 'livepreview'] },
+                { id: 'dev', icon: '🧑‍💻', name: t('dwx.developer_pack', 'Geliştirici Paketi'), desc: t('dwx.code_editor_terminal_task_manager', 'Kod editörü, Terminal, Görev Yöneticisi, Sandbox'), apps: ['codeeditor', 'terminal', 'devcenter', 'taskmgr', 'sandbox', 'livepreview', 'webosstudio'] },
                 { id: 'games', icon: '🎮', name: t('dwx.games_pack', 'Oyun Paketi'), desc: t('dwx.chess_and_the_frutiger_game', 'Satranç, Frutiger, 2048 ve Mayın Tarlası'), apps: ['chess', 'frutiger', 'game2048', 'minesweeper', 'solitaire', 'pinball', 'xox', 'battleship', 'connect4', 'dama', 'tavla', 'rps', 'hangman', 'memory', 'reversi', 'uno', 'tombala', 'mafia', 'wordle', 'tetris', 'sudoku', 'snake', 'tycoon'] },
                 { id: 'basic', icon: '🧰', name: t('dwx.essentials', 'Temel Araçlar'), desc: t('dwx.browser_calculator_clock_and_camera', 'Tarayıcı, hesap makinesi, saat ve kamera'), apps: ['browser', 'calculator', 'clock', 'camera'] }
             ];
@@ -266,7 +271,7 @@
         };
 
         ['chess', 'frutiger', 'game2048', 'minesweeper', 'berkeretro', 'solitaire', 'pinball', 'xox', 'battleship', 'connect4', 'dama',
-         'tavla', 'rps', 'hangman', 'memory', 'reversi', 'uno', 'tombala', 'mafia', 'wordle', 'tetris', 'sudoku', 'snake', 'tycoon', 'neonkapan', 'neonstorm', 'berkecraft', 'vektor'].forEach(id => {
+         'tavla', 'rps', 'hangman', 'memory', 'reversi', 'uno', 'tombala', 'mafia', 'wordle', 'tetris', 'sudoku', 'yapboz', 'snake', 'tycoon', 'neonkapan', 'neonstorm', 'berkecraft', 'vektor'].forEach(id => {
             const a = BerkeDW.apps.find(x => x.id === id); if (a) a.store = 'berkeoyun';
         });
 

@@ -150,7 +150,7 @@
             setHideBg: function (on) { this._save('lw_hidebg', on ? 'on' : 'off'); this.applyHideBg(); },
             applyHideBg: function () { document.documentElement.classList.toggle('lw-hide-bg', this.isHideBg() && this.mode !== 'off'); },
 
-            GAME_APPS: ['vektor', 'chess', 'frutiger', 'game2048', 'minesweeper', 'solitaire', 'pinball', 'xox', 'battleship', 'connect4', 'dama', 'tavla', 'rps', 'hangman', 'memory', 'reversi', 'uno', 'tombala', 'mafia', 'wordle', 'tetris', 'sudoku', 'snake', 'tycoon', 'neonkapan', 'neonstorm', 'berkecraft'],
+            GAME_APPS: ['vektor', 'chess', 'frutiger', 'game2048', 'minesweeper', 'solitaire', 'pinball', 'xox', 'battleship', 'connect4', 'dama', 'tavla', 'rps', 'hangman', 'memory', 'reversi', 'uno', 'tombala', 'mafia', 'wordle', 'tetris', 'sudoku', 'yapboz', 'snake', 'tycoon', 'neonkapan', 'neonstorm', 'berkecraft'],
             MEDIA_APPS: ['screenrecorder', 'videoplayer', 'camera'],
             _appPause: function (c) {
                 try {

@@ -66,6 +66,8 @@
         cat: '<path d="M5 3l4 4h6l4-4v10c0 4-3.5 8-7 8s-7-4-7-8z"/><path d="M9 12h.01M15 12h.01M10 16c1 1 3 1 4 0M2 12l4 1M22 12l-4 1"/>',
         rock: '<path d="M4 16l2-7 5-4 6 2 3 6-2 6H8z"/><path d="M11 5l1 6 5 1M6 9l6 2-3 8"/>',
         scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 21 19M8.1 15.9 21 5"/>',
+        door: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h8"/><path d="M10 12h11M18 9l3 3-3 3"/>',
+        window: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
         dot: '<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="9"/>'
     };
     const MAP = {};
@@ -81,7 +83,7 @@
     add('pin', '📌 📍'); add('volume', '🔊 🔉 📢 📣'); add('mute', '🔇 🔈'); add('clock', '⏱ ⏰ ⏲ ⌚ 🕐 🕑 🕒 ⏳ ⌛ 🕰');
     add('calendar', '📅 📆 🗓'); add('monitor', '🖥 💻 🖨 ⌨ 🖱'); add('phone', '📱 📞 ☎ 📲');
     add('link', '🔗 ⛓'); add('heart', '❤ 💗 💖 💙 💚 💜 🧡 💛 🤍 🖤 💕 💓'); add('user', '👤 🧑 👨 👩 🧒 👦 👧 🕵 🥸 🧔 👴 👵 🤵 👮 🦸 🧙 🧑‍💻');
-    add('users', '👥 👪 🤝'); add('home', '🏠 🏡 🏢 🏛'); add('box', '📦 🧊 🎁 🧩');
+    add('users', '👥 👪 🤝 📇'); add('door', '🚪'); add('window', '🪟'); add('home', '🏠 🏡 🏢 🏛'); add('box', '📦 🧊 🎁 🧩');
     add('cpu', '🧠 🔬 🧬 🔭'); add('bot', '🤖'); add('fox', '🦊'); add('rock', '🪨'); add('scissors', '✂ 🔪'); add('cat', '🐱 🐈 😺 😸'); add('palette', '🎨 🖼'); add('zap', '⚡ 🚀 🏃');
     add('flame', '🔥'); add('cart', '🛒 🛍'); add('battery', '🔋 🪫 🔌'); add('radio', '📡 📶');
     add('eye', '👁 👀'); add('play', '▶ ⏯ ⏩'); add('image', '🌅 🏞 🌄'); add('film', '🎬 📺 🎞 📼');

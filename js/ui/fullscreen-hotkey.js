@@ -31,7 +31,7 @@
         backdrop-filter: blur(10px); white-space: nowrap;
     }
     #app-fs-exit-zone:hover button, #app-fs-exit-zone.show button { transform: translateY(0); opacity: 1; }
-    /* Tam ekranda pencere kapsayıcısı 2147483000 z-index'te; sağ tık menüleri / diyaloglar altında kalmasın */
+    
     html.app-fullscreen :is(#context-menu,
         #explorer-context-menu,
         #lite-ai-submenu,

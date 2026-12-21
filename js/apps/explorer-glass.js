@@ -201,20 +201,54 @@
         return y === new Date().getFullYear() ? name : name + ' ' + y;
     }
 
+    function isDesktopFolder() {
+        const p = VirtualFS.currentPath || [];
+        return p.length === 3 && p[2] === 'Masaüstü';
+    }
+    function desktopAppEls() {
+        return Array.from(document.querySelectorAll('#desktop-icons .desktop-icon[data-app]')).filter(el => !el.dataset.vfs);
+    }
+    function desktopAppsHtml() {
+        if (!isDesktopFolder()) return '';
+        return desktopAppEls().map(el => {
+            const id = el.dataset.app;
+            const label = ((el.querySelector('.label') || {}).textContent || id).trim();
+            const ic = el.querySelector('.icon');
+            const hidden = el.hidden || el.style.display === 'none';
+            return `<div class="exg-tile exg-appicon${hidden ? ' dim' : ''}" data-app-id="${esc(id)}" title="${esc(label)}"
+                ondblclick="explorerDesktopAppOpen('${jsa(id)}')" oncontextmenu="explorerDesktopAppMenu(event, '${jsa(id)}')">
+                <div class="exg-ti">${ic ? ic.outerHTML : '<span class="exg-emoji">🧩</span>'}</div><span class="exg-tn explorer-name-label">${esc(label)}</span></div>`;
+        }).join('');
+    }
+    window.explorerDesktopAppOpen = function (id) {
+        if (typeof openApp === 'function') openApp(id);
+    };
+    window.explorerDesktopAppMenu = function (e, id) {
+        e.preventDefault(); e.stopPropagation();
+        const el = desktopAppEls().find(x => x.dataset.app === id);
+        if (!el || typeof AppContextMenu === 'undefined') return;
+        AppContextMenu.open(el, e.clientX, e.clientY);
+        const refresh = () => setTimeout(() => { if (isDesktopFolder() && typeof renderExplorer === 'function') renderExplorer(); }, 700);
+        setTimeout(() => document.addEventListener('click', refresh, { once: true }), 20);
+    };
+
     function folderContentHtml(items, dirRef) {
-        if (!items.length) return `<div class="exg-empty">${esc(T('explorer.empty_folder', '📭 Bu klasör boş — dosya sürükleyip bırakabilirsiniz'))}</div>`;
+        const apps = desktopAppsHtml();
+        if (!items.length) return apps
+            ? `<div class="exg-grid">${apps}</div>`
+            : `<div class="exg-empty">${esc(T('explorer.empty_folder', '📭 Bu klasör boş — dosya sürükleyip bırakabilirsiniz'))}</div>`;
         const sorted = sortItems(items, dirRef);
         const isImg = (it) => it.type === 'file' && isImageFile(it.name, (nodeOf(dirRef, it.name) || {}).content) &&
             typeof (nodeOf(dirRef, it.name) || {}).content === 'string' && nodeOf(dirRef, it.name).content.startsWith('data:image');
         const imgs = sorted.filter(isImg);
         const gallery = imgs.length > 0 && imgs.length >= sorted.length / 2;
-        if (!gallery) return `<div class="exg-grid">${sorted.map(it => tileHtml(it, dirRef)).join('')}</div>`;
+        if (!gallery) return `<div class="exg-grid">${apps}${sorted.map(it => tileHtml(it, dirRef)).join('')}</div>`;
 
         const others = sorted.filter(it => !isImg(it));
         const groups = {};
         imgs.forEach(it => { (groups[monthKey(nodeOf(dirRef, it.name))] = groups[monthKey(nodeOf(dirRef, it.name))] || []).push(it); });
         const keys = Object.keys(groups).sort().reverse();
-        return (others.length ? `<div class="exg-grid">${others.map(it => tileHtml(it, dirRef)).join('')}</div>` : '') +
+        return (apps || others.length ? `<div class="exg-grid">${apps}${others.map(it => tileHtml(it, dirRef)).join('')}</div>` : '') +
             `<div class="exg-months">${keys.map(k => `<section class="exg-month"><h3>${esc(monthLabel(k))}</h3><div class="exg-photos">${groups[k].map(it => photoHtml(it, dirRef)).join('')}</div></section>`).join('')}</div>`;
     }
 
@@ -336,7 +370,6 @@
         const detail = isHome ? '' : currentDetail(dirRef);
         return `
         <div class="exg ${G.sideOpen ? 'side-open' : ''}">
-            <div class="exg-orb"></div>
             ${tabBarHtml()}
             ${toolbarHtml(path, isHome)}
             <div class="exg-main">
@@ -374,7 +407,6 @@
             }).join('')}</div>`;
         return `
         <div class="exg">
-            <div class="exg-orb"></div>
             ${tabBarHtml()}
             <div class="exg-bar">
                 <button class="exg-round" title="${esc(T('explorer.back', 'Geri'))}" onclick="explorerGlassHome()">${I.back}</button>
@@ -405,7 +437,6 @@
             }).join('')}</div>`;
         return `
         <div class="exg">
-            <div class="exg-orb"></div>
             ${tabBarHtml()}
             <div class="exg-bar">
                 <button class="exg-round" title="${esc(T('explorer.back', 'Geri'))}" onclick="explorerSearchInput('')">${I.back}</button>
@@ -543,7 +574,6 @@
             : `<div class="exg-empty">${esc(T('explorer.empty_folder', '📭 Bu klasör boş'))}</div>`;
         return `
         <div class="exg">
-            <div class="exg-orb"></div>
             ${tabBarHtml()}
             <div class="exg-bar">
                 <button class="exg-round" title="${esc(T('explorer.back', 'Geri'))}" onclick="${st.handleStack.length > 1 ? 'explorerRealUp()' : 'explorerRealBackToVfs()'}">${I.back}</button>

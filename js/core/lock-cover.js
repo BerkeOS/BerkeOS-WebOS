@@ -485,7 +485,13 @@ const LockCover = {
         if (!t || !d) return;
         const now = (typeof NTPClock !== 'undefined' && NTPClock.now) ? NTPClock.now() : new Date();
         const loc = this._locale();
-        t.textContent = now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', hour12: false });
+        if (window.LockClock && typeof LockClock.timeHtml === 'function') {
+            t.innerHTML = LockClock.timeHtml(now);
+            t.classList.add('lc-time-custom');
+        } else {
+            t.classList.remove('lc-time-custom');
+            t.textContent = now.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit', hour12: false });
+        }
         d.textContent = now.toLocaleDateString(loc, { day: 'numeric', month: 'long', weekday: 'long' });
     },
 
