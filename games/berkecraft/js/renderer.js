@@ -155,7 +155,7 @@ void main(){
   function Renderer(canvas) {
     const opts = { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false };
     const gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
-    if (!gl) throw new Error('WebGL yok');
+    if (!gl) throw new Error('getContext(webgl) = null');
     this.gl = gl; this.canvas = canvas;
     this.uint = (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) || !!gl.getExtension('OES_element_index_uint');
 

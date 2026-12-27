@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Kullanım: bu klasörde ./build.sh  (Node.js + internet gerekir)
 set -e
 npm init -y >/dev/null 2>&1 || true
 npm i codemirror @codemirror/state @codemirror/language @codemirror/theme-one-dark \

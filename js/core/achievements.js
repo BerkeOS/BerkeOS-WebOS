@@ -2,12 +2,24 @@
 const Achievements = {
     KEY: 'lite2_achievements',
     DEFS: {
+        vurgun_donus: { icon: '🌆', tr: 'Eve Dönüş', en: 'Homecoming', desc_tr: 'VURGUN’da ilk görevi bitir', desc_en: 'Finish the first VURGUN mission' },
+        vurgun_son: { icon: '🌆', tr: 'Son Dalış', en: 'The Last Dive', desc_tr: 'VURGUN hikâyesini bitir', desc_en: 'Finish the VURGUN story' },
+        vurgun_yuzey: { icon: '🌆', tr: 'Yüzeye Çıkış', en: 'Surfacing', desc_tr: 'Parayı ailelere geri ver', desc_en: 'Return the money to the families' },
+        lodos_postaci: { icon: '🪁', tr: 'Usta Postacı', en: 'Master Courier', desc_tr: 'Lodos Postası’nda 5000 puana ulaş', desc_en: 'Reach 5000 points in Lodos Postası' },
+        anka_uyanis: { icon: '🔥', tr: 'Küllerinden', en: 'From the Ashes', desc_tr: 'ANKA’da altı semtin ışığını geri getir', desc_en: 'Bring light back to all six districts in ANKA' },
+        fener_seferi: { icon: '🗼', tr: 'Fener Seferi', en: 'Lighthouse Voyage', desc_tr: 'Fener hikâyesini bitir (5. gece)', desc_en: 'Finish the FENER story (night 5)' },
         konami:   { icon: '🏆', tr: 'Eski Kafa Oyuncu', en: 'Old School Gamer', desc_tr: 'Konami kodunu bul', desc_en: 'Find the Konami code' },
         g2048_win:{ icon: '🔢', tr: '2048 Ustası', en: '2048 Master', desc_tr: '2048 karosuna ulaş', desc_en: 'Reach the 2048 tile' },
         g2048_play:{ icon: '🎲', tr: 'İlk Hamle', en: 'First Move', desc_tr: '2048 oyununu oyna', desc_en: 'Play 2048' }
     },
 
     I18N: {
+        vurgun_donus: { de: ['Heimkehr', 'Beende die erste VURGUN-Mission'], fr: ['Le retour', 'Termine la première mission de VURGUN'] },
+        vurgun_son: { de: ['Der letzte Tauchgang', 'Beende die VURGUN-Geschichte'], fr: ['La dernière plongée', 'Termine l’histoire de VURGUN'] },
+        vurgun_yuzey: { de: ['Auftauchen', 'Gib den Familien das Geld zurück'], fr: ['Remonter', 'Rends l’argent aux familles'] },
+        lodos_postaci: { de: ['Meisterkurier', 'Erreiche 5000 Punkte in Lodos Postası'], fr: ['Maître facteur', 'Atteins 5000 points dans Lodos Postası'] },
+        anka_uyanis: { de: ['Aus der Asche', 'Bring in ANKA allen sechs Vierteln das Licht zurück'], fr: ['Des cendres', 'Rends la lumière aux six quartiers dans ANKA'] },
+        fener_seferi: { de: ['Leuchtturmfahrt', 'Beende die FENER-Geschichte (Nacht 5)'], fr: ['Voyage du phare', 'Termine l\'histoire de FENER (nuit 5)'] },
         konami: { de: ['Retro-Gamer', 'Finde den Konami-Code'], fr: ['Vieux de la vieille', 'Trouve le code Konami'] },
         g2048_win: { de: ['2048-Meister', 'Erreiche die 2048-Kachel'], fr: ['Maître du 2048', 'Atteins la tuile 2048'] },
         g2048_play: { de: ['Erster Zug', 'Spiele 2048'], fr: ['Premier coup', 'Joue à 2048'] },

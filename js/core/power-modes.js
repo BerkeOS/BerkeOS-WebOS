@@ -1,6 +1,6 @@
 
         const PowerModes = {
-            current: localStorage.getItem('berkeos_power_mode') || 'balanced',
+            current: localStorage.getItem('berkeos_power_mode') || 'performance',
             set: function(mode) {
                 this.current = mode;
                 localStorage.setItem('berkeos_power_mode', mode);

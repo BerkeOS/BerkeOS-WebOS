@@ -10,7 +10,7 @@ const AppIcons = {
         photoviewer: 'photoviewer.svg', videoplayer: 'videoplayer.svg', youtube: 'youtube.svg', archivemanager: 'archivemanager.svg',
         paint: 'paint.svg', calendar: 'calendar.svg', passwordmanager: 'passwordmanager.svg', documenteditor: 'documenteditor.svg',
         livepreview: 'livepreview.svg', personalization: 'personalization.svg', spreadsheet: 'spreadsheet.svg', chess: 'chess.svg',
-        frutiger: 'frutiger.svg', neonstorm: 'neonstorm.svg', berkecraft: 'berkecraft.svg', vektor: 'shardfall.svg', desk3d: 'desk3d.svg', berke3d: 'berke3d.svg', game2048: 'game2048.svg', minesweeper: 'minesweeper.svg', stickynotes: 'stickynotes.svg',
+        frutiger: 'frutiger.svg', guvercin: 'guvercin.svg', anka: 'anka.svg', lodos: 'lodos.svg', fener: 'fener.svg', vurgun: 'vurgun.svg', kaportaball: 'kaportaball.svg', neonstorm: 'neonstorm.svg', berkecraft: 'berkecraft.svg', vektor: 'shardfall.svg', desk3d: 'desk3d.svg', berke3d: 'berke3d.svg', game2048: 'game2048.svg', minesweeper: 'minesweeper.svg', stickynotes: 'stickynotes.svg',
         clock: 'clock.svg', camera: 'camera.svg', screenrecorder: 'screenrecorder.svg', timemachine: 'timemachine.svg',
         tmachine: 'tmachine.svg', workspaces: 'workspaces.svg', automation: 'automation.svg', repairassistant: 'repairassistant.svg',
         netdiag: 'netdiag.svg', berkeai: 'berkeai.svg', berkechat: 'berkechat.svg', pdfreader: 'pdfreader.svg',

@@ -82,7 +82,7 @@ const QuickActions = {
         const focLeft = (typeof FocusMode !== 'undefined') ? FocusMode.remainingMs() : null;
         const focBtn = (m) => `<button class="qa-seg" data-act="focus:${m}">${m} ${tl('l.quick_actions.min')}</button>`;
         const light = (BerkeOS.store && BerkeOS.store.theme) === 'BerkeLight';
-        const pm = (typeof PowerModes !== 'undefined') ? PowerModes.current : 'balanced';
+        const pm = (typeof PowerModes !== 'undefined') ? PowerModes.current : 'performance';
         const conn = this._conn();
         const fs = !!document.fullscreenElement;
         const sim = tl('l.quick_actions.simulated');

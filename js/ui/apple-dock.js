@@ -874,11 +874,13 @@ const AppleDock = (function () {
         if (D.style === 'win11' && typeof Win11Taskbar !== 'undefined') html += Win11Taskbar.renderSettings();
         if (D.style === 'bar2' && typeof Bar2Taskbar !== 'undefined') html += Bar2Taskbar.renderSettings();
         if (D.style === 'aurora' && typeof AuroraBar !== 'undefined') html += AuroraBar.renderSettings();
+        if (['berke', 'bar2', 'win11'].includes(D.style) && typeof SnakeSkin !== 'undefined') html += SnakeSkin.renderSettings();
         html += `</div>`;
         return html;
     }
 
     function wireSettings() {
+        if (typeof SnakeSkin !== 'undefined') SnakeSkin.wireSettings();
         if (typeof Win11Taskbar !== 'undefined') Win11Taskbar.wireSettings();
         if (typeof Bar2Taskbar !== 'undefined') Bar2Taskbar.wireSettings();
         if (typeof AuroraBar !== 'undefined') AuroraBar.wireSettings();

@@ -88,6 +88,12 @@
                 { id: 'tombala', name: 'Tombala', icon: '🎱', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'mafia', name: 'Mafia', icon: '🕵️', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'neonkapan', name: 'NeonKapan', icon: '🚧', category: t('dw.cat_game', 'Oyun'), installed: false },
+                { id: 'kaportaball', name: 'KaportaBall', icon: '⚽', category: t('dw.cat_game', 'Oyun'), installed: false },
+                { id: 'vurgun', name: 'VURGUN', icon: '🌆', category: t('dw.cat_game', 'Oyun'), installed: false },
+                { id: 'guvercin', name: 'Güvercin Avı 3D', icon: '🐦', category: t('dw.cat_game', 'Oyun'), installed: false },
+                { id: 'lodos', name: 'Lodos Postası', icon: '🪁', category: t('dw.cat_game', 'Oyun'), installed: false },
+                { id: 'anka', name: 'ANKA', icon: '🔥', category: t('dw.cat_game', 'Oyun'), installed: false },
+                { id: 'fener', name: 'FENER', icon: '🐢', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'neonstorm', name: 'NeonStorm', icon: '⚡', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'vektor', name: 'SHARDFALL', icon: '🎯', category: t('dw.cat_game', 'Oyun'), installed: false },
                 { id: 'berkecraft', name: 'BerkeCraft', icon: '⛏️', category: t('dw.cat_game', 'Oyun'), installed: false },
@@ -270,7 +276,7 @@
             }
         };
 
-        ['chess', 'frutiger', 'game2048', 'minesweeper', 'berkeretro', 'solitaire', 'pinball', 'xox', 'battleship', 'connect4', 'dama',
+        ['guvercin', 'anka', 'lodos', 'vurgun', 'kaportaball', 'fener', 'chess', 'frutiger', 'game2048', 'minesweeper', 'berkeretro', 'solitaire', 'pinball', 'xox', 'battleship', 'connect4', 'dama',
          'tavla', 'rps', 'hangman', 'memory', 'reversi', 'uno', 'tombala', 'mafia', 'wordle', 'tetris', 'sudoku', 'yapboz', 'snake', 'tycoon', 'neonkapan', 'neonstorm', 'berkecraft', 'vektor'].forEach(id => {
             const a = BerkeDW.apps.find(x => x.id === id); if (a) a.store = 'berkeoyun';
         });

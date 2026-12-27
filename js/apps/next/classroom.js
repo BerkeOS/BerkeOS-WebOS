@@ -69,7 +69,7 @@ Next.add({
 const Classroom = {
     host: null, role: '', peer: null, code: '', clsName: '', students: {}, tasks: [], blocked: [], locked: false, selBlock: {},
     conn: null, sName: '', sBlocked: [], sLocked: false, sTasks: [], sDone: {}, sHand: false, hb: 0, orig: null, off: false, lockEl: null,
-    GAMES: ['chess', 'game2048', 'minesweeper', 'frutiger', 'solitaire', 'pinball', 'xox', 'battleship', 'connect4', 'dama', 'tavla', 'rps', 'hangman', 'memory', 'reversi', 'uno', 'tombala', 'mafia', 'neonkapan', 'neonstorm', 'vektor', 'berkecraft', 'wordle', 'tetris', 'sudoku', 'yapboz', 'snake', 'tycoon', 'berkeoyun', 'gamearchive', 'gamehub', 'games', 'berkeretro', 'berkeflash'],
+    GAMES: ['guvercin', 'anka', 'lodos', 'fener', 'chess', 'game2048', 'minesweeper', 'frutiger', 'solitaire', 'pinball', 'xox', 'battleship', 'connect4', 'dama', 'tavla', 'rps', 'hangman', 'memory', 'reversi', 'uno', 'tombala', 'mafia', 'neonkapan', 'neonstorm', 'vektor', 'berkecraft', 'wordle', 'tetris', 'sudoku', 'yapboz', 'snake', 'tycoon', 'berkeoyun', 'gamearchive', 'gamehub', 'games', 'berkeretro', 'berkeflash'],
     NEVER: ['classroom', 'settings'],
     MAX_FILE: 1024 * 1024,
 

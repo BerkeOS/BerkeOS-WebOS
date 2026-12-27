@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1030"/><stop offset=".45" stop-color="#3a1f5c"/><stop offset=".72" stop-color="#b5386a"/><stop offset=".86" stop-color="#ff8a3a"/><stop offset="1" stop-color="#2a1430"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fff3c0" stop-opacity=".95"/><stop offset=".4" stop-color="#ff9a2e" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".4" stop-color="#ffb01f"/><stop offset=".75" stop-color="#ee4a0c"/><stop offset="1" stop-color="#8e0a2c"/></linearGradient>
+<linearGradient id="tail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc52e"/><stop offset=".5" stop-color="#ff5008"/><stop offset="1" stop-color="#c0107a"/></linearGradient>
+<clipPath id="clip"><rect width="512" height="512" rx="116"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="512" height="512" fill="url(#sky)"/>
+<g fill="#eaf2ff"><circle cx="78" cy="70" r="3"/><circle cx="142" cy="44" r="2"/><circle cx="392" cy="56" r="2.5"/><circle cx="448" cy="116" r="2"/><circle cx="58" cy="146" r="2"/></g>
+<circle cx="256" cy="220" r="190" fill="url(#glow)"/>
+<g fill="url(#tail)">
+<path d="M244 292C232 350 196 390 140 422C200 410 244 378 262 322Z"/>
+<path d="M268 292C280 350 316 390 372 422C312 410 268 378 250 322Z"/>
+<path d="M256 296C236 362 238 420 262 470C284 420 284 362 256 296Z"/>
+</g>
+<g fill="url(#wing)">
+<path id="w" d="M248 250C214 180 140 112 30 86C58 116 66 134 68 150C54 150 40 152 30 158C66 170 90 188 100 208C84 208 70 212 60 220C98 226 128 240 142 260C128 262 116 268 108 278C160 276 200 292 236 312Z"/>
+<use href="#w" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<path d="M256 318C224 296 220 258 240 232C248 222 250 208 246 190C232 188 218 180 210 168C226 170 236 168 244 162C246 146 260 136 276 140C292 144 298 160 292 174C286 188 268 188 270 204C272 222 292 238 292 262C292 286 278 304 256 318Z" fill="url(#wing)"/>
+<path d="M258 142C250 120 254 100 270 86C268 104 274 114 284 120C290 110 300 104 312 102C300 116 298 130 292 146Z" fill="#ffd23a"/>
+<circle cx="270" cy="160" r="6" fill="#bff8ff"/>
+<g fill="#190c2a">
+<path d="M0 512V436H28V420a34 30 0 0 1 68 0v16h12V376l6-20 6 20v70h18a44 40 0 0 1 88 0h10v30H0Z"/>
+<path d="M276 512V456h22v-48l20-34 20 34v48h12V424a36 32 0 0 1 72 0v22h14v-70l6-20 6 20v66h18v-14a26 24 0 0 1 46 0V512Z"/>
+<rect y="458" width="512" height="54"/>
+</g>
+<g stroke="#ffb347" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M196 476h120M224 494h66"/></g>
+<g fill="#ffd978"><circle cx="62" cy="444" r="4"/><circle cx="160" cy="450" r="4"/><circle cx="318" cy="432" r="4"/><circle cx="384" cy="446" r="4"/><circle cx="476" cy="452" r="4"/></g>
+</g>
+<rect x="3" y="3" width="506" height="506" rx="113" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="6"/>
+</svg>

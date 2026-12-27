@@ -1,0 +1,15 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>VURGUN</title><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0618;font:14px system-ui;color:#fff;touch-action:none}
+canvas{display:block}#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding-left:7vw;background:linear-gradient(90deg,#10051fdd,#0000 70%)}
+h1{font:900 italic clamp(44px,10vw,104px)/.9 system-ui;margin:0;background:linear-gradient(#ffe29a,#ff7a59,#ff2e93);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ff2e9377)}
+h2{letter-spacing:.5em;font-weight:300;margin:6px 0 30px}
+button{font:600 15px system-ui;color:#fff;background:#ffffff14;border:1px solid #ffffff40;border-radius:8px;padding:11px 18px;width:230px;margin:4px 0;cursor:pointer}button:hover{background:#ff2e93}
+#map{width:190px;height:190px;position:fixed;left:14px;bottom:14px;border:2px solid #fff8;border-radius:10px}#hud{position:fixed;right:18px;bottom:14px;text-align:right;text-shadow:0 2px 6px #000}#spd{font:800 italic 40px system-ui}
+#pad{position:fixed;inset:auto 0 220px 0;display:none;justify-content:space-between;padding:0 12px}#pad button{width:58px;height:58px;margin:3px;user-select:none}
+.off{display:none!important}@media(pointer:coarse){#pad{display:flex}}</style></head><body>
+<div id="menu"><h1>VURGUN</h1><h2 id="sub"></h2><button id="play"></button><button id="gfx"></button></div>
+<canvas id="map" width="150" height="150" class="off"></canvas><div id="hud" class="off"><div id="spd"></div><div id="hint"></div></div>
+<div id="pad" class="off"><div><button data-k="a">◀</button><button data-k="d">▶</button></div><div><button data-k="e">E</button><button data-k=" ">⊘</button><button data-k="s">▼</button><button data-k="w">▲</button></div></div>
+<script src="../../js/vendor/three.min.js"></script><script src="world.js"></script><script src="models.js"></script><script src="main.js"></script><script src="play.js"></script><script src="story.js"></script><script src="garage.js"></script><script src="net.js"></script><script src="sys.js"></script></body></html>

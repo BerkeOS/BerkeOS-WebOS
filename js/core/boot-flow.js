@@ -323,8 +323,6 @@
                 if (!clockEl) return;
                 const locale = (typeof getCurrentLocale === 'function') ? getCurrentLocale() : undefined;
                 const now = (typeof NTPClock !== 'undefined') ? NTPClock.now() : new Date();
-                // Kilit ekranı düzenleyicisindeki saat ayarlarını açılış/giriş ekranında da kullan.
-                // LockClock ayarları berkeos_lock_clock_v2 anahtarıyla localStorage'da saklanır.
                 if (typeof LockClock !== 'undefined' && typeof LockClock.html === 'function') {
                     clockEl.innerHTML = LockClock.html(now, locale);
                     clockEl.classList.add('bf-lock-clock-custom');
