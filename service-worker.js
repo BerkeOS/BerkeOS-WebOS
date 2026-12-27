@@ -1,8 +1,7 @@
 
-const CACHE_VERSION = 'v339';
+const CACHE_VERSION = 'v375-guvercin';
 const CACHE_NAME = `berkeos-shell-${CACHE_VERSION}`;
 
-// ---- OTOMATİK ÜRETİLİR: node tools/gen-sw-lists.js ----
 const CORE_URLS = [
     "js/core/sandbox-compat.js",
     "js/ui/shortcut-guard.js",
@@ -181,6 +180,8 @@ const CORE_URLS = [
     "js/ui/bar2-start.js",
     "js/ui/aurora-bar.js",
     "js/ui/bar-options.js",
+    "js/ui/skin-scenes.js",
+    "js/ui/snake-skin.js",
     "js/ui/menubar.js",
     "js/ui/emoji-free.js",
     "js/core/edition-themes.js",
@@ -335,6 +336,55 @@ const LAZY_URLS = [
     "js/apps/doc-io.js",
     "js/apps/document-editor.js",
     "js/apps/games/chess.js",
+    "js/apps/games/vurgun.js",
+    "js/apps/games/kaportaball.js",
+    "games/kaportaball/index.html",
+    "assets/icons/apps/kaportaball.svg",
+    "games/vurgun/index.html",
+    "games/vurgun/world.js",
+    "games/vurgun/main.js",
+    "games/vurgun/play.js",
+    "games/vurgun/story.js",
+    "games/vurgun/garage.js",
+    "games/vurgun/net.js",
+    "games/vurgun/models.js",
+    "games/vurgun/sys.js",
+    "assets/icons/apps/vurgun.svg",
+    "js/apps/games/lodos.js",
+    "assets/icons/apps/lodos.svg",
+    "games/lodos/bridge.js",
+    "games/lodos/fonts/barlow-condensed-latin-700-italic.woff2",
+    "games/lodos/fonts/barlow-condensed-latin-ext-700-italic.woff2",
+    "games/lodos/index.html",
+    "games/lodos/lang.js",
+    "games/lodos/lodos.css",
+    "games/lodos/lodos.js",
+    "js/apps/games/guvercin.js",
+    "assets/icons/apps/guvercin.svg",
+    "games/guvercin/index.html",
+    "games/guvercin/guvercin.css",
+    "games/guvercin/guvercin.js",
+    "games/guvercin/lang.js",
+    "games/guvercin/vendor/peerjs.min.js",
+    "js/apps/games/anka.js",
+    "assets/icons/apps/anka.svg",
+    "games/anka/anka.css",
+    "games/anka/anka.js",
+    "games/anka/bridge.js",
+    "games/anka/fonts/cormorant-garamond-latin-600-normal.woff2",
+    "games/anka/fonts/cormorant-garamond-latin-700-normal.woff2",
+    "games/anka/fonts/cormorant-garamond-latin-ext-600-normal.woff2",
+    "games/anka/fonts/cormorant-garamond-latin-ext-700-normal.woff2",
+    "games/anka/index.html",
+    "games/anka/lang.js",
+    "games/anka/vendor/Water.js",
+    "js/apps/games/fener.js",
+    "games/fener/fener.html",
+    "games/fener/fener.css",
+    "games/fener/lang.js",
+    "games/fener/fener.js",
+    "games/fener/bridge.js",
+    "assets/icons/apps/fener.svg",
     "js/apps/games/frutiger.js",
     "js/apps/games/game2048.js",
     "js/apps/games/game-p2p.js",
@@ -470,6 +520,8 @@ const LAZY_URLS = [
     "games/berkecraft/index.html",
     "games/berkecraft/js/audio.js",
     "games/berkecraft/js/blocks.js",
+    "games/berkecraft/js/content.js",
+    "games/berkecraft/js/extra.js",
     "games/berkecraft/js/game.js",
     "games/berkecraft/js/i18n.js",
     "games/berkecraft/js/input.js",
@@ -550,7 +602,6 @@ const LAZY_URLS = [
     "js/apps/next/screenagent.js"
 ];
 
-// ---- OTOMATİK ÜRETİLİR: node tools/gen-sw-lists.js ----
 
 
 const OFFLINE_CACHE = 'berkeos-offline-v1';

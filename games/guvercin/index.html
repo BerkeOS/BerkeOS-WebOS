@@ -1,0 +1,14 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Güvercin Avı 3D</title><link rel="stylesheet" href="guvercin.css"></head><body>
+<div id="hud"></div><div id="stick"><i></i></div><button id="peck">Yem ye</button><button id="shoot">Ateş</button><div id="aim"></div><div id="bar"><i></i></div><div id="big"></div><div id="arr"><i>▲</i><b></b></div>
+<button id="fs" aria-label="Tam ekran">⛶</button><div id="menu"><img class="logo" src="../../assets/icons/apps/guvercin.svg" alt=""><h1>Güvercin Avı</h1><p id="msg">Sürüye karış, gerçek oyuncuları bul, nişan al ve vur. Altın halkada durup yem ye, yoksa bayılırsın.</p>
+<div id="join"><button class="hot" id="host">Oda kur</button><input id="code" maxlength="5" placeholder="Oda kodu"><button id="enter">Odaya katıl</button><button id="solo">Botlara karşı tek oyna</button></div>
+<div id="room" hidden><select id="bots"><option value="0">Bot avcı yok</option><option value="1">1 bot avcı</option><option value="2">2 bot avcı</option><option value="3">3 bot avcı</option></select><select id="map"><option value="0">🏙️ Çatı (gün batımı)</option><option value="1">⛲ Park (gündüz)</option><option value="2">⚓ İskele (gece)</option><option value="3">🎈 Kapadokya</option><option value="4">❄️ Karlı köy</option></select><label style="display:block;margin:6px"><input type="checkbox" id="evs" checked style="width:auto"> 🎲 Sürpriz olaylar</label><button class="hot" id="go">Oyunu başlat</button></div></div>
+
+<script src="../../js/vendor/three.min.js"></script>
+<script src="vendor/peerjs.min.js"></script>
+<script src="lang.js"></script>
+<script src="guvercin.js"></script>
+</body></html>

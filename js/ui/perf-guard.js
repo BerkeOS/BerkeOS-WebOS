@@ -1,7 +1,7 @@
 (function () {
     const root = document.documentElement;
 
-    function powerMode() { try { return (window.PowerModes && PowerModes.current) || localStorage.getItem('berkeos_power_mode') || 'balanced'; } catch (e) { return 'balanced'; } }
+    function powerMode() { try { return (window.PowerModes && PowerModes.current) || localStorage.getItem('berkeos_power_mode') || 'performance'; } catch (e) { return 'performance'; } }
     function detectLite() {
         try {
             const pref = localStorage.getItem('berkeos_perf_lite');

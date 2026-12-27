@@ -236,6 +236,12 @@ LazyLoader.app('sudoku', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/gam
 LazyLoader.app('yapboz', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/games/game-kit.js', 'js/apps/games/game-room.js', 'js/apps/games/yapboz.js'] });
 LazyLoader.app('snake', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/games/snake.js'] });
 LazyLoader.app('tycoon', { scripts: ['js/apps/games/arcade-kit.js', 'js/apps/games/tycoon.js'] });
+LazyLoader.app('kaportaball', { scripts: ['js/apps/games/game-kit.js', 'js/apps/games/game-room.js', 'js/apps/games/kaportaball.js'] });
+LazyLoader.app('vurgun', { scripts: ['js/apps/games/game-kit.js', 'js/apps/games/game-room.js', 'js/apps/games/vurgun.js'] });
+LazyLoader.app('lodos', { scripts: ['js/apps/games/lodos.js'] });
+LazyLoader.app('guvercin', { scripts: ['js/apps/games/guvercin.js'] });
+LazyLoader.app('anka', { scripts: ['js/apps/games/anka.js'] });
+LazyLoader.app('fener', { scripts: ['js/apps/games/game-kit.js', 'js/apps/games/game-room.js', 'js/apps/games/fener.js'] });
 LazyLoader.app('neonstorm', { scripts: ['js/apps/games/neonstorm.js'], css: ['css/lazy/neonstorm.css'] });
 LazyLoader.app('vektor', { scripts: ['js/apps/games/shardfall.js'] });
 LazyLoader.app('berkecraft', { scripts: ['js/apps/games/berkecraft.js'] });

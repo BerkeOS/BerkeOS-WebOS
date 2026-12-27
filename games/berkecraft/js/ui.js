@@ -247,12 +247,13 @@
     },
 
     renderControls: function () {
-      const rows = [['W A S D', 'ctl.move'], ['MOUSE', 'ctl.look'], ['SPACE', 'ctl.jump'], ['CTRL', 'ctl.sprint'], ['SHIFT', 'ctl.sneak'], ['LMB', 'ctl.break'], ['RMB', 'ctl.place'],
-        ['MMB', 'ctl.pick'], ['1-9 / ', 'ctl.hotbar'], ['E', 'ctl.inv'], ['Q', 'ctl.drop'], ['F / SPACE×2', 'ctl.fly'], ['F3', 'ctl.debug'], ['ESC', 'ctl.pause']];
+      const k = name => t('key.' + name), space = k('space');
+      const rows = [['W A S D', 'ctl.move'], [k('mouse'), 'ctl.look'], [space, 'ctl.jump'], [k('ctrl'), 'ctl.sprint'], [k('shift'), 'ctl.sneak'], [k('lmb'), 'ctl.break'], [k('rmb'), 'ctl.place'],
+        [k('mmb'), 'ctl.pick'], ['1-9 / ' + t('ctl.scroll'), 'ctl.hotbar'], ['E', 'ctl.inv'], ['Q', 'ctl.drop'], ['F / ' + space + '×2', 'ctl.fly'], ['V', 'ctl.camera'], ['F3', 'ctl.debug'], ['ESC', 'ctl.pause']];
       const box = $('controls-list'); box.innerHTML = '';
       rows.forEach(r => {
         const d = document.createElement('div'); d.className = 'crow';
-        const k = document.createElement('span'); k.className = 'key'; k.textContent = r[0] === '1-9 / ' ? '1-9 / ' + t('ctl.scroll') : r[0];
+        const k = document.createElement('span'); k.className = 'key'; k.textContent = r[0];
         const v = document.createElement('span'); v.textContent = t(r[1]);
         d.append(k, v); box.appendChild(d);
       });

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Lodos Postası</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="lodos.css"></head><body>
+<canvas id="map" class="h" width="130" height="130"></canvas>
+<div id="info" class="h"></div><div id="arrow"></div><div id="spd"></div><div id="bar"><button id="bp">B  Güç: Atılım</button><button id="bm">M  Serbest posta</button><button id="mz">Müzik</button><button id="pz">Duraklat</button></div><button class="t" id="bq" style="right:184px">Güç</button>
+<div id="help" class="h"><img class="logo" src="../../assets/icons/apps/lodos.svg" alt=""><b>Lodos Postası</b><br>Işıklı postaları topla.<br>WASD: yürü, fare sürükle: bak<br>Boşluk: zıpla, basılı tut: süzül<br>E veya sağ tık basılı: halatla sallan<br>Duvara yürü + Boşluk: tırman<br>B: güç seç, Q: kullan<br>M: görev değiştir, P: duraklat<br>Telefonda: sol taraf yürü, sağ taraf bak<br><button id="go">Uçuşa başla</button></div>
+<button class="t" id="bj" style="right:16px">Zıpla</button><button class="t" id="br" style="right:100px">Halat</button>
+<script src="../../js/vendor/three.min.js"></script>
+<script src="lang.js"></script>
+<script src="lodos.js"></script>
+<script src="bridge.js"></script>
+</body></html>

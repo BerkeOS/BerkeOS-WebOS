@@ -20,7 +20,7 @@
       this.settings = BC.Save.settings;
       const canvas = $('gl'); this.canvas = canvas;
       try { this.R = new BC.Renderer(canvas); }
-      catch (e) { document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:16px monospace;background:#222;z-index:99;text-align:center;padding:20px">WebGL başlatılamadı / WebGL failed to start.<br>' + String(e.message).replace(/</g, '&lt;') + '</div>'); throw e; }
+      catch (e) { document.body.insertAdjacentHTML('beforeend', '<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:16px monospace;background:#222;z-index:99;text-align:center;padding:20px">' + BC.t('err.webgl') + '<br>' + String(e.message).replace(/</g, '&lt;') + '</div>'); throw e; }
       BC.Input.init(canvas);
       BC.Input.onKey = (c, e) => this.onKey(c, e);
       BC.Input.onMouseDown = b => this.onMouse(b);
@@ -462,15 +462,15 @@
     updateDebug: function () {
       const p = this.player, tg = this.target, w = this.world;
       const col = w.column(Math.floor(p.pos[0]), Math.floor(p.pos[2]));
-      const facing = ['S', 'E', 'N', 'W'][((Math.round(-p.yaw / (Math.PI / 2)) % 4) + 4) % 4];
+      const facing = ['s', 'e', 'n', 'w'][((Math.round(-p.yaw / (Math.PI / 2)) % 4) + 4) % 4];
       $('debug').textContent = 'BerkeCraft 1.0 — ' + this.fps + ' FPS\n' +
         'XYZ: ' + p.pos.map(v => v.toFixed(2)).join(' / ') + '\n' +
-        'Chunk: ' + Math.floor(p.pos[0] / CS) + ', ' + Math.floor(p.pos[2] / CS) + '  (' + w.chunks.size + ' loaded, ' + this.R.visible + ' visible)\n' +
-        'Facing: ' + facing + '  Biome: ' + ['plains', 'desert', 'snowy', 'forest', 'mountain'][col.biome] + '\n' +
-        'Time: ' + BC.Sky.clock() + ' (day ' + BC.Sky.days + ')  Light: ' + (BC.Sky.s.day * 100 | 0) + '%\n' +
-        'Mode: ' + this.mode + '  Seed: ' + w.seed + '\n' +
-        'Entities: ' + this.entities.length + '  Particles: ' + this.particles.length + '\n' +
-        (tg ? 'Target: ' + BC.DEFS[tg.id].key + ' @ ' + tg.x + ', ' + tg.y + ', ' + tg.z : 'Target: -');
+        t('dbg.chunk') + ': ' + Math.floor(p.pos[0] / CS) + ', ' + Math.floor(p.pos[2] / CS) + '  (' + w.chunks.size + ' ' + t('dbg.loaded') + ', ' + this.R.visible + ' ' + t('dbg.visible') + ')\n' +
+        t('dbg.facing') + ': ' + t('dir.' + facing) + '  ' + t('dbg.biome') + ': ' + t('biome.' + ['plains', 'desert', 'snowy', 'forest', 'mountain'][col.biome]) + '\n' +
+        t('dbg.time') + ': ' + BC.Sky.clock() + ' (' + t('hud.day', { n: BC.Sky.days }) + ')  ' + t('dbg.light') + ': ' + (BC.Sky.s.day * 100 | 0) + '%\n' +
+        t('dbg.mode') + ': ' + t('mode.' + this.mode) + '  ' + t('dbg.seed') + ': ' + w.seed + '\n' +
+        t('dbg.entities') + ': ' + this.entities.length + '  ' + t('dbg.particles') + ': ' + this.particles.length + '\n' +
+        t('dbg.target') + ': ' + (tg ? BC.name(tg.id) + ' @ ' + tg.x + ', ' + tg.y + ', ' + tg.z : '-');
     }
   };
 })();

@@ -246,9 +246,9 @@
     add('boot', 'startupOff', 'action', { desc: false, confirmKey: 'dlg.startupOff.body', doneKey: 'dlg.startupOff.done', run: function () { if (!lset('berkeos_startup_apps', '[]')) throw new Error('storage-write-failed'); } });
     add('boot', 'safeNext', 'action', { desc: false, doneKey: 'dlg.safeNext.done', run: function () { if (!lset('berkeos_safe_next', '1')) throw new Error('storage-write-failed'); } });
 
-    add('power', 'powerMode', 'choice', { options: [{ v: 'saver', labelKey: 'o.pm.saver' }, { v: 'balanced', labelKey: 'o.pm.balanced' }, { v: 'performance', labelKey: 'o.pm.performance' }], def: 'balanced', desc: false }, {
-        def: 'balanced',
-        get: function () { var v = lget('berkeos_power_mode'); return ['saver', 'balanced', 'performance'].indexOf(v) >= 0 ? v : 'balanced'; },
+    add('power', 'powerMode', 'choice', { options: [{ v: 'saver', labelKey: 'o.pm.saver' }, { v: 'balanced', labelKey: 'o.pm.balanced' }, { v: 'performance', labelKey: 'o.pm.performance' }], def: 'performance', desc: false }, {
+        def: 'performance',
+        get: function () { var v = lget('berkeos_power_mode'); return ['saver', 'balanced', 'performance'].indexOf(v) >= 0 ? v : 'performance'; },
         set: function (v) { if (!lset('berkeos_power_mode', v)) throw new Error('storage-write-failed'); },
         restore: function () { ldel('berkeos_power_mode'); }
     });
